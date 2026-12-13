@@ -12,30 +12,37 @@ M=$(hdiutil attach -nobrowse -readonly "$D" | awk -F'\t' '/\/Volumes\//{print $N
 echo "montat: $M"; ls -la "$M"
 rm -rf "/Applications/HD Satelit.app"; cp -R "$M/HD Satelit.app" /Applications/; hdiutil detach "$M" -quiet
 DATA="$HOME/Library/Application Support/HD Satelit"; rm -rf "$DATA"
-if [ "${HDS_IPTV:-0}" = 1 ]; then
-  # flux TS generat local (culori + ton), servit prin HTTP: un canal IPTV fara nicio dependenta din afara
-  mkdir -p "$OUT/iptv"; ffmpeg -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=25 -f lavfi -i sine=frequency=440 -t 600 \
-    -c:v libx264 -preset ultrafast -g 25 -c:a aac -f mpegts "$OUT/iptv/canal.ts" &
-  sleep 8; (cd "$OUT/iptv" && python3 -m http.server 8090 >/dev/null 2>&1 &)
-  mkdir -p "$DATA/root/etc/enigma2"
-  printf '#NAME Favorite (TV)\n#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.proba.tv" ORDER BY bouquet\n' > "$DATA/root/etc/enigma2/bouquets.tv"
-  printf '#NAME Proba Mac\n#SERVICE 4097:0:1:1:0:0:0:0:0:0:http%%3a//127.0.0.1%%3a8090/canal.ts:Canal de proba\n#DESCRIPTION Canal de proba\n' > "$DATA/root/etc/enigma2/userbouquet.proba.tv"
-fi
-# fara expertul primei porniri (probele trimit taste direct in lista de canale)
 mkdir -p "$DATA/root/etc/enigma2"
+# fara expertul primei porniri
 printf 'config.misc.firstrun=false\nconfig.misc.languageselected=true\nconfig.misc.videowizardenabled=false\n' >> "$DATA/root/etc/enigma2/settings"
+if [ "${HDS_IPTV:-0}" = 1 ]; then
+  # flux TS generat local (culori testsrc2 + ton), servit prin HTTP de Python-ul sistemului: un canal IPTV fara nimic din afara.
+  # Canalul se porneste fara taste: e ultimul canal din setari (config.tv.lastservice/lastroot), ca in proba WIN1112B.
+  mkdir -p "$OUT/iptv"; ffmpeg -loglevel error -y -f lavfi -i testsrc2=size=1280x720:rate=25 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 300 \
+    -af volume=0.05 -c:v libx264 -preset ultrafast -g 25 -b:v 2M -c:a aac -b:a 128k -f mpegts "$OUT/iptv/canal.ts"
+  (cd "$OUT/iptv" && /usr/bin/python3 -m http.server 8090 --bind 127.0.0.1 > "$OUT/http.log" 2>&1 &)
+  REF="4097:0:1:0:0:0:0:0:0:0:http%3a//127.0.0.1%3a8090/canal.ts:Canal de proba"
+  printf '#NAME Favorite (TV)\n#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.proba.tv" ORDER BY bouquet\n' > "$DATA/root/etc/enigma2/bouquets.tv"
+  printf '#NAME Proba Mac\n#SERVICE %s\n#DESCRIPTION Canal de proba\n' "$REF" > "$DATA/root/etc/enigma2/userbouquet.proba.tv"
+  echo "config.tv.lastservice=$REF" >> "$DATA/root/etc/enigma2/settings"
+  echo 'config.tv.lastroot=1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.proba.tv" ORDER BY bouquet;' >> "$DATA/root/etc/enigma2/settings"
+fi
+# aplicatia trebuie sa mearga fara Homebrew (ca la om): prefixul se ascunde cat ruleaza, si se pune la loc la iesire
+PREF=${HDS_PREFIX:-$(brew --prefix 2>/dev/null)}
+if [ -n "$PREF" ] && [ -d "$PREF" ]; then
+  sudo mv "$PREF" "$PREF.ascuns" && echo "prefixul $PREF ascuns" && trap 'sudo mv "$PREF.ascuns" "$PREF" && echo "prefixul pus la loc"' EXIT
+fi
 open "/Applications/HD Satelit.app"
 for t in 8 20 40 $SEC; do
   sleep $(( t - ${prev:-0} )); prev=$t
   pgrep -f "HD Satelit.app/Contents/MacOS/enigma2" >/dev/null || { echo "enigma2 nu ruleaza la $t s"; }
   screencapture -x "$OUT/capturi/app-${t}s.png" && echo "captura app ${t}s"
 done
-if [ "${HDS_IPTV:-0}" = 1 ]; then
-  # OK pe lista (Favorite) si OK pe canal: tastele Return
-  for k in 36 36 36; do osascript -e "tell application \"System Events\" to key code $k" 2>>"$OUT/osascript.log"; sleep 4; done
-  sleep 15; screencapture -x "$OUT/capturi/app-iptv.png"; echo "captura IPTV"
-fi
+[ "${HDS_IPTV:-0}" = 1 ] && { grep -c "GET /canal.ts" "$OUT/http.log" | xargs echo "cereri HTTP ale canalului:"; }
 L="$DATA/root/home/root/logs/enigma2-consola.log"; cp "$L" "$OUT/app-consola.log" 2>/dev/null
+mkdir -p "$OUT/date-app"; cp -R "$DATA/root/home/root/logs" "$OUT/date-app/" 2>/dev/null
+cp ~/Library/Logs/DiagnosticReports/*enigma2* ~/Library/Logs/DiagnosticReports/*HDSatelit* "$OUT/date-app/" 2>/dev/null
+grep -iE "servicemp3|gst|playing|error|Traceback|eDVBServicePlay|SDL" "$OUT/app-consola.log" | tail -40
 tail -40 "$OUT/app-consola.log" 2>/dev/null
 pkill -f "HD Satelit.app/Contents/MacOS/enigma2"
 # Gatekeeper: aplicatia descarcata are carantina; fara semnatura Apple, spctl o respinge (omul o deschide o data din Setari)

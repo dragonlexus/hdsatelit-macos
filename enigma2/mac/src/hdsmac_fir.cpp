@@ -10,6 +10,8 @@
 #include <deque>
 #include <mutex>
 #include <condition_variable>
+#include <unistd.h>
+#include <mach-o/dyld.h>
 
 extern int hds_e2_main(int argc, char **argv);
 
@@ -27,6 +29,14 @@ void *fir_enigma2(void *p)
 	int r = hds_e2_main(a->argc, a->argv);
 	fflush(stdout);
 	fflush(stderr);
+	if (r == 2 || r == 3 || r == 4) {
+		/* repornirea interfetei (limba, pluginuri, actualizare): pe receptor si pe Linux o face scriptul care o porneste;
+		 * pe Mac acelasi proces se reia pe sine (aceeasi iconita in Dock, aceleasi variabile de mediu) */
+		char cale[4096];
+		uint32_t n = sizeof(cale);
+		if (_NSGetExecutablePath(cale, &n) == 0)
+			execv(cale, a->argv);
+	}
 	exit(r); /* enigma2 a iesit: se termina tot procesul, si bucla SDL de pe firul principal */
 	return nullptr;
 }

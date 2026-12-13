@@ -88,7 +88,11 @@ codesign --force -s - "$C/MacOS/enigma2" 2>>"$OUT/codesign.log"
 codesign --force -s - "$APP" 2>>"$OUT/codesign.log"
 codesign --verify --verbose=2 "$APP" >> "$OUT/codesign.log" 2>&1; tail -3 "$OUT/codesign.log"
 # dependentele ramase spre Homebrew (trebuie 0)
-otool -L "$C/MacOS/enigma2" | grep -c "$BREW" | xargs echo "legaturi ramase spre Homebrew in enigma2:"
+# legaturile ramase spre afara pachetului, in TOATE fisierele Mach-O (trebuie 0) si versiunea minima de macOS ceruta
+find "$C" -type f | while read -r f; do file -b "$f" | grep -q Mach-O || continue; otool -L "$f" | tail -n +2 | awk '{print $1}' | grep -vE '^(/usr/lib/|/System/|@executable_path/|@loader_path/|@rpath/)' | sed "s#^#$(basename "$f"): #"; done > "$OUT/legaturi-afara.txt"
+echo "legaturi spre afara pachetului: $(wc -l < "$OUT/legaturi-afara.txt")"; head -10 "$OUT/legaturi-afara.txt"
+find "$C" -type f \( -name '*.dylib' -o -name '*.so' -o -path '*/MacOS/enigma2' -o -path '*/Frameworks/*' \) -exec sh -c 'otool -l "$1" | awk "/minos/{print \$2; exit}"' _ {} \; | sort -V | uniq -c > "$OUT/minos.txt"
+echo "versiunea minima de macOS ceruta de biblioteci:"; cat "$OUT/minos.txt"
 # .dmg: un singur ecran (aplicatia + Aplicatii)
 echo "== $(date +%T) .dmg"
 D="$OUT/HDSatelit-$VER-macOS-$ARH.dmg"; rm -f "$D"

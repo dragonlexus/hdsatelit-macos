@@ -44,8 +44,10 @@ jobs:
             iesire/config.log
             iesire/*.dmg
             iesire/date-proba/root/home/root/logs/
+            iesire/date-app/
             brew-versiuni.txt
           if-no-files-found: ignore
+          retention-days: 3
   x86_64:
     runs-on: macos-15-intel
     timeout-minutes: 240
@@ -91,5 +93,7 @@ jobs:
             iesire/config.log
             iesire/*.dmg
             iesire/date-proba/root/home/root/logs/
+            iesire/date-app/
             brew-versiuni.txt
           if-no-files-found: ignore
+          retention-days: 3
