@@ -373,8 +373,14 @@ gSDLDC::~gSDLDC()
 	s_instance = nullptr;
 	pushEvent(EV_QUIT);
 	kill();
+#ifdef __APPLE__
+	/* MAC1312A: fereastra apartine firului principal (Cocoa); inchisa de pe firul enigma2, AppKit opreste programul cu
+	 * SIGTRAP. Inchiderea ferestrei si SDL_Quit se fac acolo, si se asteapta. */
+	hdsMacPeFirulPrincipal([](void *p) { ((gSDLDC *)p)->destroyVideo(); SDL_Quit(); }, this, 1);
+#else
 	destroyVideo();
 	SDL_Quit();
+#endif
 }
 
 void gSDLDC::keyEvent(const SDL_Event &event)
