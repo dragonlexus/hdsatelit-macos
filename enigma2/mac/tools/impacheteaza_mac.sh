@@ -32,9 +32,9 @@ PYPRE=$($PY -c 'import sys; print(sys.base_prefix)')
 mkdir -p "$R/python/lib/python$PYV"
 (cd "$PYPRE/lib/python$PYV" && tar -c --exclude='test' --exclude='tests' --exclude='__pycache__' --exclude='idlelib' --exclude='tkinter' --exclude='turtledemo' --exclude='ensurepip' --exclude='site-packages' .) | (cd "$R/python/lib/python$PYV" && tar -x)
 [ -d "$OUT/site" ] || $PY -m pip install -q --break-system-packages --target "$OUT/site" twisted pillow requests six pyopenssl cryptography service_identity
-cp -R "$OUT/site" "$R/python/site"
+cp -RL "$OUT/site" "$R/python/site"
 # GStreamer: pluginurile si GIO (TLS pentru HTTPS)
-cp -R "$BREW/lib/gstreamer-1.0" "$R/lib/"; rm -rf "$R/lib/gstreamer-1.0/include" "$R/lib/gstreamer-1.0/pkgconfig"
+cp -RL "$BREW/lib/gstreamer-1.0" "$R/lib/"   # -L: in Homebrew pluginurile sunt legaturi spre Cellar; rm -rf "$R/lib/gstreamer-1.0/include" "$R/lib/gstreamer-1.0/pkgconfig"
 mkdir -p "$R/lib/gio/modules"; cp "$BREW"/lib/gio/modules/libgio*.so "$R/lib/gio/modules/" 2>/dev/null
 # lansatorul: variabilele ca pe Windows (hdsatelit.c), datele omului in ~/Library/Application Support/HD Satelit
 cat > "$C/MacOS/HDSatelit" <<'EOF'
