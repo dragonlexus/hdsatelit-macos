@@ -161,6 +161,27 @@ static int h_utimensat(int d, const char *p, const struct timespec t[2], int f) 
 static int h_chown(const char *p, uid_t u, gid_t g) { W(p); return chown(p, u, g); }
 static int h_link(const char *a, const char *b) { char x[PATH_MAX], y[PATH_MAX]; a = map_mode(a, x, 1); b = map_mode(b, y, 1); return link(a, b); }
 
+/* Prioritatea: pe Linux cea mai mica prioritate e nice 19, pe macOS 20. Ajutoarele Python pornite cu „nice -n 19” dintr-o
+ * interfata deja mai jos (nice > 0) ajung pe Mac la 20, iar os.setpriority(PRIO_PROCESS, 0, 19) din ele (HdsModuleProces,
+ * HdsPazaScripturi, HdsAdaptorModule) ar urca prioritatea, ce cere root: EPERM, copilul iesea cu cod 1 („Cititor inchis”,
+ * rularea 20). Ca pe Linux, unde 19 e deja capatul: o cerere de a ramane „cel putin atat de jos” cand procesul e deja mai jos
+ * se considera facuta. Orice alta cerere merge la setpriority neschimbata. */
+#include <errno.h>
+#include <sys/resource.h>
+static int h_setpriority(int which, id_t who, int prio)
+{
+	int r = setpriority(which, who, prio);
+	if (r != 0 && errno == EPERM && which == PRIO_PROCESS && prio >= 0) {
+		errno = 0;
+		int acum = getpriority(which, who);
+		if (errno == 0 && acum >= prio)
+			return 0;
+		errno = EPERM;
+	}
+	return r;
+}
+DYLD_INTERPOSE(h_setpriority, setpriority)
+
 DYLD_INTERPOSE(h_open, open)
 DYLD_INTERPOSE(h_openat, openat)
 DYLD_INTERPOSE(h_fopen, fopen)
