@@ -9,6 +9,8 @@
 #include <errno.h>
 #include <pthread.h>
 #include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <sys/eventfd.h>
 #include <sys/inotify.h>
 #undef socket
@@ -97,6 +99,22 @@ extern "C" int eventfd(unsigned int initval, int flags)
 	if (initval) {
 		uint64_t v = initval;
 		if (send(fd, &v, sizeof(v), 0) < 0) { /* nimic: valoarea initiala e numai un semn */ }
+	}
+	return fd;
+}
+
+/* memfd_create (dvbfals: /proc/bus/nim_sockets in memorie): fisier temporar sters imediat dupa deschidere */
+extern "C" int hds_mac_memfd(const char *nume, unsigned fl)
+{
+	(void)nume;
+	const char *t = getenv("TMPDIR");
+	char c[1024];
+	snprintf(c, sizeof(c), "%s/hds-memfd-XXXXXX", t && *t ? t : "/tmp");
+	int fd = mkstemp(c);
+	if (fd >= 0) {
+		unlink(c);
+		if (fl & 1)
+			fcntl(fd, F_SETFD, FD_CLOEXEC);
 	}
 	return fd;
 }

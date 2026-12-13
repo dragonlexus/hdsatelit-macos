@@ -20,6 +20,7 @@
 #include <sys/time.h>
 #include <unistd.h>
 #include <limits.h>
+#include <sys/ioctl.h>
 
 #define DYLD_INTERPOSE(_nou, _vechi) \
 	__attribute__((used)) static struct { const void *nou; const void *vechi; } _interpose_##_vechi \
@@ -71,14 +72,42 @@ static const char *map_mode(const char *p, char *buf, int scrie)
 	return p;
 }
 static const char *map(const char *p, char *buf) { return map_mode(p, buf, 0); }
-#define M(p) char _b[PATH_MAX]; p = map(p, _b)
+
+/* Tunerul receptorului prin retea (dvbfals din strat, compilat in aceeasi biblioteca cu -DHDS_CU_TUNER): /dev/dvb/...,
+ * /proc/bus/nim_sockets si /sys/class/dvb sunt ale lui, iar close/ioctl trec prin el (fd-urile lui sunt socket-uri
+ * adevarate, deci read/poll merg direct). Numai cand omul a ales un receptor (HDS_TUNER=adresa:port), ca pe Linux. */
+#ifdef HDS_CU_TUNER
+int hds_df_open(const char *p, int fl, ...);
+int hds_df_close(int fd);
+int hds_df_ioctl(int fd, unsigned long req, ...);
+const char *hds_cale_model(const char *p);
+static int tuner_activ(void)
+{
+	static int a = -1;
+	if (a < 0) { const char *t = getenv("HDS_TUNER"); a = t && *t; }
+	return a;
+}
+static int cale_tuner(const char *p)
+{
+	return p && (!strncmp(p, "/dev/dvb/", 9) || !strcmp(p, "/dev/dvb") || !strcmp(p, "/proc/bus/nim_sockets") ||
+		!strncmp(p, "/sys/class/dvb", 14));
+}
+#define TUNER_MODEL(p) do { if (tuner_activ() && cale_tuner(p)) { const char *_m = hds_cale_model(p); if (_m) p = _m; } } while (0)
+#else
+#define TUNER_MODEL(p) do { } while (0)
+#endif
+#define M(p) TUNER_MODEL(p); char _b[PATH_MAX]; p = map(p, _b)
 #define W(p) char _b[PATH_MAX]; p = map_mode(p, _b, 1)
 
 static int h_open(const char *p, int f, ...)
 {
 	char _b[PATH_MAX]; mode_t m = 0;
-	p = map_mode(p, _b, (f & (O_WRONLY | O_RDWR | O_CREAT)) != 0);
 	if (f & O_CREAT) { va_list a; va_start(a, f); m = (mode_t)va_arg(a, int); va_end(a); }
+#ifdef HDS_CU_TUNER
+	if (tuner_activ() && cale_tuner(p))
+		return hds_df_open(p, f, m);
+#endif
+	p = map_mode(p, _b, (f & (O_WRONLY | O_RDWR | O_CREAT)) != 0);
 	return open(p, f, m);
 }
 static int h_openat(int d, const char *p, int f, ...)
@@ -94,6 +123,14 @@ static int h_stat(const char *p, struct stat *s) { M(p); return stat(p, s); }
 static int h_lstat(const char *p, struct stat *s) { M(p); return lstat(p, s); }
 static int h_fstatat(int d, const char *p, struct stat *s, int f) { M(p); return fstatat(d, p, s, f); }
 static int h_access(const char *p, int m) { M(p); return access(p, m); }
+#ifdef HDS_CU_TUNER
+static int h_close(int fd) { return tuner_activ() ? hds_df_close(fd) : close(fd); }
+static int h_ioctl(int fd, unsigned long req, ...)
+{
+	va_list a; va_start(a, req); void *arg = va_arg(a, void *); va_end(a);
+	return tuner_activ() ? hds_df_ioctl(fd, req, arg) : ioctl(fd, req, arg);
+}
+#endif
 static int h_faccessat(int d, const char *p, int m, int f) { M(p); return faccessat(d, p, m, f); }
 static DIR *h_opendir(const char *p) { M(p); return opendir(p); }
 static int h_mkdir(const char *p, mode_t m) { W(p); return mkdir(p, m); }
@@ -145,6 +182,10 @@ DYLD_INTERPOSE(h_utimes, utimes)
 DYLD_INTERPOSE(h_utimensat, utimensat)
 DYLD_INTERPOSE(h_chown, chown)
 DYLD_INTERPOSE(h_link, link)
+#ifdef HDS_CU_TUNER
+DYLD_INTERPOSE(h_close, close)
+DYLD_INTERPOSE(h_ioctl, ioctl)
+#endif
 
 /* proba fara enigma2 (mac/tools/proba_hdspath.sh): hds_path_proba("/etc/enigma2/settings") */
 const char *hds_path_proba(const char *p, int scrie)

@@ -1484,8 +1484,14 @@ void eSubtitleWidget::layoutText()
 				A = li + imparte255(A * (255 - li) + 127);
 				/* B, G, R, A in ordinea din memorie: bg = B | G << 8 si ra = R | A << 8, intretesute */
 				v8u16 bg = B | (G << 8), ra = R | (A << 8);
+#if defined(__clang__)
+				/* MAC1312A: clang are __builtin_shufflevector in loc de __builtin_shuffle (gcc); aceeasi intretesere */
+				v8u16 p0 = __builtin_shufflevector(bg, ra, 0, 8, 1, 9, 2, 10, 3, 11);
+				v8u16 p1 = __builtin_shufflevector(bg, ra, 4, 12, 5, 13, 6, 14, 7, 15);
+#else
 				v8u16 p0 = __builtin_shuffle(bg, ra, (v8u16){ 0, 8, 1, 9, 2, 10, 3, 11 });
 				v8u16 p1 = __builtin_shuffle(bg, ra, (v8u16){ 4, 12, 5, 13, 6, 14, 7, 15 });
+#endif
 				unsigned char *o = rand + xx * 4;
 				memcpy(o, &p0, 16);
 				memcpy(o + 16, &p1, 16);

@@ -2,12 +2,14 @@
 # HD Satelit pentru macOS (MAC1312A, 13.12.2026): construieste enigma2 nativ pe macOS (Apple Silicon arm64 sau Intel x86_64)
 # cu bibliotecile din Homebrew, la fel ca HD Satelit Windows (MSYS2) si Linux: SDL2 pentru fereastra, GStreamer pentru
 # IPTV/fisiere, Python 3 integrat. Ruleaza pe un Mac sau pe masinile macOS ale GitHub Actions (.github/workflows/macos.yml).
-# Folosire: mac/tools/construieste_mac.sh <dosar sursa enigma2> <dosar skin/usr> <dosar iesire>
+# Folosire: mac/tools/construieste_mac.sh <dosar sursa enigma2> <dosar skin/usr> <dosar iesire> [dosar dvbfals]
+# (dvbfals = receptor/tuner-retea/pc/dvbfals din strat: tunerul receptorului prin retea; fara el programul merge cu IPTV)
 # Iese: <iesire>/build (copia compilata), <iesire>/root (radacina programului: usr/lib/enigma2, usr/share/enigma2 ...),
 #       <iesire>/make.log, <iesire>/enigma2 (binarul), <iesire>/libhdspath.dylib.
 set -uo pipefail
 export LC_ALL=C   # sed-ul BSD se opreste la octetii care nu sunt UTF-8 („illegal byte sequence”)
 SRC=$(cd "${1:?sursa enigma2}" && pwd); SKIN=$(cd "${2:?skin/usr}" && pwd); OUT=${3:?iesire}
+DVBF=${4:-}; [ -n "$DVBF" ] && DVBF=$(cd "$DVBF" && pwd)
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 B=$OUT/build; ROOT=$OUT/root; DEPS=$OUT/deps
 BREW=$(brew --prefix)
@@ -43,8 +45,6 @@ for f in $(cd "$B/win/include" && find linux -type f); do [ -f "$INC/$f" ] || { 
 echo "== $(date +%T) configure"
 autoreconf -fi > "$OUT/autoreconf.log" 2>&1 || { tail -30 "$OUT/autoreconf.log"; exit 1; }
 grep -q " -Werror " configure && sed -i '' "s/ -Werror / -Wno-format /g" configure.ac configure
-# clang verifica antetele sigc++ 3.x (try in exception_catch.h) chiar daca nu sunt folosite: fara -fno-exceptions pe Mac
-sed -i '' 's/ENIGMA2_CFLAGS="-fno-rtti -fno-exceptions"/ENIGMA2_CFLAGS="-fno-rtti"/' configure.ac configure
 export PYTHON=$($PY -c 'import sys; print(sys.executable)')
 CPPF="-I$INC -include $INC/hdsmac.h -I$BREW/include -I$BREW/include/SDL2 -I$BREW/opt/jpeg-turbo/include -I$BREW/opt/giflib/include -DSDL_MAIN_HANDLED -D_DARWIN_C_SOURCE"
 LDF="-L$BREW/lib -L$BREW/opt/jpeg-turbo/lib -L$BREW/opt/giflib/lib"
@@ -63,9 +63,19 @@ grep ' error:' "$OUT/make.log" | sed -E 's#^.*/build/##' | sort | uniq | head -1
 echo "== $(date +%T) stratul macOS si legarea"
 c++ -O2 -std=c++17 -I"$INC" -include "$INC/hdsmac.h" -c mac/src/hdsmac.cpp -o "$OUT/hdsmac.o" || exit 1
 c++ -O2 -std=c++17 -c mac/src/hdsmac_fir.cpp -o "$OUT/hdsmac_fir.o" || exit 1
-cc -O2 -dynamiclib -install_name @rpath/libhdspath.dylib mac/src/hdspath_mac.c -o "$OUT/libhdspath.dylib" || exit 1
+# libhdspath.dylib: caile (hdspath_mac.c) + functiile Linux lipsa (hdsmac.cpp) + tunerul din retea (dvbfals), daca se compileaza
+TUN=""; TUNO=""
+if [ -n "$DVBF" ]; then
+  ok=1; TF="-O2 -std=gnu11 -w -I$INC -I$B/mac/src -include $B/mac/src/dvbfals_mac.h -I$DVBF"
+  cc $TF -DHDS_DVBFALS_INTRARI -c "$DVBF/dvbfals.c" -o "$OUT/df-dvbfals.o" > "$OUT/dvbfals.log" 2>&1 || ok=0
+  for s in legatura sha256 json decodor; do cc $TF -c "$DVBF/$s.c" -o "$OUT/df-$s.o" >> "$OUT/dvbfals.log" 2>&1 || ok=0; done
+  if [ $ok = 1 ]; then TUN="-DHDS_CU_TUNER"; TUNO="$OUT/df-*.o"; echo "tunerul din retea (dvbfals): compilat"
+  else echo "tunerul din retea (dvbfals): NU se compileaza, programul merge fara el"; grep -E "error" "$OUT/dvbfals.log" | head -20; fi
+fi
+cc -O2 $TUN -I"$INC" -c mac/src/hdspath_mac.c -o "$OUT/hdspath.o" || exit 1
+c++ -O2 -dynamiclib -install_name @rpath/libhdspath.dylib "$OUT/hdspath.o" "$OUT/hdsmac.o" $TUNO -o "$OUT/libhdspath.dylib" > "$OUT/libhdspath.log" 2>&1 || { cat "$OUT/libhdspath.log" | head -30; exit 1; }
 rm -f main/enigma2
-make -o Makefile -o config.status main/enigma2 LDFLAGS="$LDF $OUT/hdsmac.o $OUT/hdsmac_fir.o -L$OUT -lhdspath -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/../Frameworks -framework CoreFoundation" > "$OUT/liga.log" 2>&1
+make -o Makefile -o config.status main/enigma2 LDFLAGS="$LDF $OUT/hdsmac_fir.o -L$OUT -lhdspath -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/../Frameworks -framework CoreFoundation" > "$OUT/liga.log" 2>&1
 tail -5 "$OUT/liga.log"
 grep -E "Undefined symbols|ld: " -A40 "$OUT/liga.log" | head -80 > "$OUT/liga-erori.txt"
 [ -f main/enigma2 ] || { echo "LEGAREA A CAZUT"; cat "$OUT/liga-erori.txt" | head -60; exit 2; }

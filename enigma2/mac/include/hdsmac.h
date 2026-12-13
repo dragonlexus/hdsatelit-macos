@@ -69,6 +69,12 @@
 #include <stdlib.h>
 #define ASSERT(x) do { if (!(x)) abort(); } while (0)
 #endif
+#ifndef POSIX_FADV_RANDOM
+#define POSIX_FADV_RANDOM 1
+#endif
+#ifndef SI_TKILL
+#define SI_TKILL (-6)
+#endif
 #ifndef SIGPWR
 #define SIGPWR 30
 #endif

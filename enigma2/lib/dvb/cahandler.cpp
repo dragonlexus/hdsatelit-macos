@@ -390,6 +390,10 @@ static bool isProtocol3CapableClient(int socket_fd)
 	socklen_t peer_len = sizeof(peer);
 	return !getpeername(socket_fd, (struct sockaddr *)&peer, &peer_len) &&
 		peer.sin_family == AF_INET && peer.sin_addr.s_addr == htonl(INADDR_LOOPBACK);
+#elif defined(__APPLE__)
+	// MAC1312A: macOS n-are SO_PEERCRED si /proc; modulele de acces pentru Mac sunt noi, deci stiu Protocolul 3
+	(void)socket_fd;
+	return true;
 #else
 	struct ucred cred;
 	socklen_t len = sizeof(cred);
