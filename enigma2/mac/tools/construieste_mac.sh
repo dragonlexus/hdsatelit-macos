@@ -36,6 +36,7 @@ grep -rlE "lib/python/python\.h|\"python\.h\"|<python\.h>" --include=*.cpp --inc
 mv lib/gdi/sdl.h lib/gdi/hdssdl.h
 grep -rlE "lib/gdi/sdl\.h|\"sdl\.h\"" --include=*.cpp --include=*.h --include=*.am --include=*.in --include=Makefile* . 2>/dev/null | xargs sed -i '' -E 's#lib/gdi/sdl\.h#lib/gdi/hdssdl.h#g; s#"sdl\.h"#"hdssdl.h"#g'
 # ld-ul Apple n-are --whole-archive: -force_load pe fiecare arhiva
+sed -i '' 's#-Wl,--export-dynamic#-Wl,-export_dynamic#' main/Makefile.am
 sed -i '' -E 's#-Wl,--whole-archive \$\(main_enigma2_LDADD_WHOLE\) -Wl,--no-whole-archive#$(foreach a,$(main_enigma2_LDADD_WHOLE),-Wl,-force_load,$(a))#' main/Makefile.am
 # antetele Linux (linux/dvb, linux/input...) scrise de noi pentru Windows; fb.h si kd.h au variante macOS in mac/include
 INC=$OUT/include; rm -rf "$INC"; mkdir -p "$INC"; cp -R "$B/mac/include/." "$INC/"

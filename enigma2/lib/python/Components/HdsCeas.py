@@ -1860,7 +1860,7 @@ def fusSistem():
 	"""PLO1312A: programele de birou (HD Satelit Windows si Linux) urmeaza fusul orar al calculatorului, nu un fus ales ca pe receptor."""
 	import os
 	import sys
-	return sys.platform == "win32" or os.environ.get("HDS_PROGRAM") == "linux"
+	return sys.platform == "win32" or os.environ.get("HDS_PROGRAM") in ("linux", "macos")  # MAC1312A: si HD Satelit macOS
 
 
 def fusuri():

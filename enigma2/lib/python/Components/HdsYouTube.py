@@ -77,7 +77,7 @@ def citesteCapuriVideo(text):
 
 def pePC():
 	"""HD Satelit OS si programele de birou (PCX1112B): decodare pe procesor sau placa video, deci limita e ecranul, nu un decodor de placa"""
-	return os.path.exists("/etc/hdsatelit-os") or os.environ.get("HDS_PROGRAM") in ("windows", "linux") or os.environ.get("HDS_PC") == "1"
+	return os.path.exists("/etc/hdsatelit-os") or os.environ.get("HDS_PROGRAM") in ("windows", "linux", "macos") or os.environ.get("HDS_PC") == "1"
 
 
 CAPURI_PC = {"vp9": {"width": 7680, "height": 4320, "hdr": True}, "av1": {"width": 7680, "height": 4320, "hdr": True}}

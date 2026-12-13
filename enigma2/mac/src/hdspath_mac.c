@@ -30,7 +30,7 @@
  *     3 = datele omului daca exista acolo sau la scriere, altfel calea gazdei (/etc: hosts, resolv.conf raman ale Mac-ului) */
 struct regula { const char *pref; int rw; };
 static const struct regula R[] = {
-	{"/usr/share/enigma2", 1}, {"/usr/lib/enigma2", 1}, {"/usr/lib/enigma.info", 0}, {"/usr/share/keymaps", 0},
+	{"/usr/share/enigma2", 2}, {"/usr/lib/enigma2", 2}, /* pachetul, cu ce scrie omul (pluginuri noi) peste el */ {"/usr/lib/enigma.info", 0}, {"/usr/share/keymaps", 0},
 	{"/usr/share/meta", 0}, {"/usr/share/fonts", 0}, {"/usr/share/hdsatelit", 0}, {"/usr/lib/hds", 0}, {"/usr/share/locale", 0},
 	{"/etc/enigma2", 1}, {"/etc/tuxbox", 1}, {"/usr/share/tuxbox", 1}, {"/etc/image-version", 1},
 	{"/etc/hdsatelit", 1}, {"/etc/opkg", 1}, {"/etc/network", 1}, {"/media/hdd", 1}, {"/hdd", 1}, {"/home/root", 1}, {"/media/usb", 1},

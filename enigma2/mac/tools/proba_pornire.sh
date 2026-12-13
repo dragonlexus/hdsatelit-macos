@@ -6,8 +6,8 @@ set -uo pipefail
 OUT=$(cd "${1:?iesire}" && pwd); SEC=${2:-60}
 PY=${HDS_PYTHON:-python3.13}
 DATA=$OUT/date-proba; rm -rf "$DATA"; mkdir -p "$DATA/root/etc/enigma2" "$DATA/root/home/root/logs" "$DATA/root/media/hdd" "$OUT/capturi"
-[ -d "$OUT/site" ] || $PY -m pip install -q --target "$OUT/site" twisted pillow requests six pyopenssl cryptography service_identity 2>&1 | tail -3
-export HDS_APP="$OUT/root" HDS_DATA="$DATA" HDS_PC=1 HDS_PROGRAM="$OUT" HDS_RADACINA="$DATA/root"
+[ -d "$OUT/site" ] || $PY -m pip install -q --break-system-packages --target "$OUT/site" twisted pillow requests six pyopenssl cryptography service_identity 2>&1 | tail -3
+export HDS_APP="$OUT/root" HDS_DATA="$DATA" HDS_PC=1 HDS_PROGRAM=macos ENIGMA_SDL_TITLE="HD Satelit macOS" HDS_RADACINA="$DATA/root"
 export prefix=/usr sysconfdir=/etc localstatedir=/var
 export PYTHONPATH="$OUT/root/usr/lib/enigma2/python:$OUT/site" PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX="$DATA/pyc"
 export HDS_PORNIRE_BMP=/usr/share/enigma2/pornire.bmp

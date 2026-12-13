@@ -17,61 +17,6 @@
 #undef socketpair
 #undef pthread_setname_np
 
-static void hds_flaguri(int fd, int type)
-{
-	if (fd < 0)
-		return;
-	if (type & SOCK_CLOEXEC)
-		fcntl(fd, F_SETFD, FD_CLOEXEC);
-	if (type & SOCK_NONBLOCK)
-		fcntl(fd, F_SETFL, fcntl(fd, F_GETFL) | O_NONBLOCK);
-	int unu = 1; /* fara SIGPIPE la scrierea pe un socket inchis (MSG_NOSIGNAL de pe Linux) */
-	setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &unu, sizeof(unu));
-}
-
-extern "C" int hds_mac_socket(int domain, int type, int protocol)
-{
-	int fd = socket(domain, type & ~(SOCK_CLOEXEC | SOCK_NONBLOCK), protocol);
-	hds_flaguri(fd, type);
-	return fd;
-}
-
-extern "C" int hds_mac_socketpair(int domain, int type, int protocol, int sv[2])
-{
-	int r = socketpair(domain, type & ~(SOCK_CLOEXEC | SOCK_NONBLOCK), protocol, sv);
-	if (r == 0) {
-		hds_flaguri(sv[0], type);
-		hds_flaguri(sv[1], type);
-	}
-	return r;
-}
-
-extern "C" int accept4(int s, struct sockaddr *a, socklen_t *l, int flags)
-{
-	int fd = accept(s, a, l);
-	hds_flaguri(fd, flags);
-	return fd;
-}
-
-extern "C" int pipe2(int fd[2], int flags)
-{
-	if (pipe(fd))
-		return -1;
-	for (int i = 0; i < 2; i++) {
-		if (flags & O_CLOEXEC)
-			fcntl(fd[i], F_SETFD, FD_CLOEXEC);
-		if (flags & O_NONBLOCK)
-			fcntl(fd[i], F_SETFL, fcntl(fd[i], F_GETFL) | O_NONBLOCK);
-	}
-	return 0;
-}
-
-extern "C" int posix_fadvise(int fd, off_t off, off_t len, int advice)
-{
-	(void)fd; (void)off; (void)len; (void)advice;
-	return 0; /* numai un sfat pentru cache; pe Darwin nu e nevoie */
-}
-
 /* eventfd: socket UDP pe 127.0.0.1 legat si conectat la el insusi; write() pune o datagrama in propria coada (citibil),
  * read() o scoate. Ajunge pentru folosirea din enigma2 (trezirea unui fir care asteapta in poll()). */
 extern "C" int eventfd(unsigned int initval, int flags)

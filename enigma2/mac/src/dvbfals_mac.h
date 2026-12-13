@@ -59,5 +59,37 @@ int hds_mac_memfd(const char *nume, unsigned fl);
 #define close hds_df_close
 #define ioctl hds_df_ioctl
 #define __ioctl_time64 hds_df___ioctl_time64
+/* prototipurile (dvbfals.c foloseste fopen in jurnal() inainte de definitia lui) */
+FILE *hds_df_fopen(const char *p, const char *mod);
+FILE *hds_df_fopen64(const char *p, const char *mod);
+int hds_df_open(const char *p, int fl, ...);
+int hds_df_open64(const char *p, int fl, ...);
+int hds_df_openat(int d, const char *p, int fl, ...);
+int hds_df_openat64(int d, const char *p, int fl, ...);
+int hds_df_access(const char *p, int mod);
+int hds_df_euidaccess(const char *p, int mod);
+int hds_df_faccessat(int d, const char *p, int mod, int fl);
+int hds_df_close(int fd);
+int hds_df_ioctl(int fd, unsigned long req, ...);
 #endif
+/* SO_*BUFFORCE (Linux, cere CAP_NET_ADMIN) -> marimile obisnuite */
+#ifndef SO_SNDBUFFORCE
+#define SO_SNDBUFFORCE SO_SNDBUF
+#define SO_RCVBUFFORCE SO_RCVBUF
+#endif
+/* numarul si tipul unui ioctl: pe Darwin, ca pe Linux, in octetii de jos (_IOC_NR = 0..7, _IOC_TYPE = 8..15) */
+#ifndef _IOC_NR
+#define _IOC_NR(n) ((unsigned)(n) & 0xff)
+#endif
+#ifndef _IOC_TYPE
+#define _IOC_TYPE(n) (((unsigned)(n) >> 8) & 0xff)
+#endif
+#include <fcntl.h>
+static inline int dup3(int a, int b, int fl)
+{
+	int r = dup2(a, b);
+	if (r >= 0 && (fl & O_CLOEXEC))
+		fcntl(r, F_SETFD, FD_CLOEXEC);
+	return r;
+}
 #endif

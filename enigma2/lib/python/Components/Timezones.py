@@ -71,7 +71,7 @@ class Timezones:
 			self.timezones.append(("UTC", "UTC"))
 		
 	def activateTimezone(self, index):
-		if sys.platform == "win32" or environ.get("HDS_PROGRAM") == "linux":
+		if sys.platform == "win32" or environ.get("HDS_PROGRAM") in ("linux", "macos"):  # MAC1312A: si macOS
 			# Programele de birou (Windows; Linux, PLO1312A) folosesc fusul sistemului, inclusiv regulile pentru ora de vara.
 			# Un nume IANA in TZ este interpretat gresit de biblioteca Windows.
 			environ.pop('TZ', None)

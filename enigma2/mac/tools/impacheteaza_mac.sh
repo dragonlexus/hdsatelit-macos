@@ -17,7 +17,7 @@ cp "$OUT/enigma2" "$C/MacOS/enigma2"; cp "$OUT/libhdspath.dylib" "$C/Frameworks/
 # radacina imaginii
 cp -R "$OUT/root" "$R/radacina"
 # poza de pornire (sigla HD Satelit pe grila receptoarelor) ca BMP 1280x720; fundalul fundal-pc.bmp vine din skin/usr
-$PY -m pip install -q --target "$OUT/pil" pillow >/dev/null 2>&1
+$PY -m pip install -q --break-system-packages --target "$OUT/pil" pillow >/dev/null 2>&1
 PYTHONPATH="$OUT/pil" $PY - "$B/win/instalator/poze/pornire-windows.png" "$R/radacina/usr/share/enigma2/pornire.bmp" <<'EOF'
 import sys
 from PIL import Image
@@ -31,7 +31,7 @@ EOF
 PYPRE=$($PY -c 'import sys; print(sys.base_prefix)')
 mkdir -p "$R/python/lib/python$PYV"
 (cd "$PYPRE/lib/python$PYV" && tar -c --exclude='test' --exclude='tests' --exclude='__pycache__' --exclude='idlelib' --exclude='tkinter' --exclude='turtledemo' --exclude='ensurepip' --exclude='site-packages' .) | (cd "$R/python/lib/python$PYV" && tar -x)
-[ -d "$OUT/site" ] || $PY -m pip install -q --target "$OUT/site" twisted pillow requests six pyopenssl cryptography service_identity
+[ -d "$OUT/site" ] || $PY -m pip install -q --break-system-packages --target "$OUT/site" twisted pillow requests six pyopenssl cryptography service_identity
 cp -R "$OUT/site" "$R/python/site"
 # GStreamer: pluginurile si GIO (TLS pentru HTTPS)
 cp -R "$BREW/lib/gstreamer-1.0" "$R/lib/"; rm -rf "$R/lib/gstreamer-1.0/include" "$R/lib/gstreamer-1.0/pkgconfig"
@@ -42,7 +42,8 @@ cat > "$C/MacOS/HDSatelit" <<'EOF'
 C="$(cd "$(dirname "$0")/.." && pwd)"; R="$C/Resources"
 DATA="$HOME/Library/Application Support/HD Satelit"
 mkdir -p "$DATA/root/etc/enigma2" "$DATA/root/home/root/logs" "$DATA/root/media/hdd/movie" "$DATA/root/var/lib/opkg/info"
-export HDS_APP="$R/radacina" HDS_DATA="$DATA" HDS_PC=1 HDS_PROGRAM="$C" HDS_RADACINA="$DATA/root"
+export HDS_APP="$R/radacina" HDS_DATA="$DATA" HDS_PC=1 HDS_PROGRAM=macos HDS_RADACINA="$DATA/root"
+export ENIGMA_SDL_TITLE="${ENIGMA_SDL_TITLE:-HD Satelit macOS}" LANG="${LANG:-en_US.UTF-8}"
 export prefix=/usr sysconfdir=/etc localstatedir=/var
 PYV=$(ls "$R/python/lib" | head -1)
 export PYTHONHOME="$R/python" PYTHONPATH="$R/radacina/usr/lib/enigma2/python:$R/python/site" PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX="$DATA/pyc"

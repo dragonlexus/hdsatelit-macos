@@ -55,7 +55,7 @@ MARCAJ_OS = "/etc/hdsatelit-os"
 
 def pePC():
 	"""True pe HD Satelit OS (marcajul din imagine) si in programele de birou (HDS_PROGRAM=windows|linux): ecranul PC-ului hotaraste, nu memoria placii"""
-	return os.path.exists(MARCAJ_OS) or os.environ.get("HDS_PROGRAM") in ("windows", "linux") or os.environ.get("HDS_PC") == "1"
+	return os.path.exists(MARCAJ_OS) or os.environ.get("HDS_PROGRAM") in ("windows", "linux", "macos") or os.environ.get("HDS_PC") == "1"
 # iesirea video aleasa (VideoOutput.py: config.av.hds_videomode, ex. "2160p50"); la pornirea temei (loadSkinData) setarea
 # nu e inca facuta (InitAVSwitch vine dupa), deci se citeste din settings, apoi modul de acum al placii
 SETTINGS = "/etc/enigma2/settings"
