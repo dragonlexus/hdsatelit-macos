@@ -42,20 +42,47 @@ for t in 8 20 40 $SEC; do
   screencapture -x "$OUT/capturi/app-${t}s.png" && echo "captura app ${t}s"
 done
 [ "${HDS_IPTV:-0}" = 1 ] && { grep -c "GET /canal.ts" "$OUT/http.log" | xargs echo "cereri HTTP ale canalului:"; }
-L="$DATA/root/home/root/logs/enigma2-consola.log"; cp "$L" "$OUT/app-consola.log" 2>/dev/null
-mkdir -p "$OUT/date-app"; cp -R "$DATA/root/home/root/logs" "$OUT/date-app/" 2>/dev/null
-cp ~/Library/Logs/DiagnosticReports/*enigma2* ~/Library/Logs/DiagnosticReports/*HDSatelit* "$OUT/date-app/" 2>/dev/null
-grep -iE "servicemp3|gst|playing|error|Traceback|eDVBServicePlay|SDL" "$OUT/app-consola.log" | tail -40
-tail -40 "$OUT/app-consola.log" 2>/dev/null
-PA=$(pgrep -f "HD Satelit.app/Contents/MacOS/enigma2" | head -1)
-if [ -n "$PA" ]; then
-  kill $PA; for i in $(seq 1 15); do kill -0 $PA 2>/dev/null || break; sleep 1; done
-  if kill -0 $PA 2>/dev/null; then echo "OPRIREA APLICATIEI SE AGATA dupa 15 s"; sample $PA 3 -file "$OUT/oprire-app-sample.txt" >/dev/null 2>&1; kill -9 $PA; else echo "aplicatia s-a oprit singura dupa SIGTERM in ${i} s"; fi
-fi
-# a doua pornire, fara canal: fundalul receptoarelor (cand nu ruleaza video) si setarile pastrate de la prima pornire
+LOGS="$DATA/root/home/root/logs"
+# oprirea: cum o cere omul (fel=term: SIGTERM, ca la deconectare; fel=quit: Cmd+Q / meniul HD Satelit > Quit, prin AppleScript).
+# Asteapta 25 s (paza iesirii din mytest.py inchide singura dupa 15 s si scrie stivele in enigma2-stive-iesire.txt); daca tot
+# ruleaza: sample, stivele Python la SIGUSR1 (enigma2-stive-mac.txt), apoi kill -9. Jurnalele se copiaza DUPA oprire.
+opreste() {
+  local fel=$1 et=$2 PA i
+  PA=$(pgrep -f "HD Satelit.app/Contents/MacOS/enigma2" | head -1)
+  [ -n "$PA" ] || { echo "OPRIRE $et: enigma2 nu mai rula"; return; }
+  if [ "$fel" = quit ]; then osascript -e 'tell application "HD Satelit" to quit' > "$OUT/osascript-$et.log" 2>&1 || kill -TERM $PA
+  else kill -TERM $PA; fi
+  for i in $(seq 1 25); do kill -0 $PA 2>/dev/null || break; sleep 1; done
+  if kill -0 $PA 2>/dev/null; then
+    echo "OPRIRE $et ($fel): SE AGATA dupa 25 s"; sample $PA 3 -file "$OUT/oprire-$et-sample.txt" >/dev/null 2>&1
+    kill -USR1 $PA; sleep 3; kill -9 $PA
+  else
+    echo "OPRIRE $et ($fel): procesul s-a terminat in ${i} s"
+  fi
+  sleep 1
+  mkdir -p "$OUT/date-app-$et"; cp -R "$LOGS" "$OUT/date-app-$et/" 2>/dev/null
+  for f in enigma2-stive-iesire.txt enigma2-stive-mac.txt; do
+    [ -s "$LOGS/$f" ] && { echo "--- $f ($et)"; head -80 "$LOGS/$f"; }
+  done
+  grep -E "paza iesirii|stivele pe macOS" "$LOGS/hds-interfata.log" "$LOGS/enigma2-consola.log" 2>/dev/null | tail -5
+  echo "Python separat lipsa: $(cat "$LOGS"/hds-interfata.log 2>/dev/null | grep -c 'interpretorul Python separat lipseste'), Cititor inchis: $(cat "$LOGS"/hds-interfata.log 2>/dev/null | grep -c 'Cititor inchis'), scrierea setarilor in fundal cazuta: $(cat "$LOGS"/hds-interfata.log 2>/dev/null | grep -c 'Background settings write failed')"
+}
+L="$LOGS/enigma2-consola.log"
+grep -iE "servicemp3|gst|playing|error|Traceback|eDVBServicePlay|SDL" "$L" | tail -40
+opreste term iptv
+cp "$L" "$OUT/app-consola.log" 2>/dev/null
+cp ~/Library/Logs/DiagnosticReports/*enigma2* ~/Library/Logs/DiagnosticReports/*HDSatelit* "$OUT/date-app-iptv/" 2>/dev/null
+# python3 al pachetului: aceeasi cale pe care o cheama interfata (cu mediul lansatorului)
+P3="/Applications/HD Satelit.app/Contents/Resources/python/bin/python3"
+[ -x "$P3" ] && PYTHONHOME="/Applications/HD Satelit.app/Contents/Resources/python" "$P3" -c 'import sys, ssl, json, sqlite3; print("python3 al pachetului:", sys.version.split()[0], sys.executable)' 2>&1 | tail -2 || echo "python3 al pachetului: LIPSESTE"
+# a doua pornire, fara canal: fundalul receptoarelor si setarile pastrate; oprita cu Cmd+Q (AppleScript)
 sed -i '' '/^config.tv.lastservice=/d' "$DATA/root/etc/enigma2/settings" 2>/dev/null
 open "/Applications/HD Satelit.app"; sleep 30; screencapture -x "$OUT/capturi/app-fara-canal-30s.png" && echo "captura app fara canal"
-pkill -f "HD Satelit.app/Contents/MacOS/enigma2"; sleep 3
+opreste quit fara-canal
+# a treia pornire, tot fara canal, oprita cu SIGTERM (desparte IPTV de felul opririi)
+open "/Applications/HD Satelit.app"; sleep 30
+opreste term fara-canal-term
+pkill -9 -f "HD Satelit.app/Contents/MacOS/enigma2"; sleep 2
 # Gatekeeper: aplicatia descarcata are carantina; fara semnatura Apple, spctl o respinge (omul o deschide o data din Setari)
 xattr -w com.apple.quarantine "0081;$(printf %x $(date +%s));Safari;" "/Applications/HD Satelit.app"
 spctl --assess --type execute -vv "/Applications/HD Satelit.app" 2>&1 | tee "$OUT/gatekeeper.txt"

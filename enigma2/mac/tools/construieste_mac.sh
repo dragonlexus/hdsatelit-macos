@@ -27,6 +27,18 @@ if [ ! -f "$DEPS/lib/pkgconfig/libdvbsi++.pc" ]; then
   (cd "$OUT/libdvbsi" && autoreconf -fi >/dev/null 2>&1 && ./configure -q --prefix="$DEPS" --disable-shared --enable-static >/dev/null && make -s -j$NPROC install >/dev/null) || { echo "libdvbsi++ CAZUT"; exit 1; }
 fi
 
+# 1b. giflib 5: enigma2 (lib/gdi/picload.cpp) cere API-ul giflib 5 (DGifOpenFileName cu eroare, DGifCloseFile cu eroare);
+# MacPorts (Intel) are inca giflib 4.2.3. Daca antetul prefixului e mai vechi de 5, giflib 5.2.2 se construieste static in deps
+# (si ca libungif, pe care configure il cauta intai), iar deps vine inaintea prefixului la compilare si la legare.
+if [ "$(sed -n 's/^#define GIFLIB_MAJOR[[:space:]]*\([0-9]*\).*/\1/p' "$BREW/include/gif_lib.h" 2>/dev/null | head -1)" != 5 ] && [ ! -f "$DEPS/lib/libgif.a" ]; then
+  echo "== $(date +%T) giflib 5 (prefixul are giflib $(grep -m1 GIFLIB_MAJOR "$BREW/include/gif_lib.h" 2>/dev/null | awk '{print $3}'))"
+  rm -rf "$OUT/giflib"; mkdir -p "$OUT/giflib" "$DEPS/lib" "$DEPS/include"
+  curl -fsSL -o "$OUT/giflib.tgz" https://downloads.sourceforge.net/project/giflib/giflib-5.2.2.tar.gz && tar -xzf "$OUT/giflib.tgz" -C "$OUT/giflib" --strip-components 1 \
+  && (cd "$OUT/giflib" && for f in dgif_lib egif_lib gifalloc gif_err gif_font gif_hash openbsd-reallocarray quantize; do cc -O2 -fPIC -c $f.c -o $f.o || exit 1; done \
+      && ar rcs "$DEPS/lib/libgif.a" *.o && cp "$DEPS/lib/libgif.a" "$DEPS/lib/libungif.a" && cp gif_lib.h "$DEPS/include/") \
+  && echo "giflib 5.2.2: construit" || echo "giflib 5.2.2: CAZUT (picload.cpp nu se va compila)"
+fi
+
 # 2. copia de compilare (sursa ramane neatinsa)
 echo "== $(date +%T) copia de compilare"
 rm -rf "$B"; mkdir -p "$B"; (cd "$SRC" && tar -c --exclude=.git .) | (cd "$B" && tar -x)
@@ -55,8 +67,9 @@ export PYTHON=$($PY -c 'import sys; print(sys.executable)')
 PYV=$($PY -c 'import sys; print("%d.%d" % sys.version_info[:2])'); PYPC=$($PY -c 'import sysconfig; print(sysconfig.get_config_var("LIBPC") or "")')
 export PKG_CONFIG_PATH="$PYPC:$BREW/opt/python@$PYV/lib/pkgconfig:$PKG_CONFIG_PATH"
 pkg-config --modversion python-$PYV-embed | xargs echo "python-$PYV-embed:"
-CPPF="-I$INC -include $INC/hdsmac.h -I$BREW/include -I$BREW/include/SDL2 -I$BREW/opt/jpeg-turbo/include -I$BREW/opt/giflib/include -DSDL_MAIN_HANDLED -D_DARWIN_C_SOURCE"
-LDF="-L$BREW/lib -L$BREW/opt/jpeg-turbo/lib -L$BREW/opt/giflib/lib"
+GIFI=""; GIFL=""; [ -f "$DEPS/lib/libgif.a" ] && { GIFI="-I$DEPS/include"; GIFL="-L$DEPS/lib"; }
+CPPF="-I$INC -include $INC/hdsmac.h $GIFI -I$BREW/include -I$BREW/include/SDL2 -I$BREW/opt/jpeg-turbo/include -I$BREW/opt/giflib/include -DSDL_MAIN_HANDLED -D_DARWIN_C_SOURCE"
+LDF="$GIFL -L$BREW/lib -L$BREW/opt/jpeg-turbo/lib -L$BREW/opt/giflib/lib"
 ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var \
   CPPFLAGS="$CPPF" CFLAGS="-O2 -g0" CXXFLAGS="-O2 -g0 -fpermissive -Wno-error -Wno-c++11-narrowing -Wno-register -Wno-deprecated-declarations -Wno-macro-redefined -Wno-unknown-warning-option" LDFLAGS="$LDF" \
   --with-libsdl=yes --with-boxtype=hdspc --with-gstreamer=yes > "$OUT/configure.log" 2>&1 || { tail -40 "$OUT/configure.log"; cp config.log "$OUT/"; exit 1; }
@@ -83,6 +96,10 @@ if [ -n "$DVBF" ]; then
 fi
 cc -O2 $TUN -I"$INC" -c mac/src/hdspath_mac.c -o "$OUT/hdspath.o" || exit 1
 c++ -O2 -dynamiclib -install_name @rpath/libhdspath.dylib "$OUT/hdspath.o" "$OUT/hdsmac.o" $TUNO -o "$OUT/libhdspath.dylib" > "$OUT/libhdspath.log" 2>&1 || { cat "$OUT/libhdspath.log" | head -30; exit 1; }
+# python3 al pachetului (procesele Python separate ale interfetei), legat de acelasi Python si de libhdspath (caile)
+cc -O2 $(pkg-config --cflags python-$PYV-embed) mac/src/python3_mac.c -o "$OUT/python3" $(pkg-config --libs python-$PYV-embed) \
+  -L"$OUT" -lhdspath -Wl,-rpath,@executable_path/../Frameworks > "$OUT/python3.log" 2>&1 && echo "python3 al pachetului: compilat" \
+  || { echo "python3 al pachetului: NU se compileaza"; head -20 "$OUT/python3.log"; }
 rm -f main/enigma2
 make -o Makefile -o config.status main/enigma2 LDFLAGS="$LDF $OUT/hdsmac_fir.o -L$OUT -lhdspath -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/../Frameworks -framework CoreFoundation" > "$OUT/liga.log" 2>&1
 tail -5 "$OUT/liga.log"

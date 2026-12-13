@@ -78,6 +78,16 @@ try:
 		print("[mytest] stivele la cererea paznicului:", e)
 except Exception as e:
 	print("[mytest] stivele la semnal:", e)
+# MAC1312A: macOS nu are SIGRTMIN (blocul de mai sus cade acolo): stivele tuturor firelor Python la SIGUSR1, ca o
+# interfata agatata pe Mac sa lase urma (kill -USR1 <pid>). Numai pe macOS; receptoarele raman ca mai sus.
+if __import__("sys").platform == "darwin":
+	try:
+		import faulthandler
+		import signal
+		_hdsStiveMac = open("/home/root/logs/enigma2-stive-mac.txt", "w")
+		faulthandler.register(signal.SIGUSR1, file=_hdsStiveMac, all_threads=True, chain=False)
+	except Exception as e:
+		print("[mytest] stivele pe macOS:", e)
 
 # HDSatelit 0.7.4: la o oprire cu SIGABRT (abort: exceptie C++ neprinsa, eroare glibc) sau SIGFPE, stiva Python a tuturor
 # firelor (si, cu Python 3.14, stiva C cu numele functiilor C++) in /home/root/logs/enigma2-stiva-semnal.txt; apoi semnalul merge
@@ -263,6 +273,8 @@ try:
 		print("[mytest] twisted pentru pluginuri:", e)
 
 	def runReactor():
+		if __import__("sys").platform == "darwin":
+			reactor.addSystemEventTrigger("before", "shutdown", _hdsPazaIesiriiMac)
 		reactor.run(installSignalHandlers=False)
 except ImportError:
 	print("twisted not available")
@@ -975,6 +987,22 @@ from Components.VolumeControl import VolumeControl
 # HDSatelit 0.7.8 (SSO, Vu+ Solo SE, e-mailul 6529): cat tine fiecare pas al iesirii interfetei (Components/HdsPaznic.py,
 # pasIesire): la sfarsitul procesului un rand in jurnalul paznicului si in hds-interfata.log spune ce a tinut ecranul
 # negru. Numai un ceas dupa fiecare pas; nu arunca.
+_HDS_PAZA_IESIRII_MAC_S = 15
+
+def _hdsPazaIesiriiMac():
+	"""MAC1312A: pe macOS nu exista hds-watchdog (receptorul opreste dupa 45 s o iesire care nu se termina). De la
+	oprirea buclei (Cmd+Q, butonul rosu, SIGTERM), daca procesul nu s-a terminat in 15 s, faulthandler scrie stivele
+	tuturor firelor Python in /home/root/logs/enigma2-stive-iesire.txt si inchide procesul (_exit 1); setarile sunt
+	scrise si de bataia de 10 s (configfile.salveazaSchimbarile). Numai pe macOS."""
+	global _hdsStiveIesire
+	try:
+		import faulthandler
+		_hdsStiveIesire = open("/home/root/logs/enigma2-stive-iesire.txt", "w")
+		faulthandler.dump_traceback_later(_HDS_PAZA_IESIRII_MAC_S, exit=True, file=_hdsStiveIesire)
+		print("[mytest] paza iesirii pe macOS: %d s" % _HDS_PAZA_IESIRII_MAC_S)
+	except Exception as e:
+		print("[mytest] paza iesirii pe macOS:", e)
+
 def _pasIesire(nume):
 	try:
 		from Components import HdsPaznic as _paznicIesire

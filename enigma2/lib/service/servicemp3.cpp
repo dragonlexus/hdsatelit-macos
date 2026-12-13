@@ -3771,7 +3771,16 @@ void eServiceMP3::gstBusCall(GstBus *bus, GstMessage *msg)
 		{
 			GstBufferingMode mode;
 			gst_message_parse_buffering(msg, &(m_bufferInfo.bufferPercent));
+#ifdef __APPLE__
+			/* MAC1312A: pe macOS Intel (glib din MacPorts) gint64 e long, iar int64_t e long long: pointerii nu se potrivesc */
+			{
+				gint64 ramas = 0;
+				gst_message_parse_buffering_stats(msg, &mode, &(m_bufferInfo.avgInRate), &(m_bufferInfo.avgOutRate), &ramas);
+				m_bufferInfo.bufferingLeft = ramas;
+			}
+#else
 			gst_message_parse_buffering_stats(msg, &mode, &(m_bufferInfo.avgInRate), &(m_bufferInfo.avgOutRate), &(m_bufferInfo.bufferingLeft));
+#endif
 			m_event((iPlayableService*)this, evBuffering);
 			break;
 		}
