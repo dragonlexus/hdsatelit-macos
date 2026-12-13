@@ -66,7 +66,7 @@ cat > "$C/MacOS/HDSatelit" <<'EOF'
 #!/bin/bash
 C="$(cd "$(dirname "$0")/.." && pwd)"; R="$C/Resources"
 DATA="$HOME/Library/Application Support/HD Satelit"
-mkdir -p "$DATA/root/etc/enigma2" "$DATA/root/home/root/logs" "$DATA/root/media/hdd/movie" "$DATA/root/var/lib/opkg/info" "$DATA/root/sys/class/net" "$DATA/root/proc/bus" "$DATA/root/tmp"
+mkdir -p "$DATA/root/etc/enigma2" "$DATA/root/home/root/logs" "$DATA/root/media/hdd/movie" "$DATA/root/var/lib/opkg/info" "$DATA/root/sys/class/net" "$DATA/root/proc/bus" "$DATA/root/tmp" "$DATA/root/var/run" "$DATA/root/run"
 [ -f "$DATA/root/etc/enigma2/settings" ] || cp -R -n "$R/radacina/usr/share/hdsatelit/seed/etc/." "$DATA/root/etc/" 2>/dev/null
 export HDS_APP="$R/radacina" HDS_DATA="$DATA" HDS_PC=1 HDS_PROGRAM=macos HDS_RADACINA="$DATA/root"
 export ENIGMA_SDL_TITLE="${ENIGMA_SDL_TITLE:-HD Satelit macOS}" LANG="${LANG:-en_US.UTF-8}"

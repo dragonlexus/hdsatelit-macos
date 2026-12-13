@@ -38,7 +38,11 @@ static const struct regula R[] = {
 	{"/usr/keys", 1}, {"/var/keys", 1}, {"/usr/emu_keys", 1}, {"/etc/tuxbox/config", 1}, {"/etc/hostname", 1},
 	{"/etc/fstab", 1}, {"/etc/inetd.conf", 1}, {"/etc/cron", 1}, {"/etc/enigma2.sh", 1},
 	{"/usr", 2}, {"/etc", 3}, {"/var/lib", 1}, {"/var/cache", 1}, {"/var/log", 1}, {"/var/volatile", 1},
-	{"/run/opkg.lock", 1}, {"/proc", 3}, {"/sys", 3}, {NULL, 0}
+	{"/run/opkg.lock", 1}, {"/proc", 3}, {"/sys", 3},
+	/* semnele interfetei (bataia paznicului, portul web, primul ecran): pe Mac /var/run e numai al lui root (rularea 23,
+	 * Errno 13). Ca /proc: scrierile merg in datele omului, citirile acolo cand fisierul exista, altfel ale sistemului
+	 * (socket-urile sistemului din /var/run, de ex. mDNSResponder, raman neatinse) */
+	{"/var/run", 3}, {"/run", 3}, {NULL, 0}
 };
 static const char *APP, *DATA; static int init;
 static void ini(void) { if (init) return; init = 1; APP = getenv("HDS_APP"); DATA = getenv("HDS_DATA"); }

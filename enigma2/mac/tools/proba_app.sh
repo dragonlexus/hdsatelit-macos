@@ -68,6 +68,7 @@ opreste() {
   done
   [ -s "$LOGS/python3-copii.log" ] && { echo "--- python3-copii.log ($et)"; grep -vE '^[0-9T:-]+Z pid=' "$LOGS/python3-copii.log" | sort | uniq -c | sort -rn | head -40; grep -cE '^[0-9T:-]+Z pid=' "$LOGS/python3-copii.log" | xargs echo "porniri de copii:"; }
   grep -E "paza iesirii|stivele pe macOS" "$LOGS/hds-interfata.log" "$LOGS/enigma2-consola.log" 2>/dev/null | tail -5
+  echo "Permission denied in jurnal: $(cat "$LOGS"/hds-interfata.log 2>/dev/null | grep -c 'Permission denied')"
   echo "Python separat lipsa: $(cat "$LOGS"/hds-interfata.log 2>/dev/null | grep -c 'interpretorul Python separat lipseste'), Cititor inchis: $(cat "$LOGS"/hds-interfata.log 2>/dev/null | grep -c 'Cititor inchis'), scrierea setarilor in fundal cazuta: $(cat "$LOGS"/hds-interfata.log 2>/dev/null | grep -c 'Background settings write failed')"
 }
 L="$LOGS/enigma2-consola.log"
