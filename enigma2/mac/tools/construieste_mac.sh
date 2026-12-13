@@ -13,7 +13,7 @@ DVBF=${4:-}; [ -n "$DVBF" ] && DVBF=$(cd "$DVBF" && pwd)
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 B=$OUT/build; ROOT=$OUT/root; DEPS=$OUT/deps
 BREW=${HDS_PREFIX:-$(brew --prefix 2>/dev/null || echo /opt/local)}   # Homebrew (Apple Silicon) sau MacPorts (/opt/local, Intel)
-PY=${HDS_PYTHON:-python3.13}
+PY=${HDS_PYTHON:-python3.14}
 export PATH="$BREW/opt/gettext/bin:$BREW/opt/libtool/libexec/gnubin:$PATH"
 export PKG_CONFIG_PATH="$DEPS/lib/pkgconfig:$BREW/opt/openssl@3/lib/pkgconfig:$BREW/opt/libxml2/lib/pkgconfig:$BREW/opt/jpeg-turbo/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
 NPROC=$(sysctl -n hw.ncpu)
@@ -51,6 +51,10 @@ echo "== $(date +%T) configure"
 autoreconf -fi > "$OUT/autoreconf.log" 2>&1 || { tail -30 "$OUT/autoreconf.log"; exit 1; }
 grep -q " -Werror " configure && sed -i '' "s/ -Werror / -Wno-format /g" configure.ac configure
 export PYTHON=$($PY -c 'import sys; print(sys.executable)')
+# enigma2 trebuie legat de ACELASI Python care intra in pachet (python-3.x-embed.pc al lui, nu python3-embed implicit din Homebrew)
+PYV=$($PY -c 'import sys; print("%d.%d" % sys.version_info[:2])'); PYPC=$($PY -c 'import sysconfig; print(sysconfig.get_config_var("LIBPC") or "")')
+export PKG_CONFIG_PATH="$PYPC:$BREW/opt/python@$PYV/lib/pkgconfig:$PKG_CONFIG_PATH"
+pkg-config --modversion python-$PYV-embed | xargs echo "python-$PYV-embed:"
 CPPF="-I$INC -include $INC/hdsmac.h -I$BREW/include -I$BREW/include/SDL2 -I$BREW/opt/jpeg-turbo/include -I$BREW/opt/giflib/include -DSDL_MAIN_HANDLED -D_DARWIN_C_SOURCE"
 LDF="-L$BREW/lib -L$BREW/opt/jpeg-turbo/lib -L$BREW/opt/giflib/lib"
 ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var \

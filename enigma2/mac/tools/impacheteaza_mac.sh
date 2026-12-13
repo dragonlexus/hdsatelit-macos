@@ -7,7 +7,7 @@
 # Folosire: mac/tools/impacheteaza_mac.sh <dosar iesire> [versiune]
 set -uo pipefail
 OUT=$(cd "${1:?iesire}" && pwd); VER=${2:-0.8.1}
-PY=${HDS_PYTHON:-python3.13}; PYV=$($PY -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+PY=${HDS_PYTHON:-python3.14}; PYV=$($PY -c 'import sys; print("%d.%d" % sys.version_info[:2])')
 BREW=${HDS_PREFIX:-$(brew --prefix 2>/dev/null || echo /opt/local)}; ARH=$(uname -m)
 B=$OUT/build
 APP="$OUT/pachet/HD Satelit.app"; C="$APP/Contents"; R="$C/Resources"

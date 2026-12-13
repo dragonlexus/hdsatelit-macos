@@ -4,7 +4,7 @@
 # Folosire: mac/tools/proba_pornire.sh <dosar iesire construieste_mac.sh> <secunde> [taste...]
 set -uo pipefail
 OUT=$(cd "${1:?iesire}" && pwd); SEC=${2:-60}
-PY=${HDS_PYTHON:-python3.13}
+PY=${HDS_PYTHON:-python3.14}
 DATA=$OUT/date-proba; rm -rf "$DATA"; mkdir -p "$DATA/root/etc/enigma2" "$DATA/root/home/root/logs" "$DATA/root/media/hdd" "$OUT/capturi"
 [ -d "$OUT/site" ] || $PY -m pip install -q --break-system-packages --target "$OUT/site" twisted pillow requests six pyopenssl cryptography service_identity 2>&1 | tail -3
 export HDS_APP="$OUT/root" HDS_DATA="$DATA" HDS_PC=1 HDS_PROGRAM=macos ENIGMA_SDL_TITLE="HD Satelit macOS" HDS_RADACINA="$DATA/root"

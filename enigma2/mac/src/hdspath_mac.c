@@ -164,6 +164,13 @@ static int h_link(const char *a, const char *b) { char x[PATH_MAX], y[PATH_MAX];
 DYLD_INTERPOSE(h_open, open)
 DYLD_INTERPOSE(h_openat, openat)
 DYLD_INTERPOSE(h_fopen, fopen)
+/* C++ (enigma2) si Python leaga variantele Darwin cu sufix (nm -u enigma2: _fopen$DARWIN_EXTSN), nu numai pe cele simple */
+FILE *hds_fopen_extsn(const char *, const char *) __asm("_fopen$DARWIN_EXTSN");
+char *hds_realpath_extsn(const char *, char *) __asm("_realpath$DARWIN_EXTSN");
+static FILE *h_fopen_extsn(const char *p, const char *m) { char _b[PATH_MAX]; p = strpbrk(m, "wa+") ? map_mode(p, _b, 1) : map(p, _b); return hds_fopen_extsn(p, m); }
+static char *h_realpath_extsn(const char *p, char *r) { M(p); return hds_realpath_extsn(p, r); }
+DYLD_INTERPOSE(h_fopen_extsn, hds_fopen_extsn)
+DYLD_INTERPOSE(h_realpath_extsn, hds_realpath_extsn)
 DYLD_INTERPOSE(h_freopen, freopen)
 DYLD_INTERPOSE(h_stat, stat)
 DYLD_INTERPOSE(h_lstat, lstat)
