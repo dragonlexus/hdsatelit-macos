@@ -44,6 +44,10 @@ cp -RL "$OUT/site" "$R/python/site"
 # GStreamer: pluginurile si GIO (TLS pentru HTTPS)
 cp -RL "$BREW/lib/gstreamer-1.0" "$R/lib/" 2>"$OUT/gst-copiere.log"   # -L: in Homebrew pluginurile sunt legaturi spre Cellar (cele rupte se sar); rm -rf "$R/lib/gstreamer-1.0/include" "$R/lib/gstreamer-1.0/pkgconfig"
 rm -f "$R"/lib/gstreamer-1.0/libgstpython*   # gst-python cere alt Python (al Homebrew), nu cel al programului
+# pluginurile cu ferestre GTK/Qt (gtk3 si gtk4 in acelasi proces se bat la nivel Objective-C) nu trebuie: imaginea vine prin appsink
+rm -f "$R"/lib/gstreamer-1.0/libgstgtk* "$R"/lib/gstreamer-1.0/libgstqml* "$R"/lib/gstreamer-1.0/libgstqt* "$R"/lib/gstreamer-1.0/libgstqt6*
+# cititorul de pluginuri al GStreamer (proces separat), langa enigma2, ca @executable_path/../Frameworks sa fie acelasi
+for sc in "$BREW"/libexec/gstreamer-1.0/gst-plugin-scanner "$BREW"/opt/gstreamer/libexec/gstreamer-1.0/gst-plugin-scanner; do [ -f "$sc" ] && { cp -L "$sc" "$C/MacOS/gst-plugin-scanner"; break; }; done
 mkdir -p "$R/lib/gio/modules"; cp "$BREW"/lib/gio/modules/libgio*.so "$R/lib/gio/modules/" 2>/dev/null
 # lansatorul: variabilele ca pe Windows (hdsatelit.c), datele omului in ~/Library/Application Support/HD Satelit
 cat > "$C/MacOS/HDSatelit" <<'EOF'
@@ -57,7 +61,7 @@ export ENIGMA_SDL_TITLE="${ENIGMA_SDL_TITLE:-HD Satelit macOS}" LANG="${LANG:-en
 export prefix=/usr sysconfdir=/etc localstatedir=/var
 PYV=$(ls "$R/python/lib" | head -1)
 export PYTHONHOME="$R/python" PYTHONPATH="$R/radacina/usr/lib/enigma2/python:$R/python/site" PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX="$DATA/pyc"
-export GST_PLUGIN_SYSTEM_PATH="$R/lib/gstreamer-1.0" GST_PLUGIN_PATH="" GST_REGISTRY="$DATA/gst-registry-$(uname -m).bin" GST_REGISTRY_FORK=no
+export GST_PLUGIN_SYSTEM_PATH="$R/lib/gstreamer-1.0" GST_PLUGIN_PATH="" GST_REGISTRY="$DATA/gst-registry-$(uname -m).bin" GST_PLUGIN_SCANNER="$C/MacOS/gst-plugin-scanner"
 export GIO_MODULE_DIR="$R/lib/gio/modules" SSL_CERT_FILE="$R/python/site/certifi/cacert.pem"
 export HDS_PORNIRE_BMP=/usr/share/enigma2/pornire.bmp
 # sdl2-compat (SDL2 din Homebrew) incarca SDL3 dupa nume (dlopen "libSDL3.0.dylib"): il cauta si in Frameworks
@@ -74,7 +78,8 @@ echo "== $(date +%T) biblioteci"
 # sdl2-compat cauta intai „@loader_path/libSDL3.dylib” (libsdl-org/sdl2-compat, src/sdl2_compat.c): exact acest nume
 for s3 in "$BREW"/lib/libSDL3.dylib "$BREW"/opt/sdl3/lib/libSDL3.dylib; do [ -f "$s3" ] && { cp -L "$s3" "$C/Frameworks/libSDL3.dylib"; break; }; done
 S3=(); for f in "$C"/Frameworks/libSDL3*.dylib; do [ -f "$f" ] && S3+=("$f"); done
-python3 "$B/mac/tools/aduna_biblioteci.py" "$C" "$BREW" "$C/MacOS/enigma2" "${S3[@]}" "$C/Frameworks/libhdspath.dylib" "$R/python" "$R/lib" 2>&1 | tee "$OUT/biblioteci.log" | tail -15
+SC=(); [ -f "$C/MacOS/gst-plugin-scanner" ] && SC=("$C/MacOS/gst-plugin-scanner")
+python3 "$B/mac/tools/aduna_biblioteci.py" "$C" "$BREW" "$C/MacOS/enigma2" "${SC[@]}" "${S3[@]}" "$C/Frameworks/libhdspath.dylib" "$R/python" "$R/lib" 2>&1 | tee "$OUT/biblioteci.log" | tail -15
 # Info.plist si iconita
 mkdir -p "$OUT/icon.iconset"
 sips -s format png "$B/win/launcher/hdsatelit.ico" --out "$OUT/icon.png" >/dev/null 2>&1 || cp "$B/win/instalator/poze/pornire-windows.png" "$OUT/icon.png"

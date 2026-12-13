@@ -37,7 +37,9 @@ void *fir_enigma2(void *p)
 		if (_NSGetExecutablePath(cale, &n) == 0)
 			execv(cale, a->argv);
 	}
-	exit(r); /* enigma2 a iesit: se termina tot procesul, si bucla SDL de pe firul principal */
+	/* enigma2 a iesit (setarile sunt deja scrise de Python): procesul se termina fara destructorii globali. Destructorul lui
+	 * gSDLDC ar inchide fereastra de pe acest fir, iar AppKit opreste atunci programul cu SIGTRAP („enigma2 quit unexpectedly”) */
+	_exit(r);
 	return nullptr;
 }
 }

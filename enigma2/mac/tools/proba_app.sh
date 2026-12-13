@@ -16,13 +16,14 @@ mkdir -p "$DATA/root/etc/enigma2"
 # datele de inceput ale pachetului (lansatorul le copiaza numai cand lipsesc setarile; aici le punem inainte de setarile probei)
 cp -R "/Applications/HD Satelit.app/Contents/Resources/radacina/usr/share/hdsatelit/seed/etc/." "$DATA/root/etc/" 2>/dev/null
 # fara expertul primei porniri
-printf 'config.misc.firstrun=false\nconfig.misc.languageselected=true\nconfig.misc.videowizardenabled=false\n' >> "$DATA/root/etc/enigma2/settings"
+printf 'config.misc.firstrun=false\nconfig.misc.languageselected=true\nconfig.misc.videowizardenabled=false\nconfig.hdsatelit.cautaSetariAnuntat=true\n' >> "$DATA/root/etc/enigma2/settings"
 if [ "${HDS_IPTV:-0}" = 1 ]; then
   # flux TS generat local (culori testsrc2 + ton), servit prin HTTP de Python-ul sistemului: un canal IPTV fara nimic din afara.
   # Canalul se porneste fara taste: e ultimul canal din setari (config.tv.lastservice/lastroot), ca in proba WIN1112B.
   mkdir -p "$OUT/iptv"; ffmpeg -loglevel error -y -f lavfi -i testsrc2=size=1280x720:rate=25 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 300 \
     -af volume=0.05 -c:v libx264 -preset ultrafast -g 25 -b:v 2M -c:a aac -b:a 128k -f mpegts "$OUT/iptv/canal.ts"
   (cd "$OUT/iptv" && /usr/bin/python3 -m http.server 8090 --bind 127.0.0.1 > "$OUT/http.log" 2>&1 &)
+  sleep 3; curl -s -o /dev/null -w "serverul de proba: HTTP %{http_code}, %{size_download} octeti\n" -r 0-99999 http://127.0.0.1:8090/canal.ts
   REF="4097:0:1:0:0:0:0:0:0:0:http%3a//127.0.0.1%3a8090/canal.ts:Canal de proba"
   printf '#NAME Favorite (TV)\n#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.proba.tv" ORDER BY bouquet\n' > "$DATA/root/etc/enigma2/bouquets.tv"
   printf '#NAME Proba Mac\n#SERVICE %s\n#DESCRIPTION Canal de proba\n' "$REF" > "$DATA/root/etc/enigma2/userbouquet.proba.tv"

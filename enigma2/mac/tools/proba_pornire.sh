@@ -16,7 +16,7 @@ export HDS_PORNIRE_BMP=/usr/share/enigma2/pornire.bmp
 export ENIGMA_DEBUG_LVL=4
 B_=${HDS_PREFIX:-$(brew --prefix 2>/dev/null)}; export DYLD_FALLBACK_LIBRARY_PATH="$B_/lib:/usr/local/lib:/usr/lib"
 PF=$OUT/root/usr/share/enigma2; [ -f "$PF/pornire.bmp" ] || cp "$OUT/build/win/instalator/poze/pornire-windows.png" "$PF/pornire-proba.png" 2>/dev/null
-mkdir -p "$DATA/root/etc/enigma2"; printf 'config.misc.firstrun=false\nconfig.misc.languageselected=true\nconfig.misc.videowizardenabled=false\n' >> "$DATA/root/etc/enigma2/settings"
+mkdir -p "$DATA/root/etc/enigma2"; printf 'config.misc.firstrun=false\nconfig.misc.languageselected=true\nconfig.misc.videowizardenabled=false\nconfig.hdsatelit.cautaSetariAnuntat=true\n' >> "$DATA/root/etc/enigma2/settings"
 [ -n "${HDS_SETARI:-}" ] && cp "$HDS_SETARI" "$DATA/root/etc/enigma2/settings"
 cd "$OUT"
 # proba caii fara enigma2: interpunerea dyld muta caile? (libhdspath.dylib)
