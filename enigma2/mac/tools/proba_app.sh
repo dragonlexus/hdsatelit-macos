@@ -50,6 +50,8 @@ opreste() {
   local fel=$1 et=$2 PA i
   PA=$(pgrep -f "HD Satelit.app/Contents/MacOS/enigma2" | head -1)
   [ -n "$PA" ] || { echo "OPRIRE $et: enigma2 nu mai rula"; return; }
+  ps -Eww -o command= -p $PA | tr ' ' '\n' | grep -E '^[A-Z_][A-Z0-9_]*=' | grep -vE '^(SSH|GITHUB|RUNNER|ACTIONS)_' | sort > "$OUT/mediu-enigma2-$et.txt"
+  echo "mediul enigma2 ($et): $(wc -l < "$OUT/mediu-enigma2-$et.txt") variabile"; grep -E '^(PYTHON|PATH|HDS_|DYLD|HOME|TMPDIR|LANG|LC_)' "$OUT/mediu-enigma2-$et.txt"
   if [ "$fel" = quit ]; then osascript -e 'tell application "HD Satelit" to quit' > "$OUT/osascript-$et.log" 2>&1 || kill -TERM $PA
   else kill -TERM $PA; fi
   for i in $(seq 1 25); do kill -0 $PA 2>/dev/null || break; sleep 1; done
@@ -64,6 +66,7 @@ opreste() {
   for f in enigma2-stive-iesire.txt enigma2-stive-mac.txt; do
     [ -s "$LOGS/$f" ] && { echo "--- $f ($et)"; head -80 "$LOGS/$f"; }
   done
+  [ -s "$LOGS/python3-copii.log" ] && { echo "--- python3-copii.log ($et)"; grep -vE '^[0-9T:-]+Z pid=' "$LOGS/python3-copii.log" | sort | uniq -c | sort -rn | head -40; grep -cE '^[0-9T:-]+Z pid=' "$LOGS/python3-copii.log" | xargs echo "porniri de copii:"; }
   grep -E "paza iesirii|stivele pe macOS" "$LOGS/hds-interfata.log" "$LOGS/enigma2-consola.log" 2>/dev/null | tail -5
   echo "Python separat lipsa: $(cat "$LOGS"/hds-interfata.log 2>/dev/null | grep -c 'interpretorul Python separat lipseste'), Cititor inchis: $(cat "$LOGS"/hds-interfata.log 2>/dev/null | grep -c 'Cititor inchis'), scrierea setarilor in fundal cazuta: $(cat "$LOGS"/hds-interfata.log 2>/dev/null | grep -c 'Background settings write failed')"
 }
