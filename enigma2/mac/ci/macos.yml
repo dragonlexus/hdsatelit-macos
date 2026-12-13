@@ -1,20 +1,15 @@
 # HD Satelit pentru macOS (MAC1312A): constructia si proba pe masinile macOS gratuite ale GitHub Actions (depozit public).
-# Se copiaza in .github/workflows/macos.yml al depozitului de constructie; enigma2/ = sursa imaginii, skin/usr = tema.
+# Se copiaza in .github/workflows/macos.yml al depozitului de constructie; enigma2/ = sursa imaginii, skin/usr = tema,
+# tuner/dvbfals = tunerul receptorului prin retea.
+# Apple Silicon (arm64): bibliotecile din Homebrew. Intel (x86_64): Homebrew nu mai are biblioteci gata facute pentru Intel
+# (Tier 3 din septembrie 2026, totul s-ar compila din sursa), deci pe Intel bibliotecile vin din MacPorts (/opt/local).
 name: macos
 on:
   push:
   workflow_dispatch:
 jobs:
-  construieste:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: macos-15
-            arh: arm64
-          - runner: macos-15-intel
-            arh: x86_64
-    runs-on: ${{ matrix.runner }}
+  arm64:
+    runs-on: macos-15
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +36,54 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: hdsatelit-macos-${{ matrix.arh }}
+          name: hdsatelit-macos-${{ github.job }}
+          path: |
+            iesire/*.log
+            iesire/*.txt
+            iesire/capturi/
+            iesire/config.log
+            iesire/*.dmg
+            iesire/date-proba/root/home/root/logs/
+            brew-versiuni.txt
+          if-no-files-found: ignore
+  x86_64:
+    runs-on: macos-15-intel
+    timeout-minutes: 240
+    env:
+      HDS_PREFIX: /opt/local
+      HDS_PYTHON: /opt/local/bin/python3.13
+    steps:
+      - uses: actions/checkout@v4
+      - name: biblioteci MacPorts
+        timeout-minutes: 100
+        run: |
+          U=$(curl -s https://api.github.com/repos/macports/macports-base/releases/latest | python3 -c 'import sys,json; print([a["browser_download_url"] for a in json.load(sys.stdin)["assets"] if a["name"].endswith("-15-Sequoia.pkg")][0])')
+          echo "MacPorts: $U"; curl -sL -o mp.pkg "$U" && sudo installer -pkg mp.pkg -target / >/dev/null
+          echo /opt/local/bin >> $GITHUB_PATH; echo /opt/local/sbin >> $GITHUB_PATH
+          sudo /opt/local/bin/port -N selfupdate >/dev/null
+          for p in autoconf automake libtool pkgconfig gettext swig swig-python libsdl2 gstreamer1 gstreamer1-gst-plugins-base gstreamer1-gst-plugins-good gstreamer1-gst-plugins-bad gstreamer1-gst-plugins-ugly gstreamer1-gst-libav freetype fribidi libpng libjpeg-turbo giflib libxml2 libsigcxx3 openssl3 webp python313 py313-pip ffmpeg; do
+            sudo /opt/local/bin/port -N install $p >/dev/null 2>&1 && echo "ok $p" || echo "CAZUT $p"
+          done
+          /opt/local/bin/port installed > brew-versiuni.txt
+      - name: construieste
+        timeout-minutes: 45
+        run: bash enigma2/mac/tools/construieste_mac.sh enigma2 skin/usr iesire tuner/dvbfals
+      - name: proba pornire
+        if: always()
+        timeout-minutes: 5
+        run: bash enigma2/mac/tools/proba_pornire.sh iesire 60 || true
+      - name: pachet .app si .dmg
+        if: always()
+        timeout-minutes: 25
+        run: bash enigma2/mac/tools/impacheteaza_mac.sh iesire || true
+      - name: proba aplicatie (din .dmg, cu un canal IPTV local)
+        if: always()
+        timeout-minutes: 8
+        run: HDS_IPTV=1 bash enigma2/mac/tools/proba_app.sh iesire 70 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hdsatelit-macos-${{ github.job }}
           path: |
             iesire/*.log
             iesire/*.txt

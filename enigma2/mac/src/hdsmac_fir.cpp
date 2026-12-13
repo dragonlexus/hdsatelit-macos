@@ -58,6 +58,8 @@ extern "C" void hdsMacPeFirulPrincipal(void (*f)(void *), void *arg, int asteapt
 int main(int argc, char **argv)
 {
 	principal = pthread_self();
+	setvbuf(stdout, nullptr, _IOLBF, 0); /* jurnalul consolei pe rand, si cand iesirea e un fisier (lansatorul .app) */
+	setvbuf(stderr, nullptr, _IONBF, 0);
 	signal(SIGPIPE, SIG_IGN); /* pe Linux trimiterile folosesc MSG_NOSIGNAL; pe Darwin il ignoram pentru tot procesul */
 	static Argumente a = {argc, argv};
 	pthread_attr_t at;

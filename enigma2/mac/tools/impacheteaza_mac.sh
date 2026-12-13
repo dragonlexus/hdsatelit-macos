@@ -8,7 +8,7 @@
 set -uo pipefail
 OUT=$(cd "${1:?iesire}" && pwd); VER=${2:-0.8.1}
 PY=${HDS_PYTHON:-python3.13}; PYV=$($PY -c 'import sys; print("%d.%d" % sys.version_info[:2])')
-BREW=$(brew --prefix); ARH=$(uname -m)
+BREW=${HDS_PREFIX:-$(brew --prefix 2>/dev/null || echo /opt/local)}; ARH=$(uname -m)
 B=$OUT/build
 APP="$OUT/pachet/HD Satelit.app"; C="$APP/Contents"; R="$C/Resources"
 rm -rf "$OUT/pachet"; mkdir -p "$C/MacOS" "$C/Frameworks" "$R/python/lib" "$R/lib"
@@ -56,7 +56,9 @@ EOF
 chmod +x "$C/MacOS/HDSatelit"
 # bibliotecile: enigma2, modulele Python compilate si pluginurile GStreamer -> Contents/Frameworks
 echo "== $(date +%T) biblioteci"
-python3 "$B/mac/tools/aduna_biblioteci.py" "$C" "$BREW" "$C/MacOS/enigma2" "$C/Frameworks/libhdspath.dylib" "$R/python" "$R/lib" 2>&1 | tee "$OUT/biblioteci.log" | tail -15
+# Homebrew: sdl2 e sdl2-compat (API-ul SDL2 peste SDL3), care incarca SDL3 la pornire (dlopen) din dosarul lui: SDL3 langa el
+for s3 in "$BREW"/lib/libSDL3.0.dylib "$BREW"/opt/sdl3/lib/libSDL3.0.dylib; do [ -f "$s3" ] && { cp "$s3" "$C/Frameworks/"; break; }; done
+python3 "$B/mac/tools/aduna_biblioteci.py" "$C" "$BREW" "$C/MacOS/enigma2" $(ls "$C"/Frameworks/libSDL3*.dylib 2>/dev/null) "$C/Frameworks/libhdspath.dylib" "$R/python" "$R/lib" 2>&1 | tee "$OUT/biblioteci.log" | tail -15
 # Info.plist si iconita
 mkdir -p "$OUT/icon.iconset"
 sips -s format png "$B/win/launcher/hdsatelit.ico" --out "$OUT/icon.png" >/dev/null 2>&1 || cp "$B/win/instalator/poze/pornire-windows.png" "$OUT/icon.png"

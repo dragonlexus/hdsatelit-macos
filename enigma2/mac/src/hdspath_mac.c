@@ -147,7 +147,6 @@ static int h_statfs(const char *p, struct statfs *s) { M(p); return statfs(p, s)
 static int h_statvfs(const char *p, struct statvfs *s) { M(p); return statvfs(p, s); }
 static int h_rename(const char *a, const char *b) { char x[PATH_MAX], y[PATH_MAX]; a = map_mode(a, x, 1); b = map_mode(b, y, 1); return rename(a, b); }
 static char *h_realpath(const char *p, char *r) { M(p); return realpath(p, r); }
-static void *h_dlopen(const char *p, int f) { char b[PATH_MAX]; if (p) p = map(p, b); return dlopen(p, f); }
 static int h_utimes(const char *p, const struct timeval t[2]) { W(p); return utimes(p, t); }
 static int h_utimensat(int d, const char *p, const struct timespec t[2], int f) { W(p); return utimensat(d, p, t, f); }
 static int h_chown(const char *p, uid_t u, gid_t g) { W(p); return chown(p, u, g); }
@@ -177,7 +176,8 @@ DYLD_INTERPOSE(h_statfs, statfs)
 DYLD_INTERPOSE(h_statvfs, statvfs)
 DYLD_INTERPOSE(h_rename, rename)
 DYLD_INTERPOSE(h_realpath, realpath)
-DYLD_INTERPOSE(h_dlopen, dlopen)
+/* dlopen NU se interpune: dyld cauta @loader_path/@rpath dupa imaginea care cheama, iar prin noi ar fi libhdspath (asa
+ * sdl2-compat nu-si mai gasea SDL3). Python deschide modulele cu caile adevarate din sys.path. */
 DYLD_INTERPOSE(h_utimes, utimes)
 DYLD_INTERPOSE(h_utimensat, utimensat)
 DYLD_INTERPOSE(h_chown, chown)

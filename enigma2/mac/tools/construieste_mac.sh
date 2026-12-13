@@ -12,11 +12,12 @@ SRC=$(cd "${1:?sursa enigma2}" && pwd); SKIN=$(cd "${2:?skin/usr}" && pwd); OUT=
 DVBF=${4:-}; [ -n "$DVBF" ] && DVBF=$(cd "$DVBF" && pwd)
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 B=$OUT/build; ROOT=$OUT/root; DEPS=$OUT/deps
-BREW=$(brew --prefix)
+BREW=${HDS_PREFIX:-$(brew --prefix 2>/dev/null || echo /opt/local)}   # Homebrew (Apple Silicon) sau MacPorts (/opt/local, Intel)
 PY=${HDS_PYTHON:-python3.13}
 export PATH="$BREW/opt/gettext/bin:$BREW/opt/libtool/libexec/gnubin:$PATH"
 export PKG_CONFIG_PATH="$DEPS/lib/pkgconfig:$BREW/opt/openssl@3/lib/pkgconfig:$BREW/opt/libxml2/lib/pkgconfig:$BREW/opt/jpeg-turbo/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
 NPROC=$(sysctl -n hw.ncpu)
+command -v libtoolize >/dev/null || export LIBTOOLIZE=glibtoolize   # MacPorts are numai glibtoolize
 echo "== $(date +%T) arhitectura $(uname -m), $(sw_vers -productVersion), Python $($PY -V 2>&1), $NPROC nuclee"
 
 # 1. libdvbsi++ (oe-alliance), ca pe Windows: nu e in Homebrew
