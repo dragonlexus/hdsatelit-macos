@@ -6,6 +6,7 @@
 # Iese: <iesire>/build (copia compilata), <iesire>/root (radacina programului: usr/lib/enigma2, usr/share/enigma2 ...),
 #       <iesire>/make.log, <iesire>/enigma2 (binarul), <iesire>/libhdspath.dylib.
 set -uo pipefail
+export LC_ALL=C   # sed-ul BSD se opreste la octetii care nu sunt UTF-8 („illegal byte sequence”)
 SRC=$(cd "${1:?sursa enigma2}" && pwd); SKIN=$(cd "${2:?skin/usr}" && pwd); OUT=${3:?iesire}
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 B=$OUT/build; ROOT=$OUT/root; DEPS=$OUT/deps
@@ -42,11 +43,13 @@ for f in $(cd "$B/win/include" && find linux -type f); do [ -f "$INC/$f" ] || { 
 echo "== $(date +%T) configure"
 autoreconf -fi > "$OUT/autoreconf.log" 2>&1 || { tail -30 "$OUT/autoreconf.log"; exit 1; }
 grep -q " -Werror " configure && sed -i '' "s/ -Werror / -Wno-format /g" configure.ac configure
+# clang verifica antetele sigc++ 3.x (try in exception_catch.h) chiar daca nu sunt folosite: fara -fno-exceptions pe Mac
+sed -i '' 's/ENIGMA2_CFLAGS="-fno-rtti -fno-exceptions"/ENIGMA2_CFLAGS="-fno-rtti"/' configure.ac configure
 export PYTHON=$($PY -c 'import sys; print(sys.executable)')
 CPPF="-I$INC -include $INC/hdsmac.h -I$BREW/include -I$BREW/include/SDL2 -I$BREW/opt/jpeg-turbo/include -I$BREW/opt/giflib/include -DSDL_MAIN_HANDLED -D_DARWIN_C_SOURCE"
 LDF="-L$BREW/lib -L$BREW/opt/jpeg-turbo/lib -L$BREW/opt/giflib/lib"
 ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var \
-  CPPFLAGS="$CPPF" CFLAGS="-O2 -g0" CXXFLAGS="-O2 -g0 -fpermissive -Wno-error -Wno-c++11-narrowing -Wno-register -Wno-deprecated-declarations" LDFLAGS="$LDF" \
+  CPPFLAGS="$CPPF" CFLAGS="-O2 -g0" CXXFLAGS="-O2 -g0 -fpermissive -Wno-error -Wno-c++11-narrowing -Wno-register -Wno-deprecated-declarations -Wno-macro-redefined -Wno-unknown-warning-option" LDFLAGS="$LDF" \
   --with-libsdl=yes --with-boxtype=hdspc --with-gstreamer=yes > "$OUT/configure.log" 2>&1 || { tail -40 "$OUT/configure.log"; cp config.log "$OUT/"; exit 1; }
 cp config.log "$OUT/"
 

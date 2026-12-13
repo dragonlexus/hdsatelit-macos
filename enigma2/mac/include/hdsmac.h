@@ -51,6 +51,24 @@
 #ifndef TEMP_FAILURE_RETRY
 #define TEMP_FAILURE_RETRY(e) ({ long _r; do _r = (long)(e); while (_r == -1L && errno == EINTR); _r; })
 #endif
+/* fdatasync nu e declarat pe Darwin: fsync scrie si datele */
+#define fdatasync(fd) fsync(fd)
+/* directiile _IOC Linux, cerute de EVIOCGNAME/EVIOCGBIT din linux/input.h (numai valori; macrourile _IOC sunt ale Darwin) */
+#ifndef _IOC_NONE
+#define _IOC_NONE 0U
+#endif
+#ifndef _IOC_WRITE
+#define _IOC_WRITE 1U
+#endif
+#ifndef _IOC_READ
+#define _IOC_READ 2U
+#endif
+/* ASSERT vine din lib/base/eerror.h; unele antete (smartptr.h) il folosesc in sabloane inainte sa fie inclus. gcc amana
+ * cautarea numelui, clang nu: aici o varianta de rezerva, inlocuita de cea din eerror.h cand acesta e inclus */
+#if defined(__cplusplus) && !defined(ASSERT)
+#include <stdlib.h>
+#define ASSERT(x) do { if (!(x)) abort(); } while (0)
+#endif
 #ifndef SIGPWR
 #define SIGPWR 30
 #endif

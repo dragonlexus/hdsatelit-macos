@@ -12,7 +12,12 @@
 extern "C" int sys_ioprio_set(int, int, int);
 extern "C" int sys_ioprio_get(int, int);
 
-#ifndef __NR_ioprio_set
+#if defined(__APPLE__)
+	/* MAC1312A: Darwin n-are prioritati de I/O pe proces; ioprio_set/get nu fac nimic */
+	#define __NR_ioprio_set -1
+	#define __NR_ioprio_get -1
+	#define syscall(n, ...) ((void)(n), 0)
+#elif !defined(__NR_ioprio_set)
 	#if defined(__i386__)
 		#define __NR_ioprio_set		289
 		#define __NR_ioprio_get		290

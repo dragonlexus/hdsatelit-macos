@@ -1,0 +1,97 @@
+#!/bin/bash
+# HD Satelit pentru macOS (MAC1312A): aduna „HD Satelit.app” si „HDSatelit-<versiune>-macOS-<arh>.dmg” din ce a facut
+# construieste_mac.sh: enigma2 + libhdspath.dylib, toate bibliotecile Homebrew de care depinde (dylibbundler, in
+# Contents/Frameworks), Python integrat (biblioteca standard + twisted etc.), pluginurile GStreamer, radacina imaginii,
+# poza de pornire si fundalul ca pe receptoare. Semnare ad-hoc (fara cont Apple Developer; pe arm64 e obligatorie).
+# .dmg cu un singur ecran: aplicatia si scurtatura spre Aplicatii (omul trage iconita).
+# Folosire: mac/tools/impacheteaza_mac.sh <dosar iesire> [versiune]
+set -uo pipefail
+OUT=$(cd "${1:?iesire}" && pwd); VER=${2:-0.8.1}
+PY=${HDS_PYTHON:-python3.13}; PYV=$($PY -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+BREW=$(brew --prefix); ARH=$(uname -m)
+B=$OUT/build
+APP="$OUT/pachet/HD Satelit.app"; C="$APP/Contents"; R="$C/Resources"
+rm -rf "$OUT/pachet"; mkdir -p "$C/MacOS" "$C/Frameworks" "$R/python/lib" "$R/lib"
+echo "== $(date +%T) .app"
+cp "$OUT/enigma2" "$C/MacOS/enigma2"; cp "$OUT/libhdspath.dylib" "$C/Frameworks/"
+# radacina imaginii
+cp -R "$OUT/root" "$R/radacina"
+# poza de pornire (sigla HD Satelit pe grila receptoarelor) ca BMP 1280x720; fundalul fundal-pc.bmp vine din skin/usr
+$PY -m pip install -q --target "$OUT/pil" pillow >/dev/null 2>&1
+PYTHONPATH="$OUT/pil" $PY - "$B/win/instalator/poze/pornire-windows.png" "$R/radacina/usr/share/enigma2/pornire.bmp" <<'EOF'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB")
+sc = max(1280 / im.width, 720 / im.height)
+im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+x, y = (im.width - 1280) // 2, (im.height - 720) // 2
+im.crop((x, y, x + 1280, y + 720)).save(sys.argv[2], "BMP")
+EOF
+# Python: biblioteca standard (fara teste) + pachetele de care are nevoie interfata
+PYPRE=$($PY -c 'import sys; print(sys.base_prefix)')
+mkdir -p "$R/python/lib/python$PYV"
+(cd "$PYPRE/lib/python$PYV" && tar -c --exclude='test' --exclude='tests' --exclude='__pycache__' --exclude='idlelib' --exclude='tkinter' --exclude='turtledemo' --exclude='ensurepip' --exclude='site-packages' .) | (cd "$R/python/lib/python$PYV" && tar -x)
+[ -d "$OUT/site" ] || $PY -m pip install -q --target "$OUT/site" twisted pillow requests six pyopenssl cryptography service_identity
+cp -R "$OUT/site" "$R/python/site"
+# GStreamer: pluginurile si GIO (TLS pentru HTTPS)
+cp -R "$BREW/lib/gstreamer-1.0" "$R/lib/"; rm -rf "$R/lib/gstreamer-1.0/include" "$R/lib/gstreamer-1.0/pkgconfig"
+mkdir -p "$R/lib/gio/modules"; cp "$BREW"/lib/gio/modules/libgio*.so "$R/lib/gio/modules/" 2>/dev/null
+# lansatorul: variabilele ca pe Windows (hdsatelit.c), datele omului in ~/Library/Application Support/HD Satelit
+cat > "$C/MacOS/HDSatelit" <<'EOF'
+#!/bin/bash
+C="$(cd "$(dirname "$0")/.." && pwd)"; R="$C/Resources"
+DATA="$HOME/Library/Application Support/HD Satelit"
+mkdir -p "$DATA/root/etc/enigma2" "$DATA/root/home/root/logs" "$DATA/root/media/hdd/movie" "$DATA/root/var/lib/opkg/info"
+export HDS_APP="$R/radacina" HDS_DATA="$DATA" HDS_PC=1 HDS_PROGRAM="$C" HDS_RADACINA="$DATA/root"
+export prefix=/usr sysconfdir=/etc localstatedir=/var
+PYV=$(ls "$R/python/lib" | head -1)
+export PYTHONHOME="$R/python" PYTHONPATH="$R/radacina/usr/lib/enigma2/python:$R/python/site" PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX="$DATA/pyc"
+export GST_PLUGIN_SYSTEM_PATH="$R/lib/gstreamer-1.0" GST_PLUGIN_PATH="" GST_REGISTRY="$DATA/gst-registry-$(uname -m).bin" GST_REGISTRY_FORK=no
+export GIO_MODULE_DIR="$R/lib/gio/modules" SSL_CERT_FILE="$R/python/site/certifi/cacert.pem"
+export HDS_PORNIRE_BMP=/usr/share/enigma2/pornire.bmp
+L="$DATA/root/home/root/logs/enigma2-consola.log"; [ -f "$L" ] && [ $(stat -f %z "$L") -gt 20000000 ] && mv -f "$L" "$L.1"
+exec "$C/MacOS/enigma2" >> "$L" 2>&1
+EOF
+chmod +x "$C/MacOS/HDSatelit"
+# bibliotecile: enigma2, modulele Python compilate si pluginurile GStreamer -> Contents/Frameworks
+echo "== $(date +%T) biblioteci (dylibbundler)"
+X=(-x "$C/MacOS/enigma2")
+while IFS= read -r f; do X+=(-x "$f"); done < <(find "$R/python" "$R/lib" "$R/radacina" -type f \( -name '*.so' -o -name '*.dylib' \))
+dylibbundler -of -b -cd -ns "${X[@]}" -d "$C/Frameworks" -p @executable_path/../Frameworks/ > "$OUT/dylibbundler.log" 2>&1 || { tail -20 "$OUT/dylibbundler.log"; }
+# Info.plist si iconita
+mkdir -p "$OUT/icon.iconset"
+sips -s format png "$B/win/launcher/hdsatelit.ico" --out "$OUT/icon.png" >/dev/null 2>&1 || cp "$B/win/instalator/poze/pornire-windows.png" "$OUT/icon.png"
+for s in 16 32 64 128 256 512; do sips -z $s $s "$OUT/icon.png" --out "$OUT/icon.iconset/icon_${s}x${s}.png" >/dev/null; done
+iconutil -c icns "$OUT/icon.iconset" -o "$R/hdsatelit.icns" 2>/dev/null
+cat > "$C/Info.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>HD Satelit</string>
+<key>CFBundleDisplayName</key><string>HD Satelit</string>
+<key>CFBundleIdentifier</key><string>com.moneasoftware.hdsatelit</string>
+<key>CFBundleVersion</key><string>$VER</string>
+<key>CFBundleShortVersionString</key><string>$VER</string>
+<key>CFBundleExecutable</key><string>HDSatelit</string>
+<key>CFBundleIconFile</key><string>hdsatelit</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>$(sw_vers -productVersion | cut -d. -f1).0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSLocalNetworkUsageDescription</key><string>HD Satelit foloseste tunerele receptorului din reteaua ta.</string>
+</dict></plist>
+EOF
+# semnare ad-hoc: intai bibliotecile, apoi aplicatia
+echo "== $(date +%T) semnare ad-hoc"
+find "$C" -type f \( -name '*.dylib' -o -name '*.so' \) -exec codesign --force -s - {} \; 2>>"$OUT/codesign.log"
+codesign --force -s - "$C/MacOS/enigma2" 2>>"$OUT/codesign.log"
+codesign --force -s - "$APP" 2>>"$OUT/codesign.log"
+codesign --verify --verbose=2 "$APP" >> "$OUT/codesign.log" 2>&1; tail -3 "$OUT/codesign.log"
+# dependentele ramase spre Homebrew (trebuie 0)
+otool -L "$C/MacOS/enigma2" | grep -c "$BREW" | xargs echo "legaturi ramase spre Homebrew in enigma2:"
+# .dmg: un singur ecran (aplicatia + Aplicatii)
+echo "== $(date +%T) .dmg"
+D="$OUT/HDSatelit-$VER-macOS-$ARH.dmg"; rm -f "$D"
+mkdir -p "$OUT/dmg"; rm -rf "$OUT/dmg/"*; cp -R "$APP" "$OUT/dmg/"; ln -s /Applications "$OUT/dmg/Aplicatii"
+hdiutil create -volname "HD Satelit" -srcfolder "$OUT/dmg" -ov -format UDZO "$D" > "$OUT/hdiutil.log" 2>&1 || tail -5 "$OUT/hdiutil.log"
+ls -l "$D"; shasum -a 256 "$D" | tee "$OUT/dmg-sha256.txt"
+du -sh "$APP"

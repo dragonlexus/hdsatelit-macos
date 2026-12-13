@@ -503,7 +503,9 @@ Gpu::Gpu()
 	pthread_condattr_t ca;
 	pthread_mutex_init(&m_lock, 0);
 	pthread_condattr_init(&ca);
+#ifndef __APPLE__
 	pthread_condattr_setclock(&ca, CLOCK_MONOTONIC);
+#endif
 	pthread_cond_init(&m_cond, &ca);
 	pthread_condattr_destroy(&ca);
 	m_state = hdsgpu::stateIdle;
@@ -1281,7 +1283,11 @@ bool Gpu::blit(gSurface *dst, const gSurface *src, const eRect &pos, const eRect
 	j.out = m_out;
 
 	struct timespec until;
+#ifdef __APPLE__
+	clock_gettime(CLOCK_REALTIME, &until); /* MAC1312A: Darwin n-are pthread_condattr_setclock; asteptarea merge pe ceasul real */
+#else
 	clock_gettime(CLOCK_MONOTONIC, &until);
+#endif
 	until.tv_sec += wait_ms / 1000;
 	until.tv_nsec += (long)(wait_ms % 1000) * 1000000L;
 	if (until.tv_nsec >= 1000000000L)
@@ -1360,7 +1366,11 @@ bool Gpu::blit(gSurface *dst, const gSurface *src, const eRect &pos, const eRect
 bool Gpu::waitReady(int timeout_ms)
 {
 	struct timespec until;
+#ifdef __APPLE__
+	clock_gettime(CLOCK_REALTIME, &until); /* MAC1312A: Darwin n-are pthread_condattr_setclock; asteptarea merge pe ceasul real */
+#else
 	clock_gettime(CLOCK_MONOTONIC, &until);
+#endif
 	until.tv_sec += timeout_ms / 1000;
 	until.tv_nsec += (long)(timeout_ms % 1000) * 1000000L;
 	if (until.tv_nsec >= 1000000000L)

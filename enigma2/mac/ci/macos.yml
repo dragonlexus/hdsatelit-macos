@@ -31,6 +31,9 @@ jobs:
       - name: pachet .app si .dmg
         if: always()
         run: bash enigma2/mac/tools/impacheteaza_mac.sh iesire || true
+      - name: proba aplicatie (din .dmg, cu un canal IPTV local)
+        if: always()
+        run: HDS_IPTV=1 bash enigma2/mac/tools/proba_app.sh iesire 70 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

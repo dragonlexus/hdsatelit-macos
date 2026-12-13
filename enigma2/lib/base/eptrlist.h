@@ -115,25 +115,9 @@ public:
 		return std::list<T*>::rend();		
 	}
 
-	iterator erase(iterator it)
-	{
-	// 	Remove the item it, if auto-deletion is enabled, than the list call delete for this item
-	//  If current is equal to the item that was removed, current is set to the next item in the list
-		if (cur == it)
-			return cur = std::list<T*>::erase(it);
-		else
-			return std::list<T*>::erase(it);
-	}
-
-	iterator erase(iterator from, iterator to)
-	{
-	// 	Remove all items between the to iterators from and to
-	//	If auto-deletion is enabled, than the list call delete for all removed items
-		while (from != to)
-			from = erase(from);
-	
-		return from;
-	}
+	/* MAC1312A: definite dupa clasa iterator (clang cere tipul complet al parametrilor; gcc nu) */
+	inline iterator erase(iterator it);
+	inline iterator erase(iterator from, iterator to);
 
 	operator iterator()	
 	{
@@ -367,6 +351,30 @@ public:
 		return std::list<T*>::const_reverse_iterator::operator--(0);
 	}
 };
+
+/* MAC1312A: erase() in afara clasei, dupa definirea iteratorului */
+template <class T>
+typename ePtrList<T>::iterator ePtrList<T>::erase(iterator it)
+{
+// 	Remove the item it, if auto-deletion is enabled, than the list call delete for this item
+//  If current is equal to the item that was removed, current is set to the next item in the list
+	if (cur == it)
+		return cur = std::list<T*>::erase(it);
+	else
+		return std::list<T*>::erase(it);
+}
+
+template <class T>
+typename ePtrList<T>::iterator ePtrList<T>::erase(iterator from, iterator to)
+{
+// 	Remove all items between the to iterators from and to
+//	If auto-deletion is enabled, than the list call delete for all removed items
+	while (from != to)
+		from = erase(from);
+
+	return from;
+}
+
 
 /////////////////// Default Constructor /////////////////////////////
 template <class T>
@@ -744,26 +752,9 @@ public:
 		return std::list<ePtr<T> >::rend();		
 	}
 
-	iterator erase(iterator it)
-	{
-	// 	Remove the item it, if auto-deletion is enabled, than the list call delete for this item
-	//  If current is equal to the item that was removed, current is set to the next item in the list
-
-		if (cur == it)
-			return cur = std::list<ePtr<T> >::erase(it);
-		else
-			return std::list<ePtr<T> >::erase(it);
-	}
-
-	iterator erase(iterator from, iterator to)
-	{
-	// 	Remove all items between the to iterators from and to
-	//	If auto-deletion is enabled, than the list call delete for all removed items
-		while (from != to)
-			from = erase(from);
-	
-		return from;
-	}
+	/* MAC1312A: definite dupa clasa iterator (clang cere tipul complet al parametrilor; gcc nu) */
+	inline iterator erase(iterator it);
+	inline iterator erase(iterator from, iterator to);
 
 	operator iterator()	
 	{
@@ -997,6 +988,31 @@ public:
 		return std::list<ePtr<T> >::const_reverse_iterator::operator--(0);
 	}
 };
+
+/* MAC1312A: erase() in afara clasei, dupa definirea iteratorului */
+template <class T>
+typename eSmartPtrList<T>::iterator eSmartPtrList<T>::erase(iterator it)
+{
+// 	Remove the item it, if auto-deletion is enabled, than the list call delete for this item
+//  If current is equal to the item that was removed, current is set to the next item in the list
+
+	if (cur == it)
+		return cur = std::list<ePtr<T> >::erase(it);
+	else
+		return std::list<ePtr<T> >::erase(it);
+}
+
+template <class T>
+typename eSmartPtrList<T>::iterator eSmartPtrList<T>::erase(iterator from, iterator to)
+{
+// 	Remove all items between the to iterators from and to
+//	If auto-deletion is enabled, than the list call delete for all removed items
+	while (from != to)
+		from = erase(from);
+
+	return from;
+}
+
 
 /////////////////// Default Constructor /////////////////////////////
 template <class T>
