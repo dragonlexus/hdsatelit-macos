@@ -163,20 +163,20 @@ static int h_link(const char *a, const char *b) { char x[PATH_MAX], y[PATH_MAX];
 
 /* Prioritatea: pe Linux cea mai mica prioritate e nice 19, pe macOS 20. Ajutoarele Python pornite cu „nice -n 19” dintr-o
  * interfata deja mai jos (nice > 0) ajung pe Mac la 20, iar os.setpriority(PRIO_PROCESS, 0, 19) din ele (HdsModuleProces,
- * HdsPazaScripturi, HdsAdaptorModule) ar urca prioritatea, ce cere root: EPERM, copilul iesea cu cod 1 („Cititor inchis”,
+ * HdsPazaScripturi, HdsAdaptorModule) ar urca prioritatea, ce cere root: EACCES pe macOS (EPERM pe Linux), copilul iesea cu cod 1 („Cititor inchis”,
  * rularea 20). Ca pe Linux, unde 19 e deja capatul: o cerere de a ramane „cel putin atat de jos” cand procesul e deja mai jos
- * se considera facuta. Orice alta cerere merge la setpriority neschimbata. */
+ * se considera facuta (rularea 21: macOS da EACCES, nu EPERM). Orice alta cerere merge la setpriority neschimbata. */
 #include <errno.h>
 #include <sys/resource.h>
 static int h_setpriority(int which, id_t who, int prio)
 {
 	int r = setpriority(which, who, prio);
-	if (r != 0 && errno == EPERM && which == PRIO_PROCESS && prio >= 0) {
+	if (r != 0 && (errno == EACCES || errno == EPERM) && which == PRIO_PROCESS && prio >= 0) {
 		errno = 0;
 		int acum = getpriority(which, who);
 		if (errno == 0 && acum >= prio)
 			return 0;
-		errno = EPERM;
+		errno = EACCES;
 	}
 	return r;
 }
