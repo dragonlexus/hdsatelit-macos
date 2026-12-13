@@ -75,6 +75,18 @@ cp ~/Library/Logs/DiagnosticReports/*enigma2* ~/Library/Logs/DiagnosticReports/*
 # python3 al pachetului: aceeasi cale pe care o cheama interfata (cu mediul lansatorului)
 P3="/Applications/HD Satelit.app/Contents/Resources/python/bin/python3"
 [ -x "$P3" ] && PYTHONHOME="/Applications/HD Satelit.app/Contents/Resources/python" "$P3" -c 'import sys, ssl, json, sqlite3; print("python3 al pachetului:", sys.version.split()[0], sys.executable)' 2>&1 | tail -2 || echo "python3 al pachetului: LIPSESTE"
+# ajutoarele Python ale interfetei, rulate cu mediul aplicatiei (lansatorul --comanda), cu stderr la vedere
+A="/Applications/HD Satelit.app/Contents/MacOS/HDSatelit"
+VP=/usr/lib/enigma2/python; RP="/Applications/HD Satelit.app/Contents/Resources/radacina/usr/lib/enigma2/python"
+diag() { local et=$1; shift; echo "--- ajutor $et"; "$@" 2>&1 | tail -25; echo "--- cod ${PIPESTATUS[0]}"; }
+diag "which" "$A" --comanda /bin/sh -c 'command -v python3 ionice nice; echo PYTHONPATH=$PYTHONPATH'
+CERE='{"radacina":"/","generatie":1}'
+for cp in "$RP" "$VP"; do
+  echo "$CERE" | diag "plan-paza ($cp)" "$A" --comanda /usr/bin/env PYTHONPATH="$cp" /usr/bin/nice -n 19 python3 -B -m Components.HdsPazaScripturi --hds-proces
+  echo '{}' | diag "cititor ($cp)" "$A" --comanda /usr/bin/env PYTHONPATH="$cp" python3 -B -X faulthandler -c 'import Tools.HdsModuleProces as M; M.serveste(); print("serveste: iesit")'
+  diag "import ($cp)" "$A" --comanda /usr/bin/env PYTHONPATH="$cp" python3 -B -c 'import sys, os; print(sys.path[:3]); print(sorted(os.listdir("/usr/lib/enigma2/python"))[:5]); from Components import HdsModuleAcces; print("import ok")'
+done
+diag "ionice" "$A" --comanda ionice -c3 /bin/echo ionice-merge
 # a doua pornire, fara canal: fundalul receptoarelor si setarile pastrate; oprita cu Cmd+Q (AppleScript)
 sed -i '' '/^config.tv.lastservice=/d' "$DATA/root/etc/enigma2/settings" 2>/dev/null
 open "/Applications/HD Satelit.app"; sleep 30; screencapture -x "$OUT/capturi/app-fara-canal-30s.png" && echo "captura app fara canal"

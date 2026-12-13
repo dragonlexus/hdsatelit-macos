@@ -55,6 +55,11 @@ if [ -f "$OUT/python3" ]; then
   printf '#!/bin/sh\nexec "$(cd "$(dirname "$0")/../../.." && pwd)/MacOS/python3" "$@"\n' > "$R/python/bin/python3"
   chmod +x "$R/python/bin/python3"; ln -sf python3 "$R/python/bin/python"
 fi
+# ionice nu exista pe macOS (HdsIndexCanale porneste „nice -n 19 ionice -c3 python3 ...”: fara el, cod 127): acelasi rost,
+# fara prioritatea de disc (macOS n-are clase ionice); optiunile se sar, comanda ramasa ruleaza
+mkdir -p "$R/python/bin"
+printf '#!/bin/sh\nwhile [ $# -gt 0 ]; do case "$1" in -c|-n|-p|-P|-u) shift 2;; -c*|-n*|-p*|-P*|-u*|-t) shift;; --) shift; break;; *) break;; esac; done\n[ $# -gt 0 ] && exec "$@"\n' > "$R/python/bin/ionice"
+chmod +x "$R/python/bin/ionice"
 mkdir -p "$R/lib/gio/modules"; cp "$BREW"/lib/gio/modules/libgio*.so "$R/lib/gio/modules/" 2>/dev/null
 # lansatorul: variabilele ca pe Windows (hdsatelit.c), datele omului in ~/Library/Application Support/HD Satelit
 cat > "$C/MacOS/HDSatelit" <<'EOF'
@@ -77,6 +82,8 @@ export DYLD_FALLBACK_LIBRARY_PATH="$C/Frameworks:/usr/local/lib:/usr/lib"
 # libhdspath e legata de enigma2 si interpunerea ei merge asa (proba_hdspath, DYLD_PRINT_INTERPOSING). NU se insereaza cu
 # DYLD_INSERT_LIBRARIES: programele sistemului (arm64e) pornite de enigma2 ar cadea la incarcarea unei biblioteci arm64.
 L="$DATA/root/home/root/logs/enigma2-consola.log"; [ -f "$L" ] && [ $(stat -f %z "$L") -gt 20000000 ] && mv -f "$L" "$L.1"
+# HDSatelit --comanda <program> [argumente]: ruleaza programul cu mediul aplicatiei (depanare: python3 al pachetului, ajutoarele)
+if [ "${1:-}" = "--comanda" ]; then shift; exec "$@"; fi
 exec "$C/MacOS/enigma2" >> "$L" 2>&1
 EOF
 chmod +x "$C/MacOS/HDSatelit"
