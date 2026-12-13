@@ -1,0 +1,3826 @@
+{
+ "versiune": 1,
+ "actualizat": "2026-12-01",
+ "transpondere": [
+  {
+   "id": "p390_11760h",
+   "pozitie": 390,
+   "satelit": "Hellas Sat 4",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 11760000,
+   "pol": "H",
+   "sr": 16515000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "5/6",
+   "is_id": 0,
+   "pls_cod": 242133,
+   "pls_mod": "gold",
+   "acces": "FTA",
+   "confirmat": "2026-09-14",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p390_11760h_plp0",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "Hellas Sat DTT mux 1 (Cipru)",
+     "tara": "Cipru",
+     "acces": "FTA",
+     "canale": "Alpha TV Cyprus (Cyprus, FTA), Antenna TV Cyprus (Cyprus, FTA), Omega Channel Cyprus (Cyprus, FTA), Sigma TV (Cyprus, FTA), Capital TV Cyprus (Cyprus, FTA), Extra Channel Cyprus (Cyprus, FTA)",
+     "confirmat": "2026-09-14",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "merge",
+     "antena_verificare": "90 cm",
+     "programe": [
+      {
+       "sid": 1,
+       "nume": "ALPHA ΚΥΠΡΟΥ HD",
+       "tip": 1,
+       "tsid": 1,
+       "onid": 8388
+      },
+      {
+       "sid": 2,
+       "nume": "ANT1 HD",
+       "tip": 25,
+       "tsid": 1,
+       "onid": 8388
+      },
+      {
+       "sid": 3,
+       "nume": "Omega Channel HD",
+       "tip": 25,
+       "tsid": 1,
+       "onid": 8388
+      },
+      {
+       "sid": 4,
+       "nume": "SIGMA HD",
+       "tip": 1,
+       "tsid": 1,
+       "onid": 8388
+      },
+      {
+       "sid": 5,
+       "nume": "Capital",
+       "tip": 25,
+       "tsid": 1,
+       "onid": 8388
+      },
+      {
+       "sid": 6,
+       "nume": "HS1",
+       "tip": 25,
+       "tsid": 1,
+       "onid": 8388
+      },
+      {
+       "sid": 7,
+       "nume": "HS2",
+       "tip": 25,
+       "tsid": 1,
+       "onid": 8388
+      },
+      {
+       "sid": 9,
+       "nume": "HRadio2",
+       "tip": 2,
+       "tsid": 1,
+       "onid": 8388
+      },
+      {
+       "sid": 10,
+       "nume": "HRadio3",
+       "tip": 2,
+       "tsid": 1,
+       "onid": 8388
+      },
+      {
+       "sid": 11,
+       "nume": "Extra",
+       "tip": 1,
+       "tsid": 1,
+       "onid": 8388
+      }
+     ],
+     "programe_invatate": "2026-10-04"
+    }
+   ]
+  },
+  {
+   "id": "p390_11778h",
+   "pozitie": 390,
+   "satelit": "Hellas Sat 4",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 11778500,
+   "pol": "H",
+   "sr": 16515000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "5/6",
+   "is_id": 0,
+   "pls_cod": 242133,
+   "pls_mod": "gold",
+   "acces": "FTA",
+   "confirmat": "2026-09-14",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p390_11778h_plp0",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "Hellas Sat DTT mux 2 (Cipru)",
+     "tara": "Cipru",
+     "acces": "FTA",
+     "canale": "Plus TV Cyprus (Cyprus, FTA), Smile TV Cyprus (Cyprus, FTA), Vergina TV (Greece, FTA), Sigma TV 2 4K (Greece, FTA), Sigma TV 2 HD (Greece, FTA)",
+     "confirmat": "2026-09-14",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "merge",
+     "antena_verificare": "90 cm",
+     "programe": [
+      {
+       "sid": 8,
+       "tsid": 2,
+       "onid": 8388,
+       "tip": 25,
+       "nume": "Kanali 6"
+      },
+      {
+       "sid": 12,
+       "tsid": 2,
+       "onid": 8388,
+       "tip": 25,
+       "nume": "Plus"
+      },
+      {
+       "sid": 13,
+       "tsid": 2,
+       "onid": 8388,
+       "tip": 25,
+       "nume": "HS6"
+      },
+      {
+       "sid": 15,
+       "tsid": 2,
+       "onid": 8388,
+       "tip": 25,
+       "nume": "HTV 4K"
+      },
+      {
+       "sid": 16,
+       "tsid": 2,
+       "onid": 8388,
+       "tip": 25,
+       "nume": "HS3"
+      },
+      {
+       "sid": 21,
+       "tsid": 2,
+       "onid": 8388,
+       "tip": 25,
+       "nume": "HTV HD"
+      }
+     ],
+     "programe_invatate": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "id": "p235_12285v",
+   "pozitie": 235,
+   "satelit": "Astra 3C",
+   "fascicul": "East",
+   "banda": "Ku",
+   "frecventa": 12285000,
+   "pol": "V",
+   "sr": 30000000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "2/3",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "mixt",
+   "confirmat": "2026-09-06",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p235_12285v_plp0_pid4097",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4097,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "MX-7 Ucraina (clar): doar DSNS Informed",
+     "tara": "Ucraina",
+     "acces": "FTA",
+     "canale": "DSNS Informed (12 servicii de informare, in clar)",
+     "confirmat": "2026-09-06",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "merge",
+     "antena_verificare": "90 cm",
+     "programe": [
+      {
+       "sid": 1,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 2,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 3,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 4,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 5,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 6,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 7,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 8,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 9,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 10,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 11,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 12,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      }
+     ],
+     "programe_invatate": "2026-10-03"
+    },
+    {
+     "id": "p235_12285v_plp0_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "KRRT Ucraina (criptat BISS)",
+     "tara": "Ucraina",
+     "acces": "BISS",
+     "canale": "Al doilea flux T2-MI de pe 12285 V, al operatorului KRRT; criptat BISS, deci se vede numai cu cheia lui",
+     "confirmat": "2026-11-05",
+     "stare_verificare": "criptat"
+    }
+   ]
+  },
+  {
+   "id": "p90_12226v_mis10",
+   "pozitie": 90,
+   "satelit": "Eutelsat 9B",
+   "fascicul": "Nordic & Eastern",
+   "banda": "Ku",
+   "frecventa": 12226000,
+   "pol": "V",
+   "sr": 30000000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "5/6",
+   "is_id": 10,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "FTA",
+   "confirmat": "2024-12-03",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p90_12226v_mis10_plp0_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "Zeonbud mux 1 (Ucraina)",
+     "tara": "Ucraina",
+     "acces": "FTA",
+     "canale": "Pershiy, 1+1 Ukraina, 1+1 Marafon, Suspilne Kultura, ICTV, STB, Inter, UNIAN Serial, Bigudi, Super+",
+     "confirmat": "2024-12-03",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "merge",
+     "antena_verificare": "90 cm",
+     "programe": [
+      {
+       "sid": 11,
+       "nume": "Перший",
+       "tip": 22,
+       "tsid": 100,
+       "onid": 8996
+      },
+      {
+       "sid": 12,
+       "nume": "1+1 Україна",
+       "tip": 22,
+       "tsid": 100,
+       "onid": 8996
+      },
+      {
+       "sid": 13,
+       "nume": "1+1 МАРАФОН",
+       "tip": 22,
+       "tsid": 100,
+       "onid": 8996
+      },
+      {
+       "sid": 14,
+       "nume": "Суспільне Культура",
+       "tip": 22,
+       "tsid": 100,
+       "onid": 8996
+      },
+      {
+       "sid": 15,
+       "nume": "ICTV",
+       "tip": 22,
+       "tsid": 100,
+       "onid": 8996
+      },
+      {
+       "sid": 16,
+       "nume": "СТБ",
+       "tip": 22,
+       "tsid": 100,
+       "onid": 8996
+      },
+      {
+       "sid": 17,
+       "nume": "Інтер",
+       "tip": 22,
+       "tsid": 100,
+       "onid": 8996
+      },
+      {
+       "sid": 18,
+       "nume": "УНІАН Серіал",
+       "tip": 22,
+       "tsid": 100,
+       "onid": 8996
+      },
+      {
+       "sid": 19,
+       "nume": "БІГУДІ",
+       "tip": 22,
+       "tsid": 100,
+       "onid": 8996
+      },
+      {
+       "sid": 20,
+       "nume": "super+",
+       "tip": 22,
+       "tsid": 100,
+       "onid": 8996
+      }
+     ],
+     "programe_invatate": "2026-10-04"
+    }
+   ]
+  },
+  {
+   "id": "p90_12226v_mis20",
+   "pozitie": 90,
+   "satelit": "Eutelsat 9B",
+   "fascicul": "Nordic & Eastern",
+   "banda": "Ku",
+   "frecventa": 12226000,
+   "pol": "V",
+   "sr": 30000000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "5/6",
+   "is_id": 20,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "FTA",
+   "confirmat": "2026-05-02",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p90_12226v_mis20_plp0_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "Zeonbud mux 2 (Ucraina)",
+     "tara": "Ucraina",
+     "acces": "FTA",
+     "canale": "Novy Kanal, TET, 2+2, NTN, Mega, Plus Plus, My-Ukraina+, Rozpakuy TV, ICTV 2, Oce",
+     "confirmat": "2026-05-02",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "merge",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "pw50_12606v_mis5",
+   "pozitie": 3550,
+   "satelit": "Eutelsat 5 West B",
+   "fascicul": "Transalpine",
+   "banda": "Ku",
+   "frecventa": 12606000,
+   "pol": "V",
+   "sr": 35294000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "2/3",
+   "is_id": 5,
+   "pls_cod": 131070,
+   "pls_mod": "gold",
+   "acces": "FTA",
+   "confirmat": "2026-02-16",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "pw50_12606v_mis5_plp0",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "Rai mux B",
+     "tara": "Italia",
+     "acces": "FTA",
+     "canale": "Rai 1 HD (Italy, FTA), Rai 2 HD (Italy, FTA), Rai Radio 2 Visual (Italy, FTA), Rai Scuola HD (Italy, FTA), Rai 3 HD (Italy, FTA), Rai 4 HD (Italy, FTA), Rai News 24 HD (Italy, FTA), Rai Storia HD (Italy, FTA), Rai Sport HD (Italy, FTA), Rai Movie HD (Italy, FTA), Rai Gulp HD (Italy, FTA), Rai YoYo HD (Italy, FTA), Rai Premium HD (Italy, FTA), SMTV San Marino HD (San Marino, FTA), Rai 4K (Italy, FTA)",
+     "confirmat": "2026-02-16",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "merge",
+     "antena_verificare": "90 cm",
+     "programe": [
+      {
+       "sid": 1051,
+       "nume": "Rai 1 HD (provvisorio)",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1052,
+       "nume": "Rai 2 HD (provvisorio)",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1053,
+       "nume": "Rai Radio 2 Visual HD",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1054,
+       "nume": "Italiana",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1055,
+       "nume": "Rai 3 HD (provvisorio)",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1056,
+       "nume": "Rai 4 HD",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1057,
+       "nume": "Rai News 24 HD",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1059,
+       "nume": "Rai Storia HD",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1061,
+       "nume": "Rai Sport HD",
+       "tip": 22,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1062,
+       "nume": "Rai Movie HD",
+       "tip": 22,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1063,
+       "nume": "Rai 5 HD",
+       "tip": 22,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1065,
+       "nume": "Rai Gulp HD",
+       "tip": 22,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1066,
+       "nume": "Rai YoYo HD",
+       "tip": 22,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1069,
+       "nume": "Rai Play",
+       "tip": 22,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1070,
+       "nume": "Rai Play Sound",
+       "tip": 22,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1071,
+       "nume": "Rai Premium HD",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1073,
+       "nume": "RTV San Marino",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      },
+      {
+       "sid": 1074,
+       "nume": "Rai 4K",
+       "tip": 31,
+       "tsid": 2,
+       "onid": 8572
+      }
+     ],
+     "programe_invatate": "2026-10-04"
+    }
+   ]
+  },
+  {
+   "id": "p48_12073h",
+   "pozitie": 48,
+   "satelit": "Astra 4A",
+   "fascicul": "Europe (B19)",
+   "banda": "Ku",
+   "frecventa": 12073100,
+   "pol": "H",
+   "sr": 30000000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "2/3",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "mixt",
+   "confirmat": "2026-09-09",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p48_12073h_plp0_pid4097",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4097,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "MX-7 Ucraina (clar): doar DSNS Informed",
+     "tara": "Ucraina",
+     "acces": "FTA",
+     "confirmat": "2026-09-09",
+     "canale": "DSNS Informed (12 servicii de informare, in clar)",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "merge",
+     "antena_verificare": "90 cm",
+     "programe": [
+      {
+       "sid": 1,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 2,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 3,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 4,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 5,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 6,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 7,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 8,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 9,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 10,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 11,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      },
+      {
+       "sid": 12,
+       "nume": "DSNS Informed",
+       "tip": 22,
+       "tsid": 12,
+       "onid": 44
+      }
+     ],
+     "programe_invatate": "2026-10-04"
+    },
+    {
+     "id": "p48_12073h_plp0_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": false,
+     "plp": 0,
+     "nume": "KRRT Ucraina (criptat BISS)",
+     "tara": "Ucraina",
+     "acces": "BISS",
+     "canale": "Al doilea flux T2-MI de pe 12073 H, al operatorului KRRT (ca pe 23,5E 12285 V); criptat BISS, deci se vede numai cu cheia lui",
+     "confirmat": "2026-11-24",
+     "stare_verificare": "criptat"
+    }
+   ]
+  },
+  {
+   "id": "p160_11401v",
+   "pozitie": 160,
+   "satelit": "Eutelsat 16A",
+   "fascicul": "Europe B",
+   "banda": "Ku",
+   "frecventa": 11401500,
+   "pol": "V",
+   "sr": 17500000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "FTA",
+   "confirmat": "2026-09-14",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p160_11401v_plp0",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4095,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "Dasto Semtel (Bosnia și Herțegovina)",
+     "tara": "Bosnia și Herțegovina",
+     "acces": "FTA",
+     "canale": "O Kanal (Bosnia and Herzegovina, FTA), ATV Bosnia & Herzegovina HD (Bosnia and Herzegovina, FTA), Nova BH (Bosnia and Herzegovina, FTA), BN TV HD (Bosnia and Herzegovina, FTA), O Kanal (Bosnia and Herzegovina, FTA), OBN (Bosnia and Herzegovina, FTA), N1 BiH (Bosnia and Herzegovina, FTA), TVSA (Bosnia and Herzegovina, FTA), RTV TK (Bosnia and Herzegovina, FTA), Hit TV BH (Bosnia and Herzegovina, FTA), RTV USK (Bosnia and Herzegovina, FTA), RTV BPK (Bosnia and Herzegovina, FTA), Hercegovacka TV (Bosnia and Herzegovina, FTA), ProTV Bosnia (Bosnia and Herzegovina, FTA), NTV Arena (Bosnia and Herzegovina, FTA), GRTVIS (Bosnia and Herzegovina, FTA), K3 (Bosnia) (Bosnia and Herzegovina, FTA)",
+     "confirmat": "2026-09-14",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm",
+     "programe": [
+      {
+       "sid": 4001,
+       "tip": 1,
+       "nume": "O Kanal"
+      },
+      {
+       "sid": 4002,
+       "tip": 1,
+       "nume": "ATV"
+      },
+      {
+       "sid": 4003,
+       "tip": 1,
+       "nume": "NOVA BH"
+      },
+      {
+       "sid": 4004,
+       "tip": 1,
+       "nume": "BN TV"
+      },
+      {
+       "sid": 4005,
+       "tip": 1,
+       "nume": "O Music"
+      },
+      {
+       "sid": 4006,
+       "tip": 1,
+       "nume": "OBN"
+      },
+      {
+       "sid": 4007,
+       "tip": 1,
+       "nume": "N1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p90_12149v_mis90",
+   "pozitie": 90,
+   "satelit": "Eutelsat 9B",
+   "fascicul": "Italy",
+   "banda": "Ku",
+   "frecventa": 12149500,
+   "pol": "V",
+   "sr": 31400000,
+   "sistem": "DVB-S2",
+   "modulatie": "16APSK",
+   "fec": "2/3",
+   "is_id": 90,
+   "pls_cod": 8,
+   "pls_mod": "root",
+   "acces": "FTA",
+   "confirmat": "2026-11-13",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p90_12149v_mis90_plp0",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4196,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "Mediaset",
+     "tara": "Italia",
+     "acces": "FTA",
+     "canale": "Rete 4 HD (Italy, FTA), Italia 1 HD (Italy, FTA), 20 Mediaset HD (Italy, FTA)",
+     "confirmat": "2026-11-13",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p90_12303v_mis30",
+   "pozitie": 90,
+   "satelit": "Eutelsat 9B",
+   "fascicul": "Nordic & Eastern (NB6)",
+   "banda": "Ku",
+   "frecventa": 12303000,
+   "pol": "V",
+   "sr": 30000000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "5/6",
+   "is_id": 30,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "necunoscut",
+   "confirmat": "2026-05-20",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p90_12303v_mis30_plp0_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "Zeonbud mux 3 (Ucraina)",
+     "tara": "Ucraina",
+     "acces": "necunoscut",
+     "canale": "K1, K2, Zoom, Rada, Enter Film, Piksel, Sonce, Tuso",
+     "confirmat": "2026-05-20",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p305_12679h",
+   "pozitie": 305,
+   "satelit": "Arabsat 5A",
+   "fascicul": "East MENA",
+   "banda": "Ku",
+   "frecventa": 12679000,
+   "pol": "H",
+   "sr": 14400000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/5",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "FTA",
+   "confirmat": "2026-09-02",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p305_12679h_plp0_pidNone",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": false,
+     "plp": 0,
+     "nume": "Oman TV",
+     "tara": "Oman",
+     "acces": "FTA",
+     "canale": "Oman TV, Oman TV Sport, Mubashir, Cultural + 6 radiouri (HEVC)",
+     "confirmat": "2026-09-02",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p530_10713v",
+   "pozitie": 530,
+   "satelit": "Express AM6",
+   "fascicul": "Ku Fixed 1 (Rusia)",
+   "fascicul_fara_romania": true,
+   "banda": "Ku",
+   "frecventa": 10713000,
+   "pol": "V",
+   "sr": 14180000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "mixt",
+   "confirmat": "2025-03-14",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p530_10713v_plp0_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "RSCC Crimeea",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "canale": "Perviy, Rossiya 1 Krim, Match, NTV, 5 Kanal, Rossiya K, Rossiya 24 Krim, Karusel",
+     "confirmat": "2025-03-14",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p530_10730v",
+   "pozitie": 530,
+   "satelit": "Express AM6",
+   "fascicul": "Ku Fixed 1 (Rusia)",
+   "fascicul_fara_romania": true,
+   "banda": "Ku",
+   "frecventa": 10730000,
+   "pol": "V",
+   "sr": 14180000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "FTA",
+   "confirmat": "2025-05-09",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p530_10730v_plp0_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "RSCC",
+     "tara": "Rusia",
+     "acces": "FTA",
+     "canale": "Zvezda, Mir, TNT, Tavria, Za! TV, Perviy Respublikanskiy, Krim 24, Lugansk 24",
+     "confirmat": "2025-05-09",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p530_10749v",
+   "pozitie": 530,
+   "satelit": "Express AM6",
+   "fascicul": "Ku Fixed 1 (Rusia)",
+   "fascicul_fara_romania": true,
+   "banda": "Ku",
+   "frecventa": 10749000,
+   "pol": "V",
+   "sr": 16410000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "2/3",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "FTA",
+   "confirmat": "2023-02-02",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p530_10749v_plp0_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "RSCC",
+     "tara": "Rusia",
+     "acces": "FTA",
+     "canale": "OTR, TV Centr, REN, Spas, STS, Domashniy, TV3, Pyatnitsa, Muz TV",
+     "confirmat": "2023-02-02",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p530_10840v",
+   "pozitie": 530,
+   "satelit": "Express AM6",
+   "fascicul": "Ku Fixed 1 (Rusia)",
+   "fascicul_fara_romania": true,
+   "banda": "Ku",
+   "frecventa": 10840000,
+   "pol": "V",
+   "sr": 15284000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "mixt",
+   "confirmat": "2025-01-14",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p530_10840v_plp0_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "RTRS-1",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "canale": "Perviy, Match, NTV, 5 Kanal, Rossiya K, Karusel, TVC",
+     "confirmat": "2025-01-14",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p530_10840v_plp1_pid4105",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4105,
+     "pid_sigur": true,
+     "plp": 1,
+     "nume": "RTRS Krasnodar",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "canale": "Rossiya 1, Rossiya 24 Kuban, OTR",
+     "confirmat": "2025-01-14",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p530_10853v",
+   "pozitie": 530,
+   "satelit": "Express AM6",
+   "fascicul": "Ku Fixed 1 (Rusia)",
+   "fascicul_fara_romania": true,
+   "banda": "Ku",
+   "frecventa": 10853000,
+   "pol": "V",
+   "sr": 5130000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "mixt",
+   "confirmat": "2023-11-20",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p530_10853v_plp1_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 1,
+     "nume": "RTRS Smolensk",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "canale": "Rossiya 1, Rossiya 24, OTR, Radio Rossii",
+     "confirmat": "2023-11-20",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p530_10875v",
+   "pozitie": 530,
+   "satelit": "Express AM6",
+   "fascicul": "Ku Fixed 1 (Rusia)",
+   "fascicul_fara_romania": true,
+   "banda": "Ku",
+   "frecventa": 10875000,
+   "pol": "V",
+   "sr": 15284000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "FTA",
+   "confirmat": "2023-01-27",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p530_10875v_plp0_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 0,
+     "nume": "RTRS-2",
+     "tara": "Rusia",
+     "acces": "FTA",
+     "canale": "REN, Spas, STS, Domashniy, TV3, Pyatnitsa, Zvezda, Mir, TNT, Muz TV",
+     "confirmat": "2023-01-27",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p530_10909v",
+   "pozitie": 530,
+   "satelit": "Express AM6",
+   "fascicul": "Ku Fixed 1 (Rusia)",
+   "fascicul_fara_romania": true,
+   "banda": "Ku",
+   "frecventa": 10909000,
+   "pol": "V",
+   "sr": 28724000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "mixt",
+   "confirmat": "2023-03-13",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p530_10909v_plp1_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 1,
+     "nume": "RTRS Bryansk",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "canale": "Rossiya 1, Rossiya 24, OTR, Radio Rossii",
+     "confirmat": "2023-03-13",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p530_10909v_plp1_pid4097",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4097,
+     "pid_sigur": true,
+     "plp": 1,
+     "nume": "RTRS Yaroslavl",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "confirmat": "2023-03-13",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p530_10909v_plp1_pid4100",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4100,
+     "pid_sigur": true,
+     "plp": 1,
+     "nume": "RTRS Belgorod",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "confirmat": "2023-03-13",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p530_10909v_plp1_pid4102",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4102,
+     "pid_sigur": true,
+     "plp": 1,
+     "nume": "RTRS Rostov",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "confirmat": "2023-03-13",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p530_10909v_plp1_pid4105",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4105,
+     "pid_sigur": true,
+     "plp": 1,
+     "nume": "RTRS Krasnodar",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "confirmat": "2023-03-13",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p530_10909v_plp2_pid4105",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4105,
+     "pid_sigur": true,
+     "plp": 2,
+     "nume": "RTRS Sochi",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "confirmat": "2023-03-13",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p530_10936v",
+   "pozitie": 530,
+   "satelit": "Express AM6",
+   "fascicul": "Ku Fixed 1 (Rusia)",
+   "fascicul_fara_romania": true,
+   "banda": "Ku",
+   "frecventa": 10936000,
+   "pol": "V",
+   "sr": 5120000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "acces": "mixt",
+   "confirmat": "2023-09-24",
+   "verificat_pe_receptor": "2026-09-15",
+   "feeduri": [
+    {
+     "id": "p530_10936v_plp1_pid4096",
+     "tip": "t2",
+     "fel": "t2mi",
+     "pid": 4096,
+     "pid_sigur": true,
+     "plp": 1,
+     "nume": "RTRS Ryazan",
+     "tara": "Rusia",
+     "acces": "mixt",
+     "canale": "Rossiya 1, Rossiya 24, OTR, Radio Rossii",
+     "confirmat": "2023-09-24",
+     "verificat_pe_receptor": "2026-09-15",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ]
+  },
+  {
+   "id": "p3300_11222h",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 11222000,
+   "pol": "H",
+   "sr": 30000000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.35",
+   "acces": "BISS",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_11222h_ab2025",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2025,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Extremadura (Abertis 2025, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TVE La 1 Extremadura, RNE Radio 1 Extremadura, RNE Radio 5 Extremadura",
+     "purtator": {
+      "sid": 3025,
+      "tsid": 60020,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 504,
+       "nume": "TVE La 1 Extremadura (BISS)",
+       "tip": 25,
+       "tsid": 1109,
+       "onid": 8916
+      },
+      {
+       "sid": 505,
+       "nume": "RNE Radio 1 Extremadura (BISS)",
+       "tip": 2,
+       "tsid": 1109,
+       "onid": 8916
+      },
+      {
+       "sid": 506,
+       "nume": "RNE Radio 5 Extremadura (BISS)",
+       "tip": 2,
+       "tsid": 1109,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm",
+     "stare_verificare": "criptat"
+    },
+    {
+     "id": "p3300_11222h_ab2026",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2026,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE La Rioja (Abertis 2026, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TVE La 1 La Rioja, RNE Radio 1 La Rioja, RNE Radio 5 La Rioja",
+     "purtator": {
+      "sid": 3026,
+      "tsid": 60020,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 524,
+       "nume": "TVE La 1 La Rioja (BISS)",
+       "tip": 25,
+       "tsid": 1011,
+       "onid": 8916
+      },
+      {
+       "sid": 525,
+       "nume": "RNE Radio 1 La Rioja (BISS)",
+       "tip": 2,
+       "tsid": 1011,
+       "onid": 8916
+      },
+      {
+       "sid": 526,
+       "nume": "RNE Radio 5 La Rioja (BISS)",
+       "tip": 2,
+       "tsid": 1011,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11222h_ab2027",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2027,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Murcia (Abertis 2027, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TVE La 1 Murcia, RNE Radio 1 Murcia, RNE Radio 5 Murcia",
+     "purtator": {
+      "sid": 3027,
+      "tsid": 60020,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 544,
+       "nume": "TVE La 1 Murcia (BISS)",
+       "tip": 25,
+       "tsid": 1013,
+       "onid": 8916
+      },
+      {
+       "sid": 545,
+       "nume": "RNE Radio 1 Murcia (BISS)",
+       "tip": 2,
+       "tsid": 1013,
+       "onid": 8916
+      },
+      {
+       "sid": 546,
+       "nume": "RNE Radio 5 Murcia (BISS)",
+       "tip": 2,
+       "tsid": 1013,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11222h_ab2028",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2028,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Valencia (Abertis 2028, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TVE La 1 Valencia, RNE Radio 1 Valencia, RNE Radio 5 Valencia",
+     "purtator": {
+      "sid": 3028,
+      "tsid": 60020,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 574,
+       "nume": "TVE La 1 Valencia (BISS)",
+       "tip": 25,
+       "tsid": 1016,
+       "onid": 8916
+      },
+      {
+       "sid": 575,
+       "nume": "RNE Radio 1 Valencia (BISS)",
+       "tip": 2,
+       "tsid": 1016,
+       "onid": 8916
+      },
+      {
+       "sid": 576,
+       "nume": "RNE Radio 5 Valencia (BISS)",
+       "tip": 2,
+       "tsid": 1016,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11222h_ab2050",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2050,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Nac (Abertis 2050, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "Teledeporte, TVE La 2, Canal 24 Horas, Clan HD, Radio 4 RNE, Radio3 HQ RNE, Radio Clasica HQ RNE, Radio Exterior RNE",
+     "purtator": {
+      "sid": 3050,
+      "tsid": 60020,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 380,
+       "nume": "Teledeporte (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 388,
+       "nume": "TVE La 2 (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 383,
+       "nume": "Canal 24 Horas (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 389,
+       "nume": "Clan HD (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 387,
+       "nume": "Radio 4 RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 381,
+       "nume": "Radio3 HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 382,
+       "nume": "Radio Clasica HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 390,
+       "nume": "Radio Exterior RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm",
+     "stare_verificare": "criptat"
+    },
+    {
+     "id": "p3300_11222h_ab2060",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2060,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RTVE/SAPEC (Abertis 2060, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "24hHD HEVC Sat, La1HD HEVC Sat, La2HD HEVC Sat",
+     "purtator": {
+      "sid": 3060,
+      "tsid": 60020,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 1,
+       "nume": "24hHD HEVC Sat (BISS)",
+       "tip": 31,
+       "tsid": 1,
+       "onid": 1
+      },
+      {
+       "sid": 534,
+       "nume": "La1HD HEVC Sat (BISS)",
+       "tip": 31,
+       "tsid": 1,
+       "onid": 1
+      },
+      {
+       "sid": 538,
+       "nume": "La2HD HEVC Sat (BISS)",
+       "tip": 31,
+       "tsid": 1,
+       "onid": 1
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    }
+   ],
+   "verificat_pe_receptor": "2026-10-27"
+  },
+  {
+   "id": "p3300_11302h",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 11302000,
+   "pol": "H",
+   "sr": 30000000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.20",
+   "acces": "BISS",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_11302h_ab2270",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2270,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Nac (Abertis 2270, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "tdp HD, 24h HD, La 2 HD, Clan HD, Radio3 HQ RNE, Radio Clasica HQ RNE, Radio 4 RNE, Radio Exterior RNE",
+     "purtator": {
+      "sid": 3270,
+      "tsid": 60022,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 380,
+       "nume": "tdp HD (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 383,
+       "nume": "24h HD (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 388,
+       "nume": "La 2 HD (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 389,
+       "nume": "Clan HD (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 381,
+       "nume": "Radio3 HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 382,
+       "nume": "Radio Clasica HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 387,
+       "nume": "Radio 4 RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 390,
+       "nume": "Radio Exterior RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-05",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm",
+     "stare_verificare": "criptat"
+    },
+    {
+     "id": "p3300_11302h_ab2271",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2271,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Navarra (Abertis 2271, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "La 1 HD Navarra, RNE Radio 1 Navarra, RNE Radio 5 Navarra",
+     "purtator": {
+      "sid": 3271,
+      "tsid": 60022,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 554,
+       "nume": "La 1 HD Navarra (BISS)",
+       "tip": 25,
+       "tsid": 1014,
+       "onid": 8916
+      },
+      {
+       "sid": 555,
+       "nume": "RNE Radio 1 Navarra (BISS)",
+       "tip": 2,
+       "tsid": 1014,
+       "onid": 8916
+      },
+      {
+       "sid": 556,
+       "nume": "RNE Radio 5 Navarra (BISS)",
+       "tip": 2,
+       "tsid": 1014,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11302h_ab2272",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2272,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Asturias (Abertis 2272, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "La 1 HD Asturias, RNE Radio 1 Asturias, RNE Radio 5 Asturias",
+     "purtator": {
+      "sid": 3272,
+      "tsid": 60022,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 434,
+       "nume": "La 1 HD Asturias (BISS)",
+       "tip": 25,
+       "tsid": 1002,
+       "onid": 8916
+      },
+      {
+       "sid": 435,
+       "nume": "RNE Radio 1 Asturias (BISS)",
+       "tip": 2,
+       "tsid": 1002,
+       "onid": 8916
+      },
+      {
+       "sid": 436,
+       "nume": "RNE Radio 5 Asturias (BISS)",
+       "tip": 2,
+       "tsid": 1002,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11302h_ab2273",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2273,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Aragon (Abertis 2273, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TVE La 1 Aragon, RNE Radio 1 Aragon, RNE Radio 5 Aragon",
+     "purtator": {
+      "sid": 3273,
+      "tsid": 60022,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 424,
+       "nume": "TVE La 1 Aragon (BISS)",
+       "tip": 25,
+       "tsid": 1101,
+       "onid": 8916
+      },
+      {
+       "sid": 425,
+       "nume": "RNE Radio 1 Aragon (BISS)",
+       "tip": 2,
+       "tsid": 1101,
+       "onid": 8916
+      },
+      {
+       "sid": 426,
+       "nume": "RNE Radio 5 Aragon (BISS)",
+       "tip": 2,
+       "tsid": 1101,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11302h_ab2274",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2274,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Cantabria (Abertis 2274, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TVE La 1 Cantabria, RNE Radio 1 Cantabria, RNE Radio 5 Cantabria",
+     "purtator": {
+      "sid": 3274,
+      "tsid": 60022,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 474,
+       "nume": "TVE La 1 Cantabria (BISS)",
+       "tip": 25,
+       "tsid": 1006,
+       "onid": 8916
+      },
+      {
+       "sid": 475,
+       "nume": "RNE Radio 1 Cantabria (BISS)",
+       "tip": 2,
+       "tsid": 1006,
+       "onid": 8916
+      },
+      {
+       "sid": 476,
+       "nume": "RNE Radio 5 Cantabria (BISS)",
+       "tip": 2,
+       "tsid": 1006,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    }
+   ],
+   "verificat_pe_receptor": "2026-10-27"
+  },
+  {
+   "id": "p3300_11347h",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 11347490,
+   "pol": "H",
+   "sr": 20858000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.20",
+   "acces": "BISS",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_11347h_ab2302",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2302,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "TDT Extremadura (Abertis 2302, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "Canal Extremadura TV, Canal Extremadura Radio",
+     "purtator": {
+      "sid": 3302,
+      "tsid": 60023,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 10680,
+       "nume": "Canal Extremadura TV (BISS)",
+       "tip": 25,
+       "tsid": 1009,
+       "onid": 8916
+      },
+      {
+       "sid": 10682,
+       "nume": "Canal Extremadura Radio (BISS)",
+       "tip": 2,
+       "tsid": 1009,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11347h_ab2303",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2303,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "TPA (Abertis 2303, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "A7 (Televisión del Principáu d'Asturies 7)",
+     "purtator": {
+      "sid": 3303,
+      "tsid": 60023,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 10220,
+       "nume": "A7 (Televisión del Principáu d'Asturies 7) (BISS)",
+       "tip": 1,
+       "tsid": 5200,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11347h_ab2305",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2305,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "Abertis Telecom (Abertis 2305, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TVG (Televisión de Galicia)",
+     "purtator": {
+      "sid": 3305,
+      "tsid": 60023,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 1,
+       "nume": "TVG (Televisión de Galicia) (BISS)",
+       "tip": 25,
+       "tsid": 1,
+       "onid": 1
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11347h_ab2306",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2306,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "TDT.Envio SAT (Abertis 2306, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "CyL7 (Castilla y León TV7)",
+     "purtator": {
+      "sid": 3306,
+      "tsid": 60023,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 2,
+       "nume": "CyL7 (Castilla y León TV7) (BISS)",
+       "tip": 25,
+       "tsid": 1,
+       "onid": 1
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11347h_ab2308",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2308,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "Televisió de Catalunya (Abertis 2308, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "SX3/33, 3Cat Info, Esport 3, TV3 Catalunya, IB3 Global, Catalunya Ràdio, Catalunya Informacio, Catalunya Musica, ICat Catalunya",
+     "purtator": {
+      "sid": 3308,
+      "tsid": 60023,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 806,
+       "nume": "SX3/33 (BISS)",
+       "tip": 25,
+       "tsid": 101,
+       "onid": 8916
+      },
+      {
+       "sid": 807,
+       "nume": "3Cat Info (BISS)",
+       "tip": 25,
+       "tsid": 101,
+       "onid": 8916
+      },
+      {
+       "sid": 808,
+       "nume": "Esport 3 (BISS)",
+       "tip": 25,
+       "tsid": 101,
+       "onid": 8916
+      },
+      {
+       "sid": 813,
+       "nume": "TV3 Catalunya (BISS)",
+       "tip": 25,
+       "tsid": 101,
+       "onid": 8916
+      },
+      {
+       "sid": 815,
+       "nume": "IB3 Global (BISS)",
+       "tip": 25,
+       "tsid": 101,
+       "onid": 8916
+      },
+      {
+       "sid": 809,
+       "nume": "Catalunya Ràdio (BISS)",
+       "tip": 2,
+       "tsid": 101,
+       "onid": 8916
+      },
+      {
+       "sid": 810,
+       "nume": "Catalunya Informacio (BISS)",
+       "tip": 2,
+       "tsid": 101,
+       "onid": 8916
+      },
+      {
+       "sid": 811,
+       "nume": "Catalunya Musica (BISS)",
+       "tip": 2,
+       "tsid": 101,
+       "onid": 8916
+      },
+      {
+       "sid": 812,
+       "nume": "ICat Catalunya (BISS)",
+       "tip": 2,
+       "tsid": 101,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    }
+   ],
+   "verificat_pe_receptor": "2026-10-27"
+  },
+  {
+   "id": "p3300_11382h",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 11382000,
+   "pol": "H",
+   "sr": 30000000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.35",
+   "acces": "BISS",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_11382h_ab2520",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2520,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE N/Ac (Abertis 2520, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "Teledeporte, Canal 24 Horas, Clan HD, RNE Radio 4, Radio3 HQ RNE, Radio Clasica HQ RNE, Radio Exterior RNE",
+     "purtator": {
+      "sid": 3520,
+      "tsid": 60025,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 380,
+       "nume": "Teledeporte (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 383,
+       "nume": "Canal 24 Horas (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 389,
+       "nume": "Clan HD (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 387,
+       "nume": "RNE Radio 4 (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 381,
+       "nume": "Radio3 HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 382,
+       "nume": "Radio Clasica HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 390,
+       "nume": "Radio Exterior RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm",
+     "stare_verificare": "criptat"
+    },
+    {
+     "id": "p3300_11382h_ab2521",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2521,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Baleares (Abertis 2521, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "La 1 HD Baleares, La 2 HD Baleares, RNE Radio 1 Baleares, RNE Radio 5 Baleares",
+     "purtator": {
+      "sid": 3521,
+      "tsid": 60025,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 444,
+       "nume": "La 1 HD Baleares (BISS)",
+       "tip": 25,
+       "tsid": 1003,
+       "onid": 8916
+      },
+      {
+       "sid": 448,
+       "nume": "La 2 HD Baleares (BISS)",
+       "tip": 25,
+       "tsid": 1003,
+       "onid": 8916
+      },
+      {
+       "sid": 445,
+       "nume": "RNE Radio 1 Baleares (BISS)",
+       "tip": 2,
+       "tsid": 1003,
+       "onid": 8916
+      },
+      {
+       "sid": 446,
+       "nume": "RNE Radio 5 Baleares (BISS)",
+       "tip": 2,
+       "tsid": 1003,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11382h_ab2522",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2522,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Castilla La Mancha (Abertis 2522, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "La 1 HD Castilla La Mancha, La 2 HD Castilla La Mancha, RNE Radio 1 Castilla La Mancha, RNE Radio 5 Castilla La Mancha",
+     "purtator": {
+      "sid": 3522,
+      "tsid": 60025,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 464,
+       "nume": "La 1 HD Castilla La Mancha (BISS)",
+       "tip": 25,
+       "tsid": 1005,
+       "onid": 8916
+      },
+      {
+       "sid": 468,
+       "nume": "La 2 HD Castilla La Mancha (BISS)",
+       "tip": 25,
+       "tsid": 1005,
+       "onid": 8916
+      },
+      {
+       "sid": 465,
+       "nume": "RNE Radio 1 Castilla La Mancha (BISS)",
+       "tip": 2,
+       "tsid": 1005,
+       "onid": 8916
+      },
+      {
+       "sid": 466,
+       "nume": "RNE Radio 5 Castilla La Mancha (BISS)",
+       "tip": 2,
+       "tsid": 1005,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11382h_ab2523",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2523,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Andalucia (Abertis 2523, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "La 1 HD Andalucia, La 2 HD Andalucia, RNE Radio 1 Andalucia, RNE Radio 5 Andalucia",
+     "purtator": {
+      "sid": 3523,
+      "tsid": 60025,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 414,
+       "nume": "La 1 HD Andalucia (BISS)",
+       "tip": 25,
+       "tsid": 1000,
+       "onid": 8916
+      },
+      {
+       "sid": 418,
+       "nume": "La 2 HD Andalucia (BISS)",
+       "tip": 25,
+       "tsid": 1000,
+       "onid": 8916
+      },
+      {
+       "sid": 415,
+       "nume": "RNE Radio 1 Andalucia (BISS)",
+       "tip": 2,
+       "tsid": 1000,
+       "onid": 8916
+      },
+      {
+       "sid": 416,
+       "nume": "RNE Radio 5 Andalucia (BISS)",
+       "tip": 2,
+       "tsid": 1000,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_11382h_ab2524",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 2524,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Castilla y Leon (Abertis 2524, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "La 1 HD Castilla y Leon, La 2 HD Castilla y Leon, RNE Radio 1 Castilla y Leon, RNE Radio 5 Castilla y Leon",
+     "purtator": {
+      "sid": 3524,
+      "tsid": 60025,
+      "onid": 1
+     },
+     "programe": [
+      {
+       "sid": 454,
+       "nume": "La 1 HD Castilla y Leon (BISS)",
+       "tip": 25,
+       "tsid": 1004,
+       "onid": 8916
+      },
+      {
+       "sid": 458,
+       "nume": "La 2 HD Castilla y Leon (BISS)",
+       "tip": 25,
+       "tsid": 1004,
+       "onid": 8916
+      },
+      {
+       "sid": 455,
+       "nume": "RNE Radio 1 Castilla y Leon (BISS)",
+       "tip": 2,
+       "tsid": 1004,
+       "onid": 8916
+      },
+      {
+       "sid": 456,
+       "nume": "RNE Radio 5 Castilla y Leon (BISS)",
+       "tip": 2,
+       "tsid": 1004,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "antena_verificare": "90 cm"
+    }
+   ],
+   "verificat_pe_receptor": "2026-10-27"
+  },
+  {
+   "id": "p3300_11502v",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 11502120,
+   "pol": "V",
+   "sr": 10200000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.20",
+   "acces": "BISS",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_11502v_ab801",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 801,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "Asturias TDT (Abertis 801, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "A7 (Televisión del Principáu d'Asturies 7), A8 (Televisión del Principáu d'Asturies 8), Radio Langreo, Radio RPA",
+     "purtator": {
+      "sid": 1801,
+      "tsid": 60028,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 10220,
+       "nume": "A7 (Televisión del Principáu d'Asturies 7) (BISS)",
+       "tip": 25,
+       "tsid": 5200,
+       "onid": 8916
+      },
+      {
+       "sid": 10225,
+       "nume": "A8 (Televisión del Principáu d'Asturies 8) (BISS)",
+       "tip": 25,
+       "tsid": 5200,
+       "onid": 8916
+      },
+      {
+       "sid": 10234,
+       "nume": "Radio Langreo (BISS)",
+       "tip": 2,
+       "tsid": 5200,
+       "onid": 8916
+      },
+      {
+       "sid": 10235,
+       "nume": "Radio RPA (BISS)",
+       "tip": 2,
+       "tsid": 5200,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29"
+    }
+   ]
+  },
+  {
+   "id": "p3300_11653h",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 11653100,
+   "pol": "H",
+   "sr": 19680000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.20",
+   "acces": "BISS",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_11653h_ab301",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 301,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Canarias (Abertis 301, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "Teledeporte Canarias, Canal 24 Horas Canarias, La 1 HD Canarias, La 2 HD Canarias, Clan HD Canarias, RNE Radio 4 Canarias, RNE Radio 1 Canarias, RNE Radio 5 Tenerife, RNE Radio 5 Las Palmas, Radio3 HQ RNE, Radio Exterior RNE, Radio Clasica HQ RNE",
+     "purtator": {
+      "sid": 1301,
+      "tsid": 60003,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 480,
+       "nume": "Teledeporte Canarias (BISS)",
+       "tip": 25,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 483,
+       "nume": "Canal 24 Horas Canarias (BISS)",
+       "tip": 25,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 484,
+       "nume": "La 1 HD Canarias (BISS)",
+       "tip": 25,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 488,
+       "nume": "La 2 HD Canarias (BISS)",
+       "tip": 25,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 489,
+       "nume": "Clan HD Canarias (BISS)",
+       "tip": 25,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 482,
+       "nume": "RNE Radio 4 Canarias (BISS)",
+       "tip": 2,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 485,
+       "nume": "RNE Radio 1 Canarias (BISS)",
+       "tip": 2,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 486,
+       "nume": "RNE Radio 5 Tenerife (BISS)",
+       "tip": 2,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 487,
+       "nume": "RNE Radio 5 Las Palmas (BISS)",
+       "tip": 2,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 481,
+       "nume": "Radio3 HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 597,
+       "nume": "Radio Exterior RNE (BISS)",
+       "tip": 2,
+       "tsid": 1007,
+       "onid": 8916
+      },
+      {
+       "sid": 608,
+       "nume": "Radio Clasica HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1007,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11"
+    },
+    {
+     "id": "p3300_11653h_ab303",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 303,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "MPE2 (Abertis 303, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "Antena 3, La Sexta, Neox, Nova, A3Series",
+     "purtator": {
+      "sid": 1303,
+      "tsid": 60003,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 149,
+       "nume": "Antena 3 (BISS)",
+       "tip": 25,
+       "tsid": 15,
+       "onid": 8916
+      },
+      {
+       "sid": 151,
+       "nume": "La Sexta (BISS)",
+       "tip": 25,
+       "tsid": 15,
+       "onid": 8916
+      },
+      {
+       "sid": 153,
+       "nume": "Neox (BISS)",
+       "tip": 25,
+       "tsid": 15,
+       "onid": 8916
+      },
+      {
+       "sid": 154,
+       "nume": "Nova (BISS)",
+       "tip": 25,
+       "tsid": 15,
+       "onid": 8916
+      },
+      {
+       "sid": 150,
+       "nume": "A3Series (BISS)",
+       "tip": 25,
+       "tsid": 15,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11"
+    }
+   ]
+  },
+  {
+   "id": "p3300_11674h",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 11674850,
+   "pol": "H",
+   "sr": 15750000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.20",
+   "acces": "BISS",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_11674h_ab420",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 420,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Nac (Abertis 420, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TDP HD, 24h HD, La 2 HD, Clan HD, Radio 4 RNE, Radio3 HQ RNE, Radio Clasica HQ RNE, Radio Exterior RNE",
+     "purtator": {
+      "sid": 1420,
+      "tsid": 60004,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 380,
+       "nume": "TDP HD (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 383,
+       "nume": "24h HD (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 388,
+       "nume": "La 2 HD (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 389,
+       "nume": "Clan HD (BISS)",
+       "tip": 25,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 387,
+       "nume": "Radio 4 RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 381,
+       "nume": "Radio3 HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 382,
+       "nume": "Radio Clasica HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      },
+      {
+       "sid": 390,
+       "nume": "Radio Exterior RNE (BISS)",
+       "tip": 2,
+       "tsid": 1051,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11"
+    },
+    {
+     "id": "p3300_11674h_ab421",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 421,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Pais Vasco (Abertis 421, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "La 1 HD Pais Vasco, RNE Radio 1 Pais Vasco, RNE Radio 5 Pais Vasco",
+     "purtator": {
+      "sid": 1421,
+      "tsid": 60004,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 564,
+       "nume": "La 1 HD Pais Vasco (BISS)",
+       "tip": 25,
+       "tsid": 1015,
+       "onid": 8916
+      },
+      {
+       "sid": 565,
+       "nume": "RNE Radio 1 Pais Vasco (BISS)",
+       "tip": 2,
+       "tsid": 1015,
+       "onid": 8916
+      },
+      {
+       "sid": 566,
+       "nume": "RNE Radio 5 Pais Vasco (BISS)",
+       "tip": 2,
+       "tsid": 1015,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29"
+    },
+    {
+     "id": "p3300_11674h_ab423",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 423,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Galicia (Abertis 423, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TVE La 1 Galicia, RNE Radio 1 Galicia, RNE Radio 5 Galicia",
+     "purtator": {
+      "sid": 1423,
+      "tsid": 60004,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 514,
+       "nume": "TVE La 1 Galicia (BISS)",
+       "tip": 25,
+       "tsid": 1010,
+       "onid": 8916
+      },
+      {
+       "sid": 515,
+       "nume": "RNE Radio 1 Galicia (BISS)",
+       "tip": 2,
+       "tsid": 1010,
+       "onid": 8916
+      },
+      {
+       "sid": 516,
+       "nume": "RNE Radio 5 Galicia (BISS)",
+       "tip": 2,
+       "tsid": 1010,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29"
+    }
+   ]
+  },
+  {
+   "id": "p3300_12548v",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 12548500,
+   "pol": "V",
+   "sr": 29600000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.20",
+   "acces": "BISS",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_12548v_ab701",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 701,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "MPE1 (Abertis 701, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "Squirrel, Squirrel 2, DMAX, VEO7, Radio Marca, Cadena 100, Radio María España, BOM Radio",
+     "purtator": {
+      "sid": 1701,
+      "tsid": 60007,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 201,
+       "nume": "Squirrel (BISS)",
+       "tip": 25,
+       "tsid": 14,
+       "onid": 8916
+      },
+      {
+       "sid": 202,
+       "nume": "Squirrel 2 (BISS)",
+       "tip": 25,
+       "tsid": 14,
+       "onid": 8916
+      },
+      {
+       "sid": 277,
+       "nume": "DMAX (BISS)",
+       "tip": 25,
+       "tsid": 14,
+       "onid": 8916
+      },
+      {
+       "sid": 278,
+       "nume": "VEO7 (BISS)",
+       "tip": 25,
+       "tsid": 14,
+       "onid": 8916
+      },
+      {
+       "sid": 280,
+       "nume": "Radio Marca (BISS)",
+       "tip": 2,
+       "tsid": 14,
+       "onid": 8916
+      },
+      {
+       "sid": 282,
+       "nume": "Cadena 100 (BISS)",
+       "tip": 2,
+       "tsid": 14,
+       "onid": 8916
+      },
+      {
+       "sid": 283,
+       "nume": "Radio María España (BISS)",
+       "tip": 2,
+       "tsid": 14,
+       "onid": 8916
+      },
+      {
+       "sid": 306,
+       "nume": "BOM Radio (BISS)",
+       "tip": 2,
+       "tsid": 14,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29"
+    },
+    {
+     "id": "p3300_12548v_ab702",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 702,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "MPE2 (Abertis 702, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "Antena 3, La Sexta, Neox, Nova, A3Series",
+     "purtator": {
+      "sid": 1702,
+      "tsid": 60007,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 149,
+       "nume": "Antena 3 (BISS)",
+       "tip": 25,
+       "tsid": 15,
+       "onid": 8916
+      },
+      {
+       "sid": 151,
+       "nume": "La Sexta (BISS)",
+       "tip": 25,
+       "tsid": 15,
+       "onid": 8916
+      },
+      {
+       "sid": 153,
+       "nume": "Neox (BISS)",
+       "tip": 25,
+       "tsid": 15,
+       "onid": 8916
+      },
+      {
+       "sid": 154,
+       "nume": "Nova (BISS)",
+       "tip": 25,
+       "tsid": 15,
+       "onid": 8916
+      },
+      {
+       "sid": 150,
+       "nume": "A3Series (BISS)",
+       "tip": 25,
+       "tsid": 15,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11"
+    },
+    {
+     "id": "p3300_12548v_ab703",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 703,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "MPE3 (Abertis 703, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "FDF, Divinity, Telecinco HD, Cuatro HD, BeMad tv",
+     "purtator": {
+      "sid": 1703,
+      "tsid": 60007,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 188,
+       "nume": "FDF (BISS)",
+       "tip": 25,
+       "tsid": 16,
+       "onid": 8916
+      },
+      {
+       "sid": 189,
+       "nume": "Divinity (BISS)",
+       "tip": 25,
+       "tsid": 16,
+       "onid": 8916
+      },
+      {
+       "sid": 190,
+       "nume": "Telecinco HD (BISS)",
+       "tip": 25,
+       "tsid": 16,
+       "onid": 8916
+      },
+      {
+       "sid": 191,
+       "nume": "Cuatro HD (BISS)",
+       "tip": 25,
+       "tsid": 16,
+       "onid": 8916
+      },
+      {
+       "sid": 187,
+       "nume": "BeMad tv (BISS)",
+       "tip": 25,
+       "tsid": 16,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11"
+    }
+   ]
+  },
+  {
+   "id": "p3300_12583v",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 12583140,
+   "pol": "V",
+   "sr": 16900000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.20",
+   "acces": "BISS",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_12583v_ab8008_plp0",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 8008,
+     "pid_sigur": true,
+     "plp": 0,
+     "t2mi_pid": 4096,
+     "nume": "RGE2 (Abertis 8008, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "A3 UHD, La 2 UHD, La 1 UHD, RNE Accesible, Telecinco UHD",
+     "purtator": {
+      "sid": 1008,
+      "tsid": 60008,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 152,
+       "nume": "A3 UHD (BISS)",
+       "tip": 31,
+       "tsid": 40000,
+       "onid": 8916
+      },
+      {
+       "sid": 40001,
+       "nume": "La 2 UHD (BISS)",
+       "tip": 31,
+       "tsid": 40000,
+       "onid": 8916
+      },
+      {
+       "sid": 40003,
+       "nume": "La 1 UHD (BISS)",
+       "tip": 31,
+       "tsid": 40000,
+       "onid": 8916
+      },
+      {
+       "sid": 40005,
+       "nume": "RNE Accesible (BISS)",
+       "tip": 25,
+       "tsid": 40000,
+       "onid": 8916
+      },
+      {
+       "sid": 41009,
+       "nume": "Telecinco UHD (BISS)",
+       "tip": 31,
+       "tsid": 40000,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11"
+    }
+   ]
+  },
+  {
+   "id": "p3300_12599v",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 12599760,
+   "pol": "V",
+   "sr": 10200000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.20",
+   "acces": "BISS",
+   "confirmat": "2026-11-16",
+   "feeduri": [
+    {
+     "id": "p3300_12599v_ab8009",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 8009,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "Telemadrid (Abertis 8009, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "Telemadrid HDR, BOM, Telemadrid HD, LA OTRA HD, ONDA MADRID",
+     "purtator": {
+      "sid": 1009,
+      "tsid": 60009,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 421,
+       "nume": "Telemadrid HDR (BISS)",
+       "tip": 31
+      },
+      {
+       "sid": 423,
+       "nume": "BOM (BISS)",
+       "tip": 25
+      },
+      {
+       "sid": 425,
+       "nume": "Telemadrid HD (BISS)",
+       "tip": 25
+      },
+      {
+       "sid": 15240,
+       "nume": "LA OTRA HD (BISS)",
+       "tip": 25
+      },
+      {
+       "sid": 10068,
+       "nume": "ONDA MADRID (BISS)",
+       "tip": 2
+      }
+     ],
+     "confirmat": "2026-04-25"
+    }
+   ]
+  },
+  {
+   "id": "p3300_12631v",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 12631000,
+   "pol": "V",
+   "sr": 30000000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.20",
+   "acces": "FTA",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_12631v_ab8001",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 8001,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Madrid (Abertis 8001, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TDP HD Madrid, 24h HD Madrid, La 1 HD Madrid, La 2 HD Madrid, Clan HD Madrid, RNE Radio Nacional de España, RNE Radio 5, RNE Radio 4, Radio3 HQ RNE, Radio Clasica HQ RNE, Radio Exterior RNE",
+     "purtator": {
+      "sid": 1001,
+      "tsid": 60002,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 530,
+       "nume": "TDP HD Madrid (BISS)",
+       "tip": 25,
+       "tsid": 1012,
+       "onid": 8916
+      },
+      {
+       "sid": 533,
+       "nume": "24h HD Madrid (BISS)",
+       "tip": 25,
+       "tsid": 1012,
+       "onid": 8916
+      },
+      {
+       "sid": 534,
+       "nume": "La 1 HD Madrid (BISS)",
+       "tip": 25,
+       "tsid": 1012,
+       "onid": 8916
+      },
+      {
+       "sid": 538,
+       "nume": "La 2 HD Madrid (BISS)",
+       "tip": 25,
+       "tsid": 1012,
+       "onid": 8916
+      },
+      {
+       "sid": 539,
+       "nume": "Clan HD Madrid (BISS)",
+       "tip": 25,
+       "tsid": 1012,
+       "onid": 8916
+      },
+      {
+       "sid": 535,
+       "nume": "RNE Radio Nacional de España (BISS)",
+       "tip": 2,
+       "tsid": 1012,
+       "onid": 8916
+      },
+      {
+       "sid": 536,
+       "nume": "RNE Radio 5 (BISS)",
+       "tip": 2,
+       "tsid": 1012,
+       "onid": 8916
+      },
+      {
+       "sid": 537,
+       "nume": "RNE Radio 4 (BISS)",
+       "tip": 2,
+       "tsid": 1012,
+       "onid": 8916
+      },
+      {
+       "sid": 531,
+       "nume": "Radio3 HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1012,
+       "onid": 8916
+      },
+      {
+       "sid": 532,
+       "nume": "Radio Clasica HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1012,
+       "onid": 8916
+      },
+      {
+       "sid": 602,
+       "nume": "Radio Exterior RNE (BISS)",
+       "tip": 2,
+       "tsid": 1012,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11",
+     "verificat_pe_receptor": "2026-10-27",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_12631v_ab8002",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 8002,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "Telemadrid (Abertis 8002)",
+     "tara": "Spania",
+     "acces": "FTA",
+     "canale": "Telemadrid HDR, BOM, Telemadrid HD, LA OTRA HD, ONDA MADRID",
+     "purtator": {
+      "sid": 1002,
+      "tsid": 60002,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 421,
+       "nume": "Telemadrid HDR",
+       "tip": 31
+      },
+      {
+       "sid": 423,
+       "nume": "BOM",
+       "tip": 25
+      },
+      {
+       "sid": 425,
+       "nume": "Telemadrid HD",
+       "tip": 25
+      },
+      {
+       "sid": 15240,
+       "nume": "LA OTRA HD",
+       "tip": 25
+      },
+      {
+       "sid": 10068,
+       "nume": "ONDA MADRID",
+       "tip": 2
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    },
+    {
+     "id": "p3300_12631v_ab8003",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 8003,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "MPE4 (Abertis 8003, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "Mega España, Trece España, Energy España, Boing España, Onda Cero, Europa FM España, Melodía FM, COPE Radio, Rock FM Definitivo",
+     "purtator": {
+      "sid": 1003,
+      "tsid": 60002,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 155,
+       "nume": "Mega España (BISS)",
+       "tip": 25,
+       "tsid": 17,
+       "onid": 8916
+      },
+      {
+       "sid": 170,
+       "nume": "Trece España (BISS)",
+       "tip": 25,
+       "tsid": 17,
+       "onid": 8916
+      },
+      {
+       "sid": 192,
+       "nume": "Energy España (BISS)",
+       "tip": 25,
+       "tsid": 17,
+       "onid": 8916
+      },
+      {
+       "sid": 193,
+       "nume": "Boing España (BISS)",
+       "tip": 25,
+       "tsid": 17,
+       "onid": 8916
+      },
+      {
+       "sid": 156,
+       "nume": "Onda Cero (BISS)",
+       "tip": 2,
+       "tsid": 17,
+       "onid": 8916
+      },
+      {
+       "sid": 157,
+       "nume": "Europa FM España (BISS)",
+       "tip": 2,
+       "tsid": 17,
+       "onid": 8916
+      },
+      {
+       "sid": 158,
+       "nume": "Melodía FM (BISS)",
+       "tip": 2,
+       "tsid": 17,
+       "onid": 8916
+      },
+      {
+       "sid": 171,
+       "nume": "COPE Radio (BISS)",
+       "tip": 2,
+       "tsid": 17,
+       "onid": 8916
+      },
+      {
+       "sid": 172,
+       "nume": "Rock FM Definitivo (BISS)",
+       "tip": 2,
+       "tsid": 17,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-10-29",
+     "verificat_pe_receptor": "2026-10-27",
+     "stare_verificare": "fara_semnal_in_zona_testata",
+     "antena_verificare": "90 cm"
+    }
+   ],
+   "verificat_pe_receptor": "2026-10-27"
+  },
+  {
+   "id": "p3300_12671v",
+   "pozitie": 3300,
+   "satelit": "Hispasat 30W",
+   "fascicul": "Europe",
+   "banda": "Ku",
+   "frecventa": 12671000,
+   "pol": "V",
+   "sr": 30000000,
+   "sistem": "DVB-S2",
+   "modulatie": "8PSK",
+   "fec": "3/4",
+   "is_id": null,
+   "pls_cod": null,
+   "pls_mod": null,
+   "rolloff": "0.20",
+   "acces": "BISS",
+   "confirmat": "2026-10-29",
+   "feeduri": [
+    {
+     "id": "p3300_12671v_ab8000",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 8000,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "Cellnex (Abertis 8000, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "ALERTA",
+     "purtator": {
+      "sid": 1000,
+      "tsid": 60001,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 110,
+       "nume": "ALERTA (BISS)",
+       "tip": 1,
+       "tsid": 1,
+       "onid": 1
+      }
+     ],
+     "confirmat": "2026-10-29"
+    },
+    {
+     "id": "p3300_12671v_ab8004",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 8004,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "MPE5 (Abertis 8004, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "LA SÉPTIMA, DKISS, Realmadrid TV HD, TEN, LOS40 Classic, LOS40 Urban, Radiolé, Kiss FM, HIT FM, esRadio, SER, LOS40, DIAL",
+     "purtator": {
+      "sid": 1004,
+      "tsid": 60001,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 101,
+       "nume": "LA SÉPTIMA (BISS)",
+       "tip": 25,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 102,
+       "nume": "DKISS (BISS)",
+       "tip": 25,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 103,
+       "nume": "Realmadrid TV HD (BISS)",
+       "tip": 25,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 104,
+       "nume": "TEN (BISS)",
+       "tip": 25,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 105,
+       "nume": "LOS40 Classic (BISS)",
+       "tip": 2,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 106,
+       "nume": "LOS40 Urban (BISS)",
+       "tip": 2,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 107,
+       "nume": "Radiolé (BISS)",
+       "tip": 2,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 121,
+       "nume": "Kiss FM (BISS)",
+       "tip": 2,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 122,
+       "nume": "HIT FM (BISS)",
+       "tip": 2,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 123,
+       "nume": "esRadio (BISS)",
+       "tip": 2,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 124,
+       "nume": "SER (BISS)",
+       "tip": 2,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 125,
+       "nume": "LOS40 (BISS)",
+       "tip": 2,
+       "tsid": 18,
+       "onid": 8916
+      },
+      {
+       "sid": 126,
+       "nume": "DIAL (BISS)",
+       "tip": 2,
+       "tsid": 18,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11"
+    },
+    {
+     "id": "p3300_12671v_ab8005",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 8005,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "MPE3 (Abertis 8005, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "FDF, Divinity, Telecinco HD, Cuatro HD, BeMad tv",
+     "purtator": {
+      "sid": 1005,
+      "tsid": 60001,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 188,
+       "nume": "FDF (BISS)",
+       "tip": 25,
+       "tsid": 16,
+       "onid": 8916
+      },
+      {
+       "sid": 189,
+       "nume": "Divinity (BISS)",
+       "tip": 25,
+       "tsid": 16,
+       "onid": 8916
+      },
+      {
+       "sid": 190,
+       "nume": "Telecinco HD (BISS)",
+       "tip": 25,
+       "tsid": 16,
+       "onid": 8916
+      },
+      {
+       "sid": 191,
+       "nume": "Cuatro HD (BISS)",
+       "tip": 25,
+       "tsid": 16,
+       "onid": 8916
+      },
+      {
+       "sid": 187,
+       "nume": "BeMad tv (BISS)",
+       "tip": 25,
+       "tsid": 16,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11"
+    },
+    {
+     "id": "p3300_12671v_ab8006",
+     "tip": "t2",
+     "fel": "abertis",
+     "pid": 8006,
+     "pid_sigur": true,
+     "plp": null,
+     "nume": "RGE Catalunya (Abertis 8006, BISS)",
+     "tara": "Spania",
+     "acces": "BISS",
+     "canale": "TDP HD Cataluña, 24h HD Cataluña, La 1 HD Cataluña, La 2 HD Cataluña, Clan HD Cataluña, RNE Radio 1 Cataluña, RNE Radio 5 Cataluña, RNE Radio 4 Cataluña, Radio3 HQ RNE, Radio Clasica HQ RNE, Radio Exterior RNE",
+     "purtator": {
+      "sid": 1006,
+      "tsid": 60001,
+      "onid": 0
+     },
+     "programe": [
+      {
+       "sid": 490,
+       "nume": "TDP HD Cataluña (BISS)",
+       "tip": 25,
+       "tsid": 1008,
+       "onid": 8916
+      },
+      {
+       "sid": 493,
+       "nume": "24h HD Cataluña (BISS)",
+       "tip": 25,
+       "tsid": 1008,
+       "onid": 8916
+      },
+      {
+       "sid": 494,
+       "nume": "La 1 HD Cataluña (BISS)",
+       "tip": 25,
+       "tsid": 1008,
+       "onid": 8916
+      },
+      {
+       "sid": 498,
+       "nume": "La 2 HD Cataluña (BISS)",
+       "tip": 25,
+       "tsid": 1008,
+       "onid": 8916
+      },
+      {
+       "sid": 499,
+       "nume": "Clan HD Cataluña (BISS)",
+       "tip": 25,
+       "tsid": 1008,
+       "onid": 8916
+      },
+      {
+       "sid": 495,
+       "nume": "RNE Radio 1 Cataluña (BISS)",
+       "tip": 2,
+       "tsid": 1008,
+       "onid": 8916
+      },
+      {
+       "sid": 496,
+       "nume": "RNE Radio 5 Cataluña (BISS)",
+       "tip": 2,
+       "tsid": 1008,
+       "onid": 8916
+      },
+      {
+       "sid": 497,
+       "nume": "RNE Radio 4 Cataluña (BISS)",
+       "tip": 2,
+       "tsid": 1008,
+       "onid": 8916
+      },
+      {
+       "sid": 491,
+       "nume": "Radio3 HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1008,
+       "onid": 8916
+      },
+      {
+       "sid": 492,
+       "nume": "Radio Clasica HQ RNE (BISS)",
+       "tip": 2,
+       "tsid": 1008,
+       "onid": 8916
+      },
+      {
+       "sid": 598,
+       "nume": "Radio Exterior RNE (BISS)",
+       "tip": 2,
+       "tsid": 1008,
+       "onid": 8916
+      }
+     ],
+     "confirmat": "2026-11-11"
+    }
+   ]
+  }
+ ]
+}

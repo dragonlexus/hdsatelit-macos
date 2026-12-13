@@ -1,0 +1,32 @@
+#!/bin/bash
+# HD Satelit pentru macOS (MAC1312A): porneste programul construit de construieste_mac.sh (fara pachet .app) si face capturi
+# de ecran dupa cateva momente. Pe masina macOS a GitHub Actions exista o sesiune grafica, deci fereastra SDL se vede.
+# Folosire: mac/tools/proba_pornire.sh <dosar iesire construieste_mac.sh> <secunde> [taste...]
+set -uo pipefail
+OUT=$(cd "${1:?iesire}" && pwd); SEC=${2:-60}
+PY=${HDS_PYTHON:-python3.13}
+DATA=$OUT/date-proba; rm -rf "$DATA"; mkdir -p "$DATA/root/etc/enigma2" "$DATA/root/home/root/logs" "$DATA/root/media/hdd" "$OUT/capturi"
+[ -d "$OUT/site" ] || $PY -m pip install -q --target "$OUT/site" twisted pillow requests six pyopenssl cryptography service_identity 2>&1 | tail -3
+export HDS_APP="$OUT/root" HDS_DATA="$DATA" HDS_PC=1 HDS_PROGRAM="$OUT" HDS_RADACINA="$DATA/root"
+export prefix=/usr sysconfdir=/etc localstatedir=/var
+export PYTHONPATH="$OUT/root/usr/lib/enigma2/python:$OUT/site" PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX="$DATA/pyc"
+export HDS_PORNIRE_BMP=/usr/share/enigma2/pornire.bmp
+export ENIGMA_DEBUG_LVL=4
+[ -n "${HDS_SETARI:-}" ] && cp "$HDS_SETARI" "$DATA/root/etc/enigma2/settings"
+cd "$OUT"
+./enigma2 > "$OUT/enigma2-consola.log" 2>&1 &
+P=$!
+echo "pornit pid $P"
+for t in 5 15 30 $SEC; do
+  sleep $(( t - ${prev:-0} )); prev=$t
+  if ! kill -0 $P 2>/dev/null; then echo "enigma2 A IESIT inainte de $t s"; break; fi
+  screencapture -x "$OUT/capturi/ecran-${t}s.png" && echo "captura ${t}s"
+done
+shift 2
+for k in "$@"; do   # taste: osascript -e 'tell application "System Events" to key code N'
+  osascript -e "tell application \"System Events\" to key code $k" 2>/dev/null; sleep 3
+  screencapture -x "$OUT/capturi/tasta-$k.png"
+done
+kill $P 2>/dev/null; sleep 2; kill -9 $P 2>/dev/null
+wait $P 2>/dev/null; echo "cod iesire $?"
+tail -60 "$OUT/enigma2-consola.log"

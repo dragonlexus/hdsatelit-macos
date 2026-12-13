@@ -1,0 +1,10 @@
+# Copyright (C) 2026 moneasoftware.com si hdsatelit.com
+# SPDX-License-Identifier: GPL-2.0-only
+"""Referinta reala a canalului sursei, afisata ca text."""
+from Components.Renderer.Label import Label
+from Components.HdsGhidTema import referinta
+
+
+class VReference(Label):
+	def changed(self, what):
+		self.text = "" if what[0] == self.CHANGED_CLEAR else referinta(self.source)

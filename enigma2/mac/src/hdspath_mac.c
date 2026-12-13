@@ -1,0 +1,154 @@
+/* libhdspath.dylib (MAC1312A, 13.12.2026): pe macOS muta caile fixe ale lui enigma2 (/etc/enigma2, /usr/share/enigma2,
+ * /media/hdd ...) in pachetul programului si in dosarul datelor omului. Pe Mac /usr e protejat de sistem (SIP) si /etc e
+ * al sistemului, deci programul nu are voie sa scrie acolo. Aceeasi idee ca hdspath.so de pe HD Satelit Linux (LD_PRELOAD),
+ * scrisa pentru dyld: tabelul de interpunere (__DATA,__interpose) al unei biblioteci legate de enigma2 face ca apelurile
+ * open/stat/opendir/... din enigma2, din Python si din modulele lui sa treaca pe aici.
+ *   HDS_APP  = radacina pachetului (usr/share/enigma2, usr/lib/enigma2 ...), numai citire
+ *   HDS_DATA = radacina datelor omului (~/Library/Application Support/HD Satelit), scriere; caile merg in HDS_DATA/root
+ * Fara HDS_APP/HDS_DATA nu face nimic. Scris de noi. */
+#include <dlfcn.h>
+#include <fcntl.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <dirent.h>
+#include <sys/stat.h>
+#include <sys/param.h>
+#include <sys/mount.h>
+#include <sys/statvfs.h>
+#include <sys/time.h>
+#include <unistd.h>
+#include <limits.h>
+
+#define DYLD_INTERPOSE(_nou, _vechi) \
+	__attribute__((used)) static struct { const void *nou; const void *vechi; } _interpose_##_vechi \
+	__attribute__((section("__DATA,__interpose"))) = { (const void *)(unsigned long)&_nou, (const void *)(unsigned long)&_vechi };
+
+/* rw: 0 = pachetul (citire), 1 = datele omului, 2 = intai datele, apoi pachetul, apoi gazda (citire; scrierea in date),
+ *     3 = datele omului daca exista acolo sau la scriere, altfel calea gazdei (/etc: hosts, resolv.conf raman ale Mac-ului) */
+struct regula { const char *pref; int rw; };
+static const struct regula R[] = {
+	{"/usr/share/enigma2", 1}, {"/usr/lib/enigma2", 1}, {"/usr/lib/enigma.info", 0}, {"/usr/share/keymaps", 0},
+	{"/usr/share/meta", 0}, {"/usr/share/fonts", 0}, {"/usr/share/hdsatelit", 0}, {"/usr/lib/hds", 0}, {"/usr/share/locale", 0},
+	{"/etc/enigma2", 1}, {"/etc/tuxbox", 1}, {"/usr/share/tuxbox", 1}, {"/etc/image-version", 1},
+	{"/etc/hdsatelit", 1}, {"/etc/opkg", 1}, {"/etc/network", 1}, {"/media/hdd", 1}, {"/hdd", 1}, {"/home/root", 1}, {"/media/usb", 1},
+	{"/var/lib/opkg", 1}, {"/var/lib/hdsatelit", 1}, {"/var/cache/opkg", 1}, {"/etc/softcam.key", 1},
+	{"/usr/keys", 1}, {"/var/keys", 1}, {"/usr/emu_keys", 1}, {"/etc/tuxbox/config", 1}, {"/etc/hostname", 1},
+	{"/etc/fstab", 1}, {"/etc/inetd.conf", 1}, {"/etc/cron", 1}, {"/etc/enigma2.sh", 1},
+	{"/usr", 2}, {"/etc", 3}, {"/var/lib", 1}, {"/var/cache", 1}, {"/var/log", 1}, {"/var/volatile", 1},
+	{"/run/opkg.lock", 1}, {"/proc", 3}, {"/sys", 3}, {NULL, 0}
+};
+static const char *APP, *DATA; static int init;
+static void ini(void) { if (init) return; init = 1; APP = getenv("HDS_APP"); DATA = getenv("HDS_DATA"); }
+static int exista(const char *p) { struct stat s; return lstat(p, &s) == 0; }
+
+static const char *map_mode(const char *p, char *buf, int scrie)
+{
+	ini();
+	if (!p || p[0] != '/' || !APP || !DATA)
+		return p;
+	for (const struct regula *r = R; r->pref; r++) {
+		size_t n = strlen(r->pref);
+		if (strncmp(p, r->pref, n) || (p[n] != 0 && p[n] != '/'))
+			continue;
+		if (r->rw == 0) {
+			snprintf(buf, PATH_MAX, "%s%s", APP, p);
+			return buf;
+		}
+		snprintf(buf, PATH_MAX, "%s/root%s", DATA, p);
+		if (r->rw == 1 || scrie)
+			return buf;
+		if (exista(buf))
+			return buf;
+		if (r->rw == 2) {
+			snprintf(buf, PATH_MAX, "%s%s", APP, p);
+			if (exista(buf))
+				return buf;
+		}
+		return p;
+	}
+	return p;
+}
+static const char *map(const char *p, char *buf) { return map_mode(p, buf, 0); }
+#define M(p) char _b[PATH_MAX]; p = map(p, _b)
+#define W(p) char _b[PATH_MAX]; p = map_mode(p, _b, 1)
+
+static int h_open(const char *p, int f, ...)
+{
+	char _b[PATH_MAX]; mode_t m = 0;
+	p = map_mode(p, _b, (f & (O_WRONLY | O_RDWR | O_CREAT)) != 0);
+	if (f & O_CREAT) { va_list a; va_start(a, f); m = (mode_t)va_arg(a, int); va_end(a); }
+	return open(p, f, m);
+}
+static int h_openat(int d, const char *p, int f, ...)
+{
+	char _b[PATH_MAX]; mode_t m = 0;
+	p = map_mode(p, _b, (f & (O_WRONLY | O_RDWR | O_CREAT)) != 0);
+	if (f & O_CREAT) { va_list a; va_start(a, f); m = (mode_t)va_arg(a, int); va_end(a); }
+	return openat(d, p, f, m);
+}
+static FILE *h_fopen(const char *p, const char *m) { char _b[PATH_MAX]; p = map_mode(p, _b, strpbrk(m, "wa+") != NULL); return fopen(p, m); }
+static FILE *h_freopen(const char *p, const char *m, FILE *s) { char _b[PATH_MAX]; if (p) p = map_mode(p, _b, strpbrk(m, "wa+") != NULL); return freopen(p, m, s); }
+static int h_stat(const char *p, struct stat *s) { M(p); return stat(p, s); }
+static int h_lstat(const char *p, struct stat *s) { M(p); return lstat(p, s); }
+static int h_fstatat(int d, const char *p, struct stat *s, int f) { M(p); return fstatat(d, p, s, f); }
+static int h_access(const char *p, int m) { M(p); return access(p, m); }
+static int h_faccessat(int d, const char *p, int m, int f) { M(p); return faccessat(d, p, m, f); }
+static DIR *h_opendir(const char *p) { M(p); return opendir(p); }
+static int h_mkdir(const char *p, mode_t m) { W(p); return mkdir(p, m); }
+static int h_mkdirat(int d, const char *p, mode_t m) { W(p); return mkdirat(d, p, m); }
+static int h_rmdir(const char *p) { W(p); return rmdir(p); }
+static int h_unlink(const char *p) { W(p); return unlink(p); }
+static int h_unlinkat(int d, const char *p, int f) { W(p); return unlinkat(d, p, f); }
+static int h_chdir(const char *p) { M(p); return chdir(p); }
+static int h_chmod(const char *p, mode_t m) { W(p); return chmod(p, m); }
+static int h_truncate(const char *p, off_t l) { W(p); return truncate(p, l); }
+static ssize_t h_readlink(const char *p, char *b, size_t n) { M(p); return readlink(p, b, n); }
+static int h_symlink(const char *t, const char *p) { W(p); return symlink(t, p); }
+static int h_statfs(const char *p, struct statfs *s) { M(p); return statfs(p, s); }
+static int h_statvfs(const char *p, struct statvfs *s) { M(p); return statvfs(p, s); }
+static int h_rename(const char *a, const char *b) { char x[PATH_MAX], y[PATH_MAX]; a = map_mode(a, x, 1); b = map_mode(b, y, 1); return rename(a, b); }
+static char *h_realpath(const char *p, char *r) { M(p); return realpath(p, r); }
+static void *h_dlopen(const char *p, int f) { char b[PATH_MAX]; if (p) p = map(p, b); return dlopen(p, f); }
+static int h_utimes(const char *p, const struct timeval t[2]) { W(p); return utimes(p, t); }
+static int h_utimensat(int d, const char *p, const struct timespec t[2], int f) { W(p); return utimensat(d, p, t, f); }
+static int h_chown(const char *p, uid_t u, gid_t g) { W(p); return chown(p, u, g); }
+static int h_link(const char *a, const char *b) { char x[PATH_MAX], y[PATH_MAX]; a = map_mode(a, x, 1); b = map_mode(b, y, 1); return link(a, b); }
+
+DYLD_INTERPOSE(h_open, open)
+DYLD_INTERPOSE(h_openat, openat)
+DYLD_INTERPOSE(h_fopen, fopen)
+DYLD_INTERPOSE(h_freopen, freopen)
+DYLD_INTERPOSE(h_stat, stat)
+DYLD_INTERPOSE(h_lstat, lstat)
+DYLD_INTERPOSE(h_fstatat, fstatat)
+DYLD_INTERPOSE(h_access, access)
+DYLD_INTERPOSE(h_faccessat, faccessat)
+DYLD_INTERPOSE(h_opendir, opendir)
+DYLD_INTERPOSE(h_mkdir, mkdir)
+DYLD_INTERPOSE(h_mkdirat, mkdirat)
+DYLD_INTERPOSE(h_rmdir, rmdir)
+DYLD_INTERPOSE(h_unlink, unlink)
+DYLD_INTERPOSE(h_unlinkat, unlinkat)
+DYLD_INTERPOSE(h_chdir, chdir)
+DYLD_INTERPOSE(h_chmod, chmod)
+DYLD_INTERPOSE(h_truncate, truncate)
+DYLD_INTERPOSE(h_readlink, readlink)
+DYLD_INTERPOSE(h_symlink, symlink)
+DYLD_INTERPOSE(h_statfs, statfs)
+DYLD_INTERPOSE(h_statvfs, statvfs)
+DYLD_INTERPOSE(h_rename, rename)
+DYLD_INTERPOSE(h_realpath, realpath)
+DYLD_INTERPOSE(h_dlopen, dlopen)
+DYLD_INTERPOSE(h_utimes, utimes)
+DYLD_INTERPOSE(h_utimensat, utimensat)
+DYLD_INTERPOSE(h_chown, chown)
+DYLD_INTERPOSE(h_link, link)
+
+/* proba fara enigma2 (mac/tools/proba_hdspath.sh): hds_path_proba("/etc/enigma2/settings") */
+const char *hds_path_proba(const char *p, int scrie)
+{
+	static char b[PATH_MAX];
+	return map_mode(p, b, scrie);
+}

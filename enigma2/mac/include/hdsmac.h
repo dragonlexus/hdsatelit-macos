@@ -1,0 +1,84 @@
+/* HD Satelit pentru macOS (MAC1312A, 13.12.2026): antetul pus inaintea fiecarui fisier (-include hdsmac.h).
+ * macOS e POSIX ca Linux (fork/exec, semnale, pipe, socket-uri merg la fel); aici sunt numai lucrurile pe care
+ * enigma2 le ia din glibc/Linux si pe care Darwin nu le are sau le are cu alt nume. Scris de noi. */
+#ifndef HDS_MAC_H
+#define HDS_MAC_H
+#ifdef __APPLE__
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <errno.h>
+#include <stdint.h>
+#include <pthread.h>
+
+/* Darwin are de la inceput fisiere si deplasari pe 64 de biti: variantele *64 din glibc sunt aceleasi functii */
+#ifndef O_LARGEFILE
+#define O_LARGEFILE 0
+#endif
+#define off64_t off_t
+#define loff_t off_t
+#define __off64_t off_t
+#define lseek64 lseek
+#define open64 open
+#define fopen64 fopen
+#define ftruncate64 ftruncate
+#define pread64 pread
+#define pwrite64 pwrite
+#define stat64 stat
+#define fstat64 fstat
+#define lstat64 lstat
+#define statfs64 statfs
+#define dirent64 dirent
+#define readdir64 readdir
+
+/* socket-uri: fara MSG_NOSIGNAL (SIGPIPE se ignora la pornire, hdsmac_fir.cpp); fara SOCK_CLOEXEC/SOCK_NONBLOCK in socket() */
+#ifndef MSG_NOSIGNAL
+#define MSG_NOSIGNAL 0
+#endif
+#ifndef SOCK_CLOEXEC
+#define SOCK_CLOEXEC 0x10000000
+#endif
+#ifndef SOCK_NONBLOCK
+#define SOCK_NONBLOCK 0x20000000
+#endif
+#ifndef POSIX_FADV_DONTNEED
+#define POSIX_FADV_NORMAL 0
+#define POSIX_FADV_SEQUENTIAL 2
+#define POSIX_FADV_WILLNEED 3
+#define POSIX_FADV_DONTNEED 4
+#endif
+#ifndef TEMP_FAILURE_RETRY
+#define TEMP_FAILURE_RETRY(e) ({ long _r; do _r = (long)(e); while (_r == -1L && errno == EINTR); _r; })
+#endif
+#ifndef SIGPWR
+#define SIGPWR 30
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* socket() si accept4() cu SOCK_CLOEXEC/SOCK_NONBLOCK, pipe2(): puse peste apelurile Darwin (hdsmac.cpp) */
+int hds_mac_socket(int domain, int type, int protocol);
+int hds_mac_socketpair(int domain, int type, int protocol, int sv[2]);
+int accept4(int s, struct sockaddr *a, socklen_t *l, int flags);
+int pipe2(int fd[2], int flags);
+int posix_fadvise(int fd, off_t off, off_t len, int advice);
+/* firul principal (Cocoa cere fereastra si evenimentele pe el): hdsmac_fir.cpp */
+void hdsMacPeFirulPrincipal(void (*f)(void *), void *arg, int asteapta);
+int hdsMacEFirulPrincipal(void);
+#ifdef __cplusplus
+}
+#endif
+#define socket(d, t, p) hds_mac_socket(d, t, p)
+#define socketpair(d, t, p, v) hds_mac_socketpair(d, t, p, v)
+
+/* pthread_setname_np(fir, nume) din glibc; pe Darwin se poate numi numai firul curent */
+#define pthread_setname_np(t, n) hds_mac_pthread_setname(t, n)
+#ifdef __cplusplus
+extern "C"
+#endif
+int hds_mac_pthread_setname(pthread_t t, const char *n);
+
+#endif /* __APPLE__ */
+#endif
