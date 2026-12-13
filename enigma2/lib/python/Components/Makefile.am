@@ -117,7 +117,7 @@ hds_lib_python_Components_install_PYTHON = \
 	lib/python/Components/VideoOutput.py lib/python/Components/WlanTools.py \
 	lib/python/Components/WlanControl.py lib/python/Components/DishMath.py \
 	lib/python/Components/HdsIndexCanale.py lib/python/Components/HdsSemneBaza.py \
-	lib/python/Components/HdsPisteCanale.py lib/python/Components/HdsIstoricSemnal.py \
+	lib/python/Components/HdsPisteCanale.py lib/python/Components/HdsCadruHiSilicon.py lib/python/Components/HdsIstoricSemnal.py \
 	lib/python/Components/HdsHdmiDate.py lib/python/Components/HdsStareOsd.py \
 	lib/python/Components/HdsJurnalVersiuni.py lib/python/Components/HdsJurnalVersiuniProces.py lib/python/Components/HdsMotorStare.py \
 	lib/python/Components/HdsNavigator.py lib/python/Components/HdsPachete.py \

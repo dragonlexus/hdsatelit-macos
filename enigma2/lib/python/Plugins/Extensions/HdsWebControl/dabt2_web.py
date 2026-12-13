@@ -323,7 +323,12 @@ def actiune(fel, ce, flux="", D=None, sesiune=None):
 		if _LUCRU[fel]['in_curs']:
 			return _cu_stare(fel, D, False, _t('Lucrul de dinainte nu s-a terminat. Așteaptă puțin.'))
 		_LUCRU[fel] = {'in_curs': True, 'eroare': False, 'mesaj': _text(_('Se reface buchetul...'))}
-		if ctrl.reface_in_fundal(lambda ok, r: _buchet_refacut(fel, D, ok, r)) is False:
+		# RPA0612A: ca ALBASTRU din ecran, cerut de om: un buchet scos din lista se pune iar
+		try:
+			pornit = ctrl.reface_in_fundal(lambda ok, r: _buchet_refacut(fel, D, ok, r), readuce=True)
+		except TypeError:   # controlul de dinainte (fara readuce)
+			pornit = ctrl.reface_in_fundal(lambda ok, r: _buchet_refacut(fel, D, ok, r))
+		if pornit is False:
 			_buchet_refacut(fel, D, False, None)
 		return _cu_stare(fel, D, not _LUCRU[fel]['eroare'], _LUCRU[fel]['mesaj'])
 	f, tp = ctrl.cauta_feed(D.buchete._curata_id(flux or ""))

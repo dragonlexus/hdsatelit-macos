@@ -38213,8 +38213,8 @@ msgstr "Списъкът с букети се промени (ред или ск
 msgid "Blocările s-au schimbat."
 msgstr "Блокировките се промениха."
 
-msgid "Buchetul e refăcut de căutarea DAB+ / DVB-T2 din satelit: schimbările făcute aici se pot pierde la următoarea căutare."
-msgstr "Букетът се пресъздава чрез търсене на DAB+ / DVB-T2 от сателит: направените тук промени може да се загубят при следващото търсене."
+msgid "Buchetul e ținut la zi de căutarea DAB+ / DVB-T2 din satelit: canalele noi se adaugă singure, iar ce scoți, muți sau redenumești aici rămâne așa. Toate canalele revin numai cu Refă buchetele."
+msgstr "Букетът се обновява от търсенето на DAB+ / DVB-T2 от сателит: новите канали се добавят сами, а каквото премахнеш, преместиш или преименуваш тук, остава така. Всички канали се връщат само с Възстанови букетите."
 
 msgid "Buchetul e refăcut automat cu canalele de pe internet (DVB-I): schimbările făcute aici se pot pierde."
 msgstr "Букетът се пресъздава автоматично с интернет каналите (DVB-I): направените тук промени може да се загубят."

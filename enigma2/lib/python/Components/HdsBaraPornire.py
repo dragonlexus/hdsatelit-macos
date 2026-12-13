@@ -309,6 +309,115 @@ def opreste(termen=1.0, capat=False):
 		_jurnal("oprire: %s" % eroare)
 
 
+# GAU1312A (Supreme 0.8.1 finala, 13.12 19:23): la prima pornire (enigma2 ~2 min pana la interfata) paznicul
+# tools/hds-rezerva.sh a desenat ecranul de rezerva (E305: fundal 16,20,28, litere DejaVuSansMono, randul tehnic
+# „enigma2: R 0”) PESTE OSD, cu enigma2 viu; enigma2 goleste la pornire numai pagina 0 si apoi deseneaza numai
+# ferestrele lui, deci resturile ramaneau in marginile asistentului. Inaintea primului ecran: semnul pentru paznic
+# (hds-rezerva-ecran.py nu mai scrie pe ecran cat traieste enigma2-ul din semn), oprirea unui desen in curs, apoi
+# tot OSD-ul (toate paginile) stravezii.
+PRIMUL_ECRAN = os.environ.get("HDS_PRIMUL_ECRAN", "/var/run/hds-primul-ecran")
+
+
+def _geometrieOsd(fd):
+	"""(octeti pe rand, randuri) ale tuturor paginilor OSD-ului; (0, 0) daca nu se poate citi. Pe PC (FB_MOD): fisierul."""
+	if FB_MOD:
+		mod = FB_MOD
+		if mod.startswith("@"):
+			with open(mod[1:]) as f:
+				mod = f.read().strip()
+		x = int(mod.split("x")[0])
+		return x * 4, os.fstat(fd).st_size // (x * 4)
+	import fcntl
+	var = bytearray(160)
+	fcntl.ioctl(fd, 0x4600, var, True)                          # FBIOGET_VSCREENINFO
+	v = struct.unpack_from("=8I", var, 0)
+	fix = bytearray(80)
+	fcntl.ioctl(fd, 0x4602, fix, True)                          # FBIOGET_FSCREENINFO
+	lungime = struct.unpack_from("@LI", fix, 16)[1]
+	pas_rand = struct.unpack_from("@I", fix, 44)[0]
+	if pas_rand <= 0 or v[1] <= 0:
+		return 0, 0
+	return pas_rand, min(max(v[1], v[3]), lungime // pas_rand)   # yres_virtual (toate paginile), cat e memoria
+
+
+def golesteOsd():
+	"""Tot OSD-ul stravezii (alfa 0), pe toate paginile. Numai inaintea primului ecran al lui enigma2. Nu arunca."""
+	import mmap
+	try:
+		fd = os.open(FB, os.O_RDWR)
+	except (OSError, IOError) as eroare:
+		_jurnal("OSD-ul nu se goleste: %s" % eroare)
+		return False
+	try:
+		pas_rand, randuri = _geometrieOsd(fd)
+		if not pas_rand or not randuri:
+			return False
+		mm = mmap.mmap(fd, pas_rand * randuri, mmap.MAP_SHARED, mmap.PROT_READ | mmap.PROT_WRITE)
+		try:
+			gol = bytes(pas_rand)
+			for r in range(randuri):
+				mm[r * pas_rand:(r + 1) * pas_rand] = gol
+		finally:
+			mm.close()
+		return True
+	except Exception as eroare:
+		_jurnal("OSD-ul nu se goleste: %s" % eroare)
+		return False
+	finally:
+		os.close(fd)
+
+
+def _opresteEcranulDeRezerva(termen=1.0):
+	"""Un hds-rezerva-ecran.py care deseneaza acum (pornit de paznic inaintea semnului) se opreste, si se asteapta
+	sa iasa, ca golirea OSD-ului sa vina dupa ultimul lui rand scris."""
+	import signal
+	pidi = []
+	try:
+		nume = [n for n in os.listdir(PROC) if n.isdigit()]
+	except OSError:
+		return
+	for n in nume:
+		try:
+			with open("%s/%s/cmdline" % (PROC, n), "rb") as f:
+				cmd = f.read(4096)
+		except (OSError, IOError):
+			continue
+		if b"hds-rezerva-ecran" in cmd and int(n) != os.getpid():
+			try:
+				os.kill(int(n), signal.SIGKILL)
+				pidi.append(int(n))
+			except OSError:
+				pass
+	sfarsit = time.monotonic() + termen
+	for pid in pidi:
+		_jurnal("ecranul de rezerva (pid %d) oprit inaintea primului ecran" % pid)
+		while os.path.exists("%s/%d" % (PROC, pid)) and time.monotonic() < sfarsit:
+			try:
+				with open("%s/%d/stat" % (PROC, pid)) as f:
+					if f.read().rsplit(")", 1)[-1].split()[0] == "Z":
+						break
+			except (OSError, IOError, IndexError):
+				break
+			time.sleep(0.01)
+
+
+def inainteaPrimuluiEcran():
+	"""mytest.py, dupa opreste(capat=True) si chiar inainte de runNextScreen: semnul pentru paznic, oprirea ecranului
+	de rezerva, OSD-ul gol pe toate paginile (nimic de la bara, de la ecranul de rezerva sau de la programul de dinainte
+	nu mai ramane in jurul primului ecran). Nu arunca."""
+	try:
+		with open(PRIMUL_ECRAN + ".nou", "w") as f:
+			f.write("%d\n" % os.getpid())
+		os.rename(PRIMUL_ECRAN + ".nou", PRIMUL_ECRAN)
+	except (OSError, IOError) as eroare:
+		_jurnal("semnul primului ecran: %s" % eroare)
+	try:
+		_opresteEcranulDeRezerva()
+	except Exception as eroare:
+		_jurnal("ecranul de rezerva: %s" % eroare)
+	return golesteOsd()
+
+
 # ---------------------------------------------------------------- timpii
 
 def citesteTimpi(cale=TIMPI):

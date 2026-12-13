@@ -1484,6 +1484,14 @@ def _hdsPregatestePornirea():
 		HdsBaraPornire.opreste(capat=True)
 	except Exception as e:
 		print("[mytest] bara de pornire:", e)
+	# GAU1312A (Supreme 0.8.1 finala, 13.12 19:23): ecranul de rezerva al paznicului (E305 la o prima pornire lenta),
+	# desenat cu enigma2 viu, ramanea in marginile asistentului; inainte de primul ecran: semnul pentru paznic, desenul
+	# lui oprit, tot OSD-ul (toate paginile) stravezii
+	try:
+		from Components import HdsBaraPornire
+		HdsBaraPornire.inainteaPrimuluiEcran()
+	except Exception as e:
+		print("[mytest] OSD-ul inaintea primului ecran:", e)
 	runNextScreen(session, screensToRun)
 
 	try:

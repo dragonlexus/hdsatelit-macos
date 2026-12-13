@@ -844,68 +844,6 @@ def acordFaraMotor(frontend, tp):
 		return -1
 
 
-class OrbitalReceptionat(object):
-	"""PAT/SDT/NIT actual pe demuxul deja detinut. Fiecare pas este neblocant.
-	Nu acorda si nu scrie nimic; termenul finit incepe dupa LOCK, la deschiderea filtrelor."""
-	def __init__(self, sursa, ceas=None):
-		from Components import HdsAsistentaFlux as F
-		self.sursa, self.ceas = sursa, ceas or acum
-		self.pornit = self.ceas()
-		self.confirmat_la = None
-		self.fd, self.rest = {}, {}
-		self.tabele = {0: F.Tabel(0, True), 0x11: F.Tabel(0x42, True), 0x10: F.Tabel(0x40, True)}
-		self.rezultat = {"stare": "se_citeste", "orbital": None}
-		try:
-			for pid, tid in ((0, 0), (0x11, 0x42), (0x10, 0x40)):
-				fd = sursa.sectiuni(pid, tid, crc=True)
-				self.fd[fd], self.rest[fd] = pid, b""
-		except Exception as e:
-			jurnal("identificarea satelitului: %s" % type(e).__name__)
-			self.inchide()
-
-	def inchide(self):
-		fd, self.fd = self.fd, {}
-		for f in fd:
-			try:
-				self.sursa.inchide(f)
-			except Exception:
-				pass
-		self.rest = {}
-		if self.rezultat["stare"] == "se_citeste":
-			self.rezultat["stare"] = "neconcludent"
-
-	def pas(self):
-		if self.rezultat["stare"] != "se_citeste":
-			return
-		from Components import HdsAsistentaFlux as F
-		try:
-			for fd, pid in list(self.fd.items()):
-				for _i in range(16):
-					b = self.sursa.citeste(fd, F.CITIRE)
-					if not b:
-						break
-					sectiuni, self.rest[fd] = F.imparte(b, self.rest[fd])
-					for s in sectiuni:
-						self.tabele[pid].primeste(s)
-			pat, sdt, nit = (self.tabele[p] for p in (0, 0x11, 0x10))
-			if all(t.gata() for t in (pat, sdt, nit)) and pat.ext == sdt.ext:
-				livrari = []
-				for s in nit.lista():
-					for t in F.citeste_nit_livrare(s)["transporturi"]:
-						if (t["tsid"], t["onid"]) == (sdt.ext, sdt.onid):
-							livrari.append(t.get("livrare"))
-				if livrari and all(l == livrari[0] for l in livrari):
-					l = livrari[0]
-					if l and l.get("fel") == "satelit" and l.get("valid") and 0 <= l["pozitie"] <= 1800:
-						self.rezultat = {"stare": "gata", "orbital": l["pozitie"] if l["est"] else (-l["pozitie"]) % 3600}
-						self.confirmat_la = self.ceas()
-			if self.rezultat["stare"] == "gata" or self.ceas() - self.pornit >= 10:
-				self.inchide()
-		except Exception as e:
-			jurnal("citirea identitatii satelitului: %s" % type(e).__name__)
-			self.inchide()
-
-
 class TunerMotor(object):
 	"""Tunerul cu motor, luat prin HdsGasireSemnal.LuareTuner (alocarea cu reincercari, coordonatorul extensiilor,
 	oprirea programului numai daca alocarea e refuzata, PiP-ul, punerea programului la loc, cu zapul facut intre timp
@@ -916,12 +854,7 @@ class TunerMotor(object):
 		self.slot = slot
 		self.frontend = None
 		self._cerere = 0
-		self._orbital = None
-		self._ceas_orbital = None
-		self._jeton_orbital = 0
-		self._asteapta_orbital = False
 		def cedat(motiv):
-			self.uitaOrbital()
 			self._cerere += 1
 			cerere = self._cerere
 			try:
@@ -934,58 +867,6 @@ class TunerMotor(object):
 		self.luare = _gasire().LuareTuner("Rotirea antenei", la_cedare=cedat)
 		self._citire_lenta = False
 		self._ultimul_semnal = None
-
-	def uitaOrbital(self):
-		"""Acordul, miscarea si cedarea invalideaza inclusiv callbackul deja pus in coada."""
-		self._jeton_orbital += 1
-		self._asteapta_orbital = False
-		if self._ceas_orbital is not None:
-			self._ceas_orbital.stop()
-		if self._orbital is not None:
-			self._orbital.inchide()
-		self._orbital = None
-
-	def _pornesteOrbital(self):
-		self.uitaOrbital()
-		self._asteapta_orbital = True
-		jeton = self._jeton_orbital
-		def pas():
-			if jeton != self._jeton_orbital or self.frontend is None:
-				return
-			if self.stareAcord() == "LOCKED":
-				if self._orbital is None:
-					try:
-						from Components.HdsAnalizaFlux import SursaDemux
-						demux = self.luare.canal.reserveDemux()
-						if isinstance(demux, (tuple, list)):
-							demux = demux[0] if demux else -1
-						if not isinstance(demux, int) or demux < 0:
-							raise ValueError("demux")
-						self._orbital = OrbitalReceptionat(SursaDemux(demux))
-					except Exception as e:
-						jurnal("demuxul identitatii satelitului: %s" % type(e).__name__)
-						self._asteapta_orbital = False
-						return
-				self._orbital.pas()
-				if self._orbital.rezultat["stare"] != "se_citeste":
-					self._asteapta_orbital = False
-					return
-			elif self._orbital is not None:
-				self._orbital.inchide()
-				self._orbital = None
-			self._ceas_orbital.start(250, True)
-		self._ceas_orbital = cronometru(pas)
-		self._ceas_orbital.start(250, True)
-
-	def identitateOrbitala(self):
-		if self.stareAcord() != "LOCKED":
-			if self._orbital is not None:
-				self._pornesteOrbital()
-			return {"stare": "neconcludent", "orbital": None}
-		if self._orbital is not None and self._orbital.confirmat_la is not None and acum() - self._orbital.confirmat_la > 10:
-			self._pornesteOrbital()
-		return dict(self._orbital.rezultat) if self._orbital is not None else {
-			"stare": "se_citeste" if self._asteapta_orbital else "neconcludent", "orbital": None}
 
 	def ia(self, la_gata):
 		"""la_gata(True, "") cu frontendul luat, sau la_gata(False, "ocupat" | "inregistrare"); poate veni pe loc"""
@@ -1017,7 +898,6 @@ class TunerMotor(object):
 		acolo; se face aici cu aceleasi campuri (copie_tp) si aceeasi conversie (ScanerSatelit.in_parametri),
 		schimband numai setDVBS(parm, True). Intoarce True daca nucleul a primit acordul: pe drumul bun tune() pune
 		starea TUNING pe loc (frontend.cpp:2529-2533); pe eroare intoarce un cod si starea ramane cea de dinainte."""
-		self.uitaOrbital()
 		if self.frontend is None or not tp:
 			return False
 		# ultima valoare a semnalului e a acordului de dinainte: nu se mai arata in pauza citirii lente
@@ -1034,10 +914,7 @@ class TunerMotor(object):
 		if cod != 0:
 			jurnal("nucleul a refuzat acordul pe tunerul %s (cod %d)" % (numeTuner(self.slot), cod))
 			return False
-		ok = self.stareAcord() == "TUNING"
-		if ok:
-			self._pornesteOrbital()
-		return ok
+		return self.stareAcord() == "TUNING"
 
 	def stareAcord(self):
 		"""IDLE / TUNING / FAILED / LOCKED / LOSTLOCK, sau „" daca nu se poate citi"""
@@ -1076,8 +953,6 @@ class TunerMotor(object):
 		if "tuner_locked" not in d:
 			return {"prins": False, "calitate": None, "citit": False}
 		prins = bool(d.get("tuner_locked")) and d.get("tuner_state") != "TUNING"
-		if not prins and self._orbital is not None:
-			self._pornesteOrbital()
 		try:
 			calitate = _gasire().la_suta(d.get("tuner_signal_quality"))
 		except Exception:
@@ -1138,7 +1013,6 @@ class TunerMotor(object):
 		prev_running_service, care era None (programul il oprisem noi, Standby.py:53-56), deci nu a pornit nimic:
 		programul il pune aici LuareTuner, ca la o iesire obisnuita."""
 		l = self.luare
-		self.uitaOrbital()
 		self._cerere += 1
 		# Aliasul motorului se lasa inainte de orice callback sau reluare a programului.
 		self.frontend = None

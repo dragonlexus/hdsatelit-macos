@@ -481,7 +481,8 @@ class EcranPrincipal(Screen):
                 self['stare'].setText((_('Buchet refacut. Intrari: %d, fluxuri: %d.') if r['schimbat'] else
                                        _('Buchetul era la zi. Intrari: %d, fluxuri: %d.'))
                                       % (r['intrari'], r['feeduri']))
-        if self.ctrl.reface_in_fundal(gata) is False:
+        # RPA0612A: cerut de om, deci un buchet scos din lista se pune iar
+        if self.ctrl.reface_in_fundal(gata, readuce=True) is False:
             gata(False, None)
 
     @_pazit

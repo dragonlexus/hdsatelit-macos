@@ -598,8 +598,6 @@ class ComenziMotor(object):
 		13 V), apoi mesajul. Tensiunea ramane pana la acordul de referinta de dupa oprire. Chemata numai cu nucleul liber."""
 		self._anuleazaReacord()
 		self.stare = "trimite"
-		if porneste_motorul and self.tuner is not None:
-			self.tuner.uitaOrbital()
 		self._tonOprit()
 
 		def trimite():
@@ -608,7 +606,7 @@ class ComenziMotor(object):
 			if len(octeti) == 4 and list(octeti[:3]) == [0xE0, 0x31, 0x6A] and octeti[3] != 0:
 				if not self._receptieConfirmata():
 					self.stare = "gata"
-					self._spune(self._motivOrbital(), eroare=True)
+					self._spune(_("Poziția nu a fost memorată. Așteaptă recepția stabilă pe satelitul ales."), eroare=True)
 					self._laSfarsitDeComanda(reacord=True)
 					return
 			rez = self._trimiteOcteti(octeti, ce)
@@ -744,9 +742,10 @@ class ComenziMotor(object):
 	def _iaAcum(self):
 		slot = self.slot
 		# transponderul programului se citeste inainte ca LuareTuner sa il opreasca
-		tp_program, _semnal = T.programPeTuner(slot)
+		tp_program, semnal = T.programPeTuner(slot)
 		self.pozitie_stiuta = None
-		# Lista programului si LOCK sunt o referinta de acord, nu identificarea orbitalului receptionat.
+		if tp_program is not None and semnal:
+			self.pozitie_stiuta = tp_program["orbital_position"]
 		if self.referinta is None:
 			self.referinta = tp_program
 		self.tuner = T.TunerMotor(slot, la_cedare=self.cedeaza)
@@ -1135,29 +1134,10 @@ class ComenziMotor(object):
 		if self.tuner is None or self.tuner.stareAcord() != "LOCKED":
 			return False
 		semnal = self.tuner.semnal()
-		identitate = self.tuner.identitateOrbitala()
-		tinta = (self.referinta or {}).get("orbital_position")
-		return bool(semnal.get("citit") and semnal.get("prins") and self.tuner.stareAcord() == "LOCKED" and
-			tinta is not None and identitate.get("stare") == "gata" and identitate.get("orbital") == tinta)
-
-	def _motivOrbital(self):
-		if self.tuner is None or self.tuner.stareAcord() != "LOCKED":
-			return _("Poziția nu a fost memorată. Așteaptă recepția stabilă pe satelitul ales.")
-		identitate = self.tuner.identitateOrbitala() if self.tuner is not None else {}
-		primit = identitate.get("orbital")
-		tinta = (self.referinta or {}).get("orbital_position")
-		if primit is not None and tinta is not None and primit != tinta:
-			return _("Recepție: %(primit)s. Țintă: %(cerut)s. Poziția nu a fost memorată.") % {
-				"primit": gradeScurt(primit), "cerut": gradeScurt(tinta)}
-		return _("NIT neconcludent: satelitul nu este confirmat. Poziția nu a fost memorată.")
+		return bool(semnal.get("citit") and semnal.get("prins") and self.tuner.stareAcord() == "LOCKED")
 
 	def _nucleulAAjuns(self):
 		if self.miscare is None:
-			return
-		if self.tuner is not None and self.tuner.identitateOrbitala().get("stare") == "se_citeste":
-			if self._t_nucleu is None:
-				self._t_nucleu = T.cronometru(lambda: self._sigur(self._urmaresteNucleul))
-			self._t_nucleu.start(500, True)
 			return
 		prins = self._receptieConfirmata()
 		orbital = self.miscare["la"]
@@ -1165,16 +1145,15 @@ class ComenziMotor(object):
 		self.miscare = None
 		self.stare = "gata"
 		self._tensiune_motor = False
-		# Tinta nucleului nu este o masuratoare; confirmarea cere transportul identificat prin NIT actual.
+		# nucleul trece tinta drept pozitie stiuta si fara semnal, la expirarea timpului (revizia M5): noi o stim numai
+		# cu semnal
 		self.pozitie_stiuta = orbital if prins else None
 		T.jurnal("secventa motor terminata: tuner=%s sat=%s receptie=%s; oprirea nu confirma pozitia fizica" % (
 			self.slot, orbital, int(prins)))
 		if prins:
 			self._spune(_("Antena a ajuns pe %s, semnal recepționat.") % satelitText(orbital))
-		elif self.tuner is None or self.tuner.stareAcord() != "LOCKED":
-			self._spune(_("Secvența motorului s-a terminat fără recepție pe %s. Poziția antenei nu este confirmată.") % satelitText(orbital))
 		else:
-			self._spune(self._motivOrbital(), eroare=True)
+			self._spune(_("Secvența motorului s-a terminat fără recepție pe %s. Poziția antenei nu este confirmată.") % satelitText(orbital))
 		self._laSfarsitDeComanda(reacord=False)
 
 	# ------------------------------------------------------------------ oprirea
@@ -2132,7 +2111,6 @@ class ComenziMotor(object):
 			d["ultima_oprire_ms"] = int((acum - u["oprit_la"]) * 1000)
 			d["ultima_actiune"] = u.get("tip") or ""
 		semnal = self.semnal()
-		d["identitate_orbitala"] = self.tuner.identitateOrbitala() if self.tuner is not None else {"stare": "neconcludent", "orbital": None}
 		if semnal is not None:
 			d["semnal"] = dict(semnal)
 			d["semnal"]["detalii_text"] = semnalDetalii(semnal)

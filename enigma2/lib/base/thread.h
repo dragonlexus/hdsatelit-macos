@@ -70,7 +70,9 @@ private:
 
 	static void *wrapper(void *ptr);
 #ifdef __APPLE__
-	static void wrapperPrincipal(void *ptr) { wrapper(ptr); }
+	/* MAC1312A: ca wrapper(), dar fara pthread_exit: pe firul principal pthread_exit l-ar opri si nu mai serveste coada
+	 * (inchiderea ferestrei la iesire astepta la nesfarsit) */
+	static void wrapperPrincipal(void *ptr) { eThread *p = (eThread *)ptr; p->thread(); thread_completed(p); }
 #endif
 	int m_alive, m_started;
 	static void thread_completed(void *p);

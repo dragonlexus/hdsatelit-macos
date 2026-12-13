@@ -5,6 +5,7 @@ hds_lib_python_Tools_installdir = $(pkglibdir)/python/Tools
 
 hds_lib_python_Tools_install_PYTHON = \
 	lib/python/Tools/HdsFirScurt.py \
+	lib/python/Tools/HdsModuleProces.py \
 	lib/python/Tools/HdsFormatOra.py \
 	lib/python/Tools/CIHelper.py lib/python/Tools/HdsSmoke.py lib/python/Tools/Conversions.py \
 	lib/python/Tools/CountryCodes.py lib/python/Tools/FuzzyDate.py lib/python/Tools/XMLTools.py \

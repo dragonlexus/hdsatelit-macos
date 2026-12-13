@@ -41,6 +41,9 @@ for k in "$@"; do   # taste: osascript -e 'tell application "System Events" to k
   osascript -e "tell application \"System Events\" to key code $k" 2>/dev/null; sleep 3
   screencapture -x "$OUT/capturi/tasta-$k.png"
 done
-kill $P 2>/dev/null; sleep 2; kill -9 $P 2>/dev/null
-wait $P 2>/dev/null; echo "cod iesire $?"
+# oprirea normala (SIGTERM, ca la Cmd+Q): trebuie sa se termine singur, fara kill -9
+kill $P 2>/dev/null
+for i in $(seq 1 15); do kill -0 $P 2>/dev/null || break; sleep 1; done
+if kill -0 $P 2>/dev/null; then echo "OPRIREA SE AGATA dupa 15 s"; sample $P 3 -file "$OUT/oprire-sample.txt" >/dev/null 2>&1; kill -9 $P; fi
+wait $P 2>/dev/null; echo "cod iesire $? (oprire normala dupa SIGTERM)"
 tail -60 "$OUT/enigma2-consola.log"

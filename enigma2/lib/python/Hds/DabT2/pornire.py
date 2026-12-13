@@ -734,15 +734,15 @@ class Controlor(object):
         # lamedb.hds-tmp pot lasa lamedb trunchiat
         return _sub_zavor(self._reface_buchete)
 
-    def reface_in_fundal(self, la_gata=None):
+    def reface_in_fundal(self, la_gata=None, readuce=False):
         """Dupa o lista noua (descarcarea zilnica): lista citita din nou, buchetul si purtatorii scrisi in fundal, sub
         zavorul scrierilor; reincarcarile enigma2 vin in firul principal (_servicii_scrise), numai daca s-a schimbat
-        ceva."""
+        ceva. readuce=True (ALBASTRU „Refa buchetele" din ecran): un buchet scos de om din lista se pune iar (RPA0612A)."""
         lista = self.lista(forteaza=True)
         active = self.feeduri_active()
 
         def scrie():
-            rez = buchete.reface(self.profil, lista, reincarca=False)
+            rez = buchete.reface(self.profil, lista, reincarca=False, readuce=readuce)
             from . import lamedb
             rez['lamedb'] = lamedb.actualizeaza(lista, reincarca=False, active=active, tip=self.profil.tip)
             return rez

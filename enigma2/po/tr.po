@@ -56332,8 +56332,8 @@ msgid "Blocările s-au schimbat."
 msgstr "Kilitler değişti."
 
 #: lib/python/Components/HdsEditorCanale.py:2344
-msgid "Buchetul e refăcut de căutarea DAB+ / DVB-T2 din satelit: schimbările făcute aici se pot pierde la următoarea căutare."
-msgstr "Buket, uydu üzerinden DAB+ / DVB-T2 aramasıyla yeniden oluşturulur: burada yapılan değişiklikler bir sonraki aramada kaybolabilir."
+msgid "Buchetul e ținut la zi de căutarea DAB+ / DVB-T2 din satelit: canalele noi se adaugă singure, iar ce scoți, muți sau redenumești aici rămâne așa. Toate canalele revin numai cu Refă buchetele."
+msgstr "Paket, uydudaki DAB+ / DVB-T2 aramasıyla güncel tutulur: yeni kanallar kendiliğinden eklenir; burada kaldırdığın, taşıdığın veya yeniden adlandırdığın kanallar ise öyle kalır. Tüm kanallar yalnızca Paketleri yeniden oluştur ile geri gelir."
 
 #: lib/python/Components/HdsEditorCanale.py:2347
 msgid "Buchetul e refăcut automat cu canalele de pe internet (DVB-I): schimbările făcute aici se pot pierde."

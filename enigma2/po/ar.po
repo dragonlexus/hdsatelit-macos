@@ -17572,8 +17572,8 @@ msgstr "في واجهة الويب"
 msgid "pe televizor"
 msgstr "على التلفزيون"
 
-msgid "Buchetul e refăcut de căutarea DAB+ / DVB-T2 din satelit: schimbările făcute aici se pot pierde la următoarea căutare."
-msgstr "يُعاد إنشاء الباقة عند البحث عن DAB+ / DVB-T2 عبر القمر الصناعي: قد تضيع التغييرات التي تجريها هنا عند البحث القادم."
+msgid "Buchetul e ținut la zi de căutarea DAB+ / DVB-T2 din satelit: canalele noi se adaugă singure, iar ce scoți, muți sau redenumești aici rămâne așa. Toate canalele revin numai cu Refă buchetele."
+msgstr "يتم تحديث هذه الباقة تلقائيًا عبر البحث عن قنوات DAB+ / DVB-T2 من القمر الصناعي: تُضاف القنوات الجديدة تلقائيًا، وما تحذفه أو تنقله أو تعيد تسميته هنا يبقى كما هو. تعود جميع القنوات فقط باستخدام إعادة إنشاء الباقات."
 
 msgid "Buchetul e refăcut automat cu canalele de pe internet (DVB-I): schimbările făcute aici se pot pierde."
 msgstr "يُعاد إنشاء الباقة تلقائيًا بقنوات الإنترنت (DVB-I): قد تضيع التغييرات التي تجريها هنا."

@@ -674,8 +674,38 @@ def pazeste(director=DIRECTOR, acum=None, omul=False):
 			puse = _leaga_la_loc(director, urm + [r for r in sing_lipsa if r[1] not in FARA_COPIE])
 			rezultat = "pus" if puse else "unul"
 			legate = randuri_legate(director)
+	if rezultat != "pus":
+		_dvbiScoaseDeOm(director, legate, vechi)
 	_tine_minte(director, legate, vechi, acum)
 	return rezultat, puse
+
+
+def _dvbiScoaseDeOm(director, legate, vechi):
+	"""EDC1312A (13.12.2026, EDT0712A C2): DVB-I TV sau Radio sters dintr-un editor de pe PC (randul din bouquets.* si fisierul,
+	cum le scot dreamboxEDIT si E-Channelizer), fara sa fie o lista straina pusa peste toata lista: e alegerea omului, ca stergerea
+	din lista imaginii. Se tine minte in hdsdvbi.scoasa, altfel reincarcarea DVB-I (sau pornirea) il punea la loc. Numai cand
+	restul listei (buchetele omului, „altele”) e neschimbat fata de privirea trecuta: o lista pusa peste toata lista (alt program,
+	alta imagine) schimba si restul, iar atunci DVB-I se leaga singur la loc, ca pana acum. -> fisierele."""
+	scoase = []
+	if "altele" not in vechi:
+		return scoase
+	locuri = _locuri_extensii(director)[0]
+	if vechi.get("altele") != sorted([i, f] for (i, f) in legate if not (urmarit(f) or f in SINGURE or f in locuri)):
+		return scoase
+	for r in (vechi.get("urmarite") or []) + (vechi.get("singure") or []):
+		if not (isinstance(r, list) and len(r) == 3 and str(r[1]).startswith("userbouquet.hdsdvbi.")):
+			continue
+		if (r[0], r[1]) in legate or os.path.exists(os.path.join(director, r[1])):
+			continue
+		try:
+			from Components import HdsDvbISetari
+			if HdsDvbISetari.scoasaDeOm(r[1], os.path.join(director, "hdsdvbi.scoasa")):
+				scoase.append(r[1])
+		except Exception as e:
+			_jurnal("DVB-I scos de om: %s" % e)
+	if scoase:
+		_jurnal("DVB-I sters din lista pe calculator: nu se mai pune singur la loc: %s" % ", ".join(scoase))
+	return scoase
 
 
 def _ocupat():
@@ -705,6 +735,12 @@ def _ocupat():
 def _privirePaza(director, acum, ultima, omul):
 	omul = omul or editorul_a_salvat_dupa(ultima, director)
 	rezultat, puse = pazeste(director, acum, omul)
+	if rezultat != "asteapta":
+		try:
+			from Components import HdsLocuriLista
+			HdsLocuriLista.grupeLipsa(dosar=os.path.join(director, DOSAR_LOCURI), director=director)
+		except Exception as e:
+			_jurnal("grupele goale ale locurilor: %s" % e)
 	return acum, rezultat, puse
 
 

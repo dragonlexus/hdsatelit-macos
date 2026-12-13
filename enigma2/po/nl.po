@@ -57139,8 +57139,8 @@ msgid "Blocările s-au schimbat."
 msgstr "De vergrendelingen zijn veranderd."
 
 #: lib/python/Components/HdsEditorCanale.py:2344
-msgid "Buchetul e refăcut de căutarea DAB+ / DVB-T2 din satelit: schimbările făcute aici se pot pierde la următoarea căutare."
-msgstr "Het boeket wordt opnieuw gemaakt door het zoeken naar DAB+ / DVB-T2 via satelliet: wijzigingen hier kunnen bij de volgende zoekactie verloren gaan."
+msgid "Buchetul e ținut la zi de căutarea DAB+ / DVB-T2 din satelit: canalele noi se adaugă singure, iar ce scoți, muți sau redenumești aici rămâne așa. Toate canalele revin numai cu Refă buchetele."
+msgstr "Het bouquet wordt bijgewerkt door het zoeken naar DAB+ / DVB-T2 via de satelliet: nieuwe zenders worden vanzelf toegevoegd, en wat je hier verwijdert, verplaatst of hernoemt, blijft zo. Alle zenders komen alleen terug met Bouquets opnieuw opbouwen."
 
 #: lib/python/Components/HdsEditorCanale.py:2347
 msgid "Buchetul e refăcut automat cu canalele de pe internet (DVB-I): schimbările făcute aici se pot pierde."

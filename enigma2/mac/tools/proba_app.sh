@@ -47,7 +47,15 @@ mkdir -p "$OUT/date-app"; cp -R "$DATA/root/home/root/logs" "$OUT/date-app/" 2>/
 cp ~/Library/Logs/DiagnosticReports/*enigma2* ~/Library/Logs/DiagnosticReports/*HDSatelit* "$OUT/date-app/" 2>/dev/null
 grep -iE "servicemp3|gst|playing|error|Traceback|eDVBServicePlay|SDL" "$OUT/app-consola.log" | tail -40
 tail -40 "$OUT/app-consola.log" 2>/dev/null
-pkill -f "HD Satelit.app/Contents/MacOS/enigma2"
+PA=$(pgrep -f "HD Satelit.app/Contents/MacOS/enigma2" | head -1)
+if [ -n "$PA" ]; then
+  kill $PA; for i in $(seq 1 15); do kill -0 $PA 2>/dev/null || break; sleep 1; done
+  if kill -0 $PA 2>/dev/null; then echo "OPRIREA APLICATIEI SE AGATA dupa 15 s"; sample $PA 3 -file "$OUT/oprire-app-sample.txt" >/dev/null 2>&1; kill -9 $PA; else echo "aplicatia s-a oprit singura dupa SIGTERM in ${i} s"; fi
+fi
+# a doua pornire, fara canal: fundalul receptoarelor (cand nu ruleaza video) si setarile pastrate de la prima pornire
+sed -i '' '/^config.tv.lastservice=/d' "$DATA/root/etc/enigma2/settings" 2>/dev/null
+open "/Applications/HD Satelit.app"; sleep 30; screencapture -x "$OUT/capturi/app-fara-canal-30s.png" && echo "captura app fara canal"
+pkill -f "HD Satelit.app/Contents/MacOS/enigma2"; sleep 3
 # Gatekeeper: aplicatia descarcata are carantina; fara semnatura Apple, spctl o respinge (omul o deschide o data din Setari)
 xattr -w com.apple.quarantine "0081;$(printf %x $(date +%s));Safari;" "/Applications/HD Satelit.app"
 spctl --assess --type execute -vv "/Applications/HD Satelit.app" 2>&1 | tee "$OUT/gatekeeper.txt"

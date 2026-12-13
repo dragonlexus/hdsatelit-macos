@@ -511,6 +511,46 @@ def _stergeLoc(d, director=DIRECTOR):
 				_scrie(cale, nou)
 
 
+def grupeLipsa(dosar=DOSAR, director=DIRECTOR, pluginuri=PLUGINURI):
+	"""EDC1312A (13.12.2026, EDT0712A C7): grupele unui loc se scriu pe disc abia cand omul intra in ele (la_intrare), iar
+	editoarele de pe PC (E-Channelizer, dreamboxEDIT) arunca la salvare randurile FROM BOUQUET al caror fisier lipseste:
+	dupa o trimitere de pe PC, „Radio online” ramanea numai cu Favorite. Aici fiecare grupa a radacinii fara fisier primeste
+	unul gol (#NAME cu numele din #DESCRIPTION), cu ora veche (1 ian. 2000), ca extensia sa o umple tot la intrare (o grupa
+	„proaspata” nu s-ar mai cere). Numai disc, fara reincarcare: nucleul arata deja grupa goala. -> fisierele scrise."""
+	scrise = []
+	for d in locuri(dosar=dosar, pluginuri=pluginuri):
+		text = _citeste(os.path.join(director, d["buchet"]))
+		lipsa = {}           # fisier -> numele din #DESCRIPTION (sau fisierul)
+		fisier = None
+		for r in (text or "").splitlines():
+			if r.startswith("#SERVICE"):
+				m = _BUCHET.search(r)
+				fisier = m.group(1) if m and m.group(1).startswith(d["prefix"]) and _FISIER.match(m.group(1)) else None
+				if fisier is not None and fisier not in lipsa and not os.path.exists(os.path.join(director, fisier)):
+					lipsa[fisier] = fisier
+				else:
+					fisier = None
+			elif r.startswith("#DESCRIPTION") and fisier is not None:
+				nume = r[12:].lstrip(": ").strip()
+				if nume:
+					lipsa[fisier] = nume
+				fisier = None
+		for fisier, nume in lipsa.items():
+			cale = os.path.join(director, fisier)
+			try:
+				_scrie(cale, "#NAME %s\r\n" % nume)
+				os.utime(cale, (_ORA_VECHE, _ORA_VECHE))
+				scrise.append(fisier)
+			except OSError as e:
+				_jurnal("grupa goala %s: %s" % (fisier, e))
+	if scrise:
+		_jurnal("grupe goale scrise pentru editoarele de pe PC: %s" % ", ".join(scrise))
+	return scrise
+
+
+_ORA_VECHE = 946684800      # 01.01.2000: mai veche decat orice „proaspata” a unei extensii
+
+
 def curataOrfane(dosar=DOSAR, director=DIRECTOR, pluginuri=PLUGINURI):
 	"""Locurile fara extensie: scoase de tot. -> True daca s-a curatat ceva (buchetele s-au reincarcat)."""
 	if not os.path.isdir(dosar):

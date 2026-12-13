@@ -3105,8 +3105,9 @@ def buchet_automat(buchet_id):
 	"""Textul pentru om cand buchetul e refacut de alt modul al imaginii (BUCHETE_AUTOMATE), altfel ""."""
 	fel = BUCHETE_AUTOMATE.get(buchet_id)
 	if fel == "dabt2":
-		return _t("Buchetul e refăcut de căutarea DAB+ / DVB-T2 din satelit: schimbările făcute aici se pot pierde "
-			"la următoarea căutare.")
+		# BEP0612A (07.12.2026): ce scoate, muta sau redenumeste omul ramane (Hds/DabT2/buchete.compune, buchete-scrise.json)
+		return _t("Buchetul e ținut la zi de căutarea DAB+ / DVB-T2 din satelit: canalele noi se adaugă singure, iar ce "
+			"scoți, muți sau redenumești aici rămâne așa. Toate canalele revin numai cu Refă buchetele.")
 	if fel == "dvbi":
 		return _t("Buchetul e refăcut automat cu canalele de pe internet (DVB-I): schimbările făcute aici se pot "
 			"pierde.")

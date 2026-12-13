@@ -13,9 +13,11 @@
 #include <lib/driver/hdsentrari.h>
 
 #include <SDL.h>
+#include <png.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <cstring>
+#include <cctype>
 #include <cstdlib>
 #include <cstdio>
 #include <sys/mman.h>
@@ -295,6 +297,8 @@ static void sdlOsdShm(SDL_Surface *osd)
 }
 
 static void splashPorneste(SDL_Renderer *r);
+static bool hdsArePozaPornire();
+static void hdsMarimeTemaPc(int &w, int &h);
 static void splashOpreste(SDL_Renderer *r = nullptr, int lw = 720, int lh = 576);
 static bool s_splashOn = false;
 gSDLDC *gSDLDC::s_instance = nullptr;
@@ -574,7 +578,13 @@ void gSDLDC::evSetVideoMode(int xres, int yres)
 
 	int fw, fh;
 	Uint32 fflags;
-	hdsPotrivesteFereastra(xres, yres, fw, fh, fflags);
+	/* PCP1312A (Eduard 18:22): la pornire cadrul e 720x576 (4:3) pana se incarca tema; fereastra PC se face de la inceput
+	   16:9, la marimea pe care o va avea tema (autoPC: 1080p/2K/4K dupa ecran), ca poza de pornire sa umple o fereastra
+	   adevarata, nu una mica 4:3. Modul logic ramane xres x yres (splashOpreste se leaga de schimbarea lui). */
+	int cx = xres, cy = yres;
+	if (!m_window && hdsArePozaPornire())
+		hdsMarimeTemaPc(cx, cy);
+	hdsPotrivesteFereastra(cx, cy, fw, fh, fflags);
 	if (m_window) {
 		SDL_SetWindowSize(m_window, fw, fh);
 		/* a resize keeps the old corner: center again, or a 1920x1080 skin starts at 600,252 */
@@ -622,30 +632,147 @@ void gSDLDC::evSetVideoMode(int xres, int yres)
  * Ecranul de pornire in fereastra (HD Satelit Windows): cat timp interfata nu a desenat nimic (Python incarca, 5-12 s),
  * fereastra arata poza de pornire (HDS_PORNIRE_BMP, BMP) si o bara de incarcare jos. Bara merge dupa durata pornirii
  * trecute (fisierul /etc/enigma2/hds-pornire-durata, scris la sfarsit), fara sa treaca de 97% pana apare interfata.
- * Se opreste la primul desen real al interfetei (EV_FLIP). Fara HDS_PORNIRE_BMP nu face nimic (emulator, receptor).
+ * Se opreste la primul desen real al interfetei (EV_FLIP). Poza: PNG-ul de PC (hdsTexturaPc); fara ea nu face nimic (emulator, receptor).
  */
-static SDL_Texture *s_splashTex = nullptr;
+static SDL_Texture *s_splashTex = nullptr, *s_splashTex4k = nullptr;
 static bool s_splashTried = false;
 static Uint32 s_splashStart = 0;
 static Uint32 s_splashDur = 8000;
 #define HDS_PORNIRE_DURATA "/etc/enigma2/hds-pornire-durata"
+
+/*
+ * PCP1312A (Eduard 13.12.2026 18:22): pe PC poza de pornire si fundalul sunt PNG facute din SURSA siglei
+ * (receptor/imagine-hdsatelit/ecran-pornire/compune-pc.py), nu din mvi: /usr/share/enigma2/pornire-pc.png (1920x1080) si
+ * pornire-pc-4k.png (3840x2160); cea 4K se incarca numai pe ecranele mai mari de 2400x1350 si se deseneaza numai cand
+ * fereastra (pixelii ei reali) trece de 2400x1350, altfel cea 1080p (fara micsorari mari, care fac zimti). Pozele UMPLU fereastra la orice marime
+ * (se taie marginile in plus, fara benzi negre), desenate in pixelii reali ai ferestrei, cu scalare liniara, nu in cadrul
+ * logic al interfetei. BMP-urile vechi (HDS_PORNIRE_BMP / HDS_FUNDAL_BMP, pornire-pc.bmp) raman numai ca rezerva.
+ * Pe receptoare si in emulator fisierele nu exista: nu se deseneaza nimic.
+ */
+static bool hdsTerminaCu(const char *s, const char *coada)
+{
+	size_t n = strlen(s), m = strlen(coada);
+	if (n < m) return false;
+	for (size_t i = 0; i < m; i++)
+		if (tolower((unsigned char)s[n - m + i]) != coada[i]) return false;
+	return true;
+}
+
+static SDL_Surface *hdsIncarcaPoza(const char *cale)
+{
+	if (!cale || !*cale || access(cale, R_OK) != 0)
+		return nullptr;
+	if (hdsTerminaCu(cale, ".bmp"))
+		return SDL_LoadBMP(cale);
+	png_image img;
+	memset(&img, 0, sizeof img);
+	img.version = PNG_IMAGE_VERSION;
+	if (!png_image_begin_read_from_file(&img, cale))
+		return nullptr;
+	img.format = PNG_FORMAT_BGRA;   /* octetii B,G,R,A = SDL_PIXELFORMAT_BGRA32 */
+	SDL_Surface *su = SDL_CreateRGBSurfaceWithFormat(0, img.width, img.height, 32, SDL_PIXELFORMAT_BGRA32);
+	if (!su) {
+		png_image_free(&img);
+		return nullptr;
+	}
+	if (!png_image_finish_read(&img, NULL, su->pixels, su->pitch, NULL)) {
+		png_image_free(&img);
+		SDL_FreeSurface(su);
+		return nullptr;
+	}
+	return su;
+}
+
+static bool hdsEcranMare()
+{
+	SDL_DisplayMode dm;
+	return SDL_GetDesktopDisplayMode(0, &dm) == 0 && (dm.w > 2400 || dm.h > 1350);
+}
+
+/* marimea temei pe PC, ca Components/HdsRezolutieTv.autoPC: 4K pe ecran 4K, 2K pe 2K, altfel 1080p */
+static void hdsMarimeTemaPc(int &w, int &h)
+{
+	SDL_DisplayMode dm;
+	w = 1920; h = 1080;
+	if (SDL_GetDesktopDisplayMode(0, &dm) != 0)
+		return;
+	if (dm.w >= 3840 && dm.h >= 2160) { w = 3840; h = 2160; }
+	else if (dm.w >= 2560 && dm.h >= 1440) { w = 2560; h = 1440; }
+}
+
+/* poza PC: k4 = numai <nume>-4k.png; altfel PNG-ul 1080p din sursa, apoi BMP-ul dat prin mediu, apoi BMP-ul vechi */
+static SDL_Texture *hdsTexturaPc(SDL_Renderer *r, const char *nume, const char *env, const char *bmpVechi, bool k4 = false)
+{
+	char cale[200];
+	SDL_Surface *su = nullptr;
+	if (k4) {
+		snprintf(cale, sizeof cale, "/usr/share/enigma2/%s-4k.png", nume);
+		su = hdsIncarcaPoza(cale);
+		env = nullptr;
+		bmpVechi = nullptr;
+	}
+	else {
+		snprintf(cale, sizeof cale, "/usr/share/enigma2/%s.png", nume);
+		su = hdsIncarcaPoza(cale);
+	}
+	if (!su && env) {
+		const char *e = getenv(env);
+		if (e && *e) su = hdsIncarcaPoza(e);
+	}
+	if (!su && bmpVechi)
+		su = hdsIncarcaPoza(bmpVechi);
+	if (!su || !r) {
+		if (su) SDL_FreeSurface(su);
+		return nullptr;
+	}
+	SDL_Texture *t = SDL_CreateTextureFromSurface(r, su);
+	SDL_FreeSurface(su);
+	if (t)
+		SDL_SetTextureScaleMode(t, SDL_ScaleModeBest);   /* liniar/anizotrop: fara pixeli vizibili la marire */
+	return t;
+}
+
+static bool hdsArePozaPornire()
+{
+	const char *e = getenv("HDS_PORNIRE_BMP");
+	return access("/usr/share/enigma2/pornire-pc.png", R_OK) == 0 || access("/usr/share/enigma2/pornire-pc.bmp", R_OK) == 0
+		|| (e && *e && access(e, R_OK) == 0);
+}
+
+/* poza umple tot ce se vede (marginile in plus se taie), in pixelii reali ai iesirii (fereastra sau textura-tinta).
+   t4k (poate lipsi) se ia cand iesirea trece de 2400x1350. Scoate cadrul logic; cel care cheama il pune la loc. */
+static void hdsUmple(SDL_Renderer *r, SDL_Texture *t, SDL_Texture *t4k, int &ow, int &oh)
+{
+	SDL_RenderSetLogicalSize(r, 0, 0);
+	ow = oh = 0;
+	SDL_GetRendererOutputSize(r, &ow, &oh);
+	if (t4k && (!t || ow > 2400 || oh > 1350))
+		t = t4k;
+	int tw = 0, th = 0;
+	if (t)
+		SDL_QueryTexture(t, NULL, NULL, &tw, &th);
+	if (ow <= 0 || oh <= 0 || tw <= 0 || th <= 0)
+		return;
+	SDL_Rect s = { 0, 0, tw, th };
+	if ((long long)tw * oh > (long long)th * ow) { s.w = (int)((long long)th * ow / oh); s.x = (tw - s.w) / 2; }
+	else { s.h = (int)((long long)tw * oh / ow); s.y = (th - s.h) / 2; }
+	SDL_RenderCopy(r, t, &s, NULL);
+}
 
 static void splashPorneste(SDL_Renderer *r)
 {
 	if (s_splashTried)
 		return;
 	s_splashTried = true;
-	const char *bmp = getenv("HDS_PORNIRE_BMP");
-	/* PCP1312A: HD Satelit OS/Linux (reteta hdspc-ecran) pun poza aici; pe receptoare si in emulator fisierul nu exista */
-	if ((!bmp || !*bmp) && access("/usr/share/enigma2/pornire-pc.bmp", R_OK) == 0)
-		bmp = "/usr/share/enigma2/pornire-pc.bmp";
-	if (!bmp || !*bmp || !r)
+	if (!r)
 		return;
-	SDL_Surface *su = SDL_LoadBMP(bmp);
-	if (!su)
-		return;
-	s_splashTex = SDL_CreateTextureFromSurface(r, su);
-	SDL_FreeSurface(su);
+	s_splashTex = hdsTexturaPc(r, "pornire-pc", "HDS_PORNIRE_BMP", "/usr/share/enigma2/pornire-pc.bmp");
+	if (hdsEcranMare())
+		s_splashTex4k = hdsTexturaPc(r, "pornire-pc", nullptr, nullptr, true);
+	if (!s_splashTex) {
+		s_splashTex = s_splashTex4k;
+		s_splashTex4k = nullptr;
+	}
 	if (!s_splashTex)
 		return;
 	if (FILE *f = fopen(HDS_PORNIRE_DURATA, "r")) {
@@ -662,31 +789,33 @@ static void splashDeseneaza(SDL_Renderer *r, int lw, int lh)
 {
 	SDL_SetRenderDrawColor(r, 0, 0, 0, 255);
 	SDL_RenderClear(r);
-	int tw = 0, th = 0;
-	SDL_QueryTexture(s_splashTex, NULL, NULL, &tw, &th);
-	SDL_Rect d = { 0, 0, lw, lh };
-	if ((long)tw * lh > (long)th * lw) { d.h = (int)((long)th * lw / tw); d.y = (lh - d.h) / 2; }
-	else { d.w = (int)((long)tw * lh / th); d.x = (lw - d.w) / 2; }
-	SDL_RenderCopy(r, s_splashTex, NULL, &d);
+	int ow = 0, oh = 0;
+	hdsUmple(r, s_splashTex, s_splashTex4k, ow, oh);   /* toata fereastra, in pixelii ei */
 	double p = (double)(SDL_GetTicks() - s_splashStart) / (double)s_splashDur;
 	if (p > 0.97) p = 0.97;
-	int bl = lw * 6 / 10, bh = lh / 90 > 4 ? lh / 90 : 4;
-	SDL_Rect fond = { (lw - bl) / 2, lh * 92 / 100, bl, bh };
+	/* bara se aseaza dupa cadrul logic al interfetei vazut in fereastra (unde scrie si semnatura „moneasoftware.com &
+	   hdsatelit.com”, jos, ~91-96%), deasupra semnaturii, la 86%; poza de dedesubt umple oricum toata fereastra */
+	double sc = (lw > 0 && lh > 0) ? ((double)ow / lw < (double)oh / lh ? (double)ow / lw : (double)oh / lh) : 1.0;
+	int fw = lw > 0 ? (int)(lw * sc) : ow, fh = lh > 0 ? (int)(lh * sc) : oh;
+	int fx = (ow - fw) / 2, fy = (oh - fh) / 2;
+	int bl = fw * 6 / 10, bh = fh / 90 > 4 ? fh / 90 : 4;
+	SDL_Rect fond = { fx + (fw - bl) / 2, fy + fh * 86 / 100, bl, bh };
 	SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
 	SDL_SetRenderDrawColor(r, 255, 255, 255, 60);
 	SDL_RenderFillRect(r, &fond);
 	SDL_Rect plin = fond; plin.w = (int)(bl * p);
 	SDL_SetRenderDrawColor(r, 255, 255, 255, 230);
 	SDL_RenderFillRect(r, &plin);
+	SDL_RenderSetLogicalSize(r, lw, lh);   /* meniul/semnatura de peste poza raman in cadrul logic */
 }
 
 /*
  * PCP1312A (Eduard 13.12.2026 15:49): cand nu ruleaza video (radio, meniuri fara canal, dupa oprirea unui canal), fereastra
- * PC arata acelasi fundal ca receptoarele (sigla HD Satelit pe grila albastra, backdrop.mvi al imaginii), nu negru. Poza:
- * HDS_FUNDAL_BMP sau /usr/share/enigma2/fundal-pc.bmp (BMP); HDS_FUNDAL=0 il opreste. Fara fisier nu face nimic.
+ * PC arata acelasi fundal ca receptoarele (sigla HD Satelit pe grila albastra), nu negru. Poza: PNG-ul de PC (hdsTexturaPc,
+ * vezi mai sus), rezerva HDS_FUNDAL_BMP / fundal-pc.bmp; HDS_FUNDAL=0 il opreste. Fara fisier nu face nimic.
  * „Fara video” = niciun cadru in stratul video (m_video_w 0): DVB si IPTV trec amandoua prin setVideoFrame/clearVideoFrame.
  */
-static SDL_Texture *s_fundalTex = nullptr;
+static SDL_Texture *s_fundalTex = nullptr, *s_fundalTex4k = nullptr;
 static bool s_fundalTried = false;
 
 static SDL_Texture *fundalTextura(SDL_Renderer *r)
@@ -697,14 +826,15 @@ static SDL_Texture *fundalTextura(SDL_Renderer *r)
 	const char *opreste = getenv("HDS_FUNDAL");
 	if (opreste && !strcmp(opreste, "0"))
 		return nullptr;
-	const char *bmp = getenv("HDS_FUNDAL_BMP");
-	if (!bmp || !*bmp)
-		bmp = "/usr/share/enigma2/fundal-pc.bmp";
-	SDL_Surface *su = SDL_LoadBMP(bmp);
-	if (!su)
-		return nullptr;
-	s_fundalTex = SDL_CreateTextureFromSurface(r, su);
-	SDL_FreeSurface(su);
+	/* fundal-pc*.png daca exista, altfel aceeasi poza ca la pornire (pornire-pc*.png), altfel BMP-urile vechi */
+	const char *nume = "fundal-pc";
+	s_fundalTex = hdsTexturaPc(r, nume, "HDS_FUNDAL_BMP", nullptr);
+	if (!s_fundalTex) {
+		nume = "pornire-pc";
+		s_fundalTex = hdsTexturaPc(r, nume, nullptr, "/usr/share/enigma2/fundal-pc.bmp");
+	}
+	if (s_fundalTex && hdsEcranMare())
+		s_fundalTex4k = hdsTexturaPc(r, nume, nullptr, nullptr, true);
 	return s_fundalTex;
 }
 
@@ -713,14 +843,22 @@ static void fundalDeseneaza(SDL_Renderer *r, int lw, int lh)
 	SDL_Texture *t = fundalTextura(r);
 	if (!t)
 		return;
-	int tw = 0, th = 0;
-	SDL_QueryTexture(t, NULL, NULL, &tw, &th);
-	if (tw <= 0 || th <= 0)
+	if (SDL_GetRenderTarget(r)) {
+		/* captura logica (/tmp/hds-captura-cere): tinta are chiar marimea cadrului logic; nu se atinge cadrul logic al
+		   desenatorului (sdl2-compat/SDL3 il tine pe fereastra), poza umple tinta ca inainte */
+		int tw = 0, th = 0;
+		SDL_QueryTexture(t, NULL, NULL, &tw, &th);
+		if (tw <= 0 || th <= 0 || lw <= 0 || lh <= 0)
+			return;
+		SDL_Rect s = { 0, 0, tw, th }, d = { 0, 0, lw, lh };
+		if ((long long)tw * lh > (long long)th * lw) { s.w = (int)((long long)th * lw / lh); s.x = (tw - s.w) / 2; }
+		else { s.h = (int)((long long)tw * lh / lw); s.y = (th - s.h) / 2; }
+		SDL_RenderCopy(r, t, &s, &d);
 		return;
-	SDL_Rect d = { 0, 0, lw, lh };
-	if ((long)tw * lh > (long)th * lw) { d.h = (int)((long)th * lw / tw); d.y = (lh - d.h) / 2; }
-	else { d.w = (int)((long)tw * lh / th); d.x = (lw - d.w) / 2; }
-	SDL_RenderCopy(r, t, NULL, &d);
+	}
+	int ow = 0, oh = 0;
+	hdsUmple(r, t, s_fundalTex4k, ow, oh);   /* toata fereastra (si benzile din jurul cadrului logic), fara benzi negre */
+	SDL_RenderSetLogicalSize(r, lw, lh);
 }
 
 static void splashDeseneaza(SDL_Renderer *r, int lw, int lh);

@@ -38220,8 +38220,8 @@ msgstr "Lista e buqetave ka ndryshuar (renditja ose buqetat e fshehura)."
 msgid "Blocările s-au schimbat."
 msgstr "Bllokimet kanë ndryshuar."
 
-msgid "Buchetul e refăcut de căutarea DAB+ / DVB-T2 din satelit: schimbările făcute aici se pot pierde la următoarea căutare."
-msgstr "Buqeta është rikrijuar nga kërkimi DAB+ / DVB-T2 nga sateliti: ndryshimet e bëra këtu mund të humbasin në kërkimin tjetër."
+msgid "Buchetul e ținut la zi de căutarea DAB+ / DVB-T2 din satelit: canalele noi se adaugă singure, iar ce scoți, muți sau redenumești aici rămâne așa. Toate canalele revin numai cu Refă buchetele."
+msgstr "Buqeta mbahet e përditësuar nga kërkimi DAB+ / DVB-T2 nga sateliti: kanalet e reja shtohen vetë, ndërsa çfarë heq, zhvendos ose riemërton këtu mbetet ashtu. Të gjitha kanalet kthehen vetëm me Rindërto buqetat."
 
 msgid "Buchetul e refăcut automat cu canalele de pe internet (DVB-I): schimbările făcute aici se pot pierde."
 msgstr "Buqeta është rikrijuar automatikisht me kanalet nga interneti (DVB-I): ndryshimet e bëra këtu mund të humbasin."

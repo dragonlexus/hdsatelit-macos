@@ -601,6 +601,46 @@ def _listaInLucru():
 	return _editorDeschis()
 
 
+def radacinaStricata(cale):
+	"""EDC1312A (13.12.2026, EDT0712A C1/C6): radacina IPTV trecuta printr-un editor de pe PC. dreamboxEDIT nu stie buchete in
+	buchete: arunca toate randurile FROM BOUQUET "subbouquet.hdsiptv_*" si lasa numai #NAME si marcajele surselor (IPTV gol).
+	E-Channelizer le pastreaza, dar muta marcajele surselor sus, toate odata (grupele nu mai stau sub sursa lor). Imaginea
+	scrie fiecare marcaj de sursa urmat de grupele ei, iar cu o singura grupa canalele stau direct in radacina. Ca ce scrie
+	imaginea singura sa nu para stricat (surse fara canale, o sursa cu toate grupele goale): „fara grupe” numai cu grupe ramase
+	pe disc (scrieBuchete le sterge pe cele nefolosite; editorul le lasa orfane), „mutate sus” numai cu un marcaj care are numele
+	in randul SERVICE (imaginea il scrie gol, cu numele numai in #DESCRIPTION; editoarele il pun acolo). -> motivul (text scurt
+	pentru jurnal) sau "" cand radacina e in forma imaginii."""
+	try:
+		with open(cale, encoding="utf-8", errors="surrogateescape") as f:
+			randuri = [r.strip() for r in f if r.startswith("#SERVICE")]
+	except (IOError, OSError):
+		return ""
+	grupe = canale = marcaje = 0
+	despartite = False   # o grupa intre doua marcaje: sursele stau fiecare cu grupele ei
+	grupa_dupa_marcaj = False
+	numite = False       # un marcaj cu numele in randul SERVICE: rescris de altcineva decat imaginea
+	for r in randuri:
+		ref = r[8:].lstrip(": ")
+		if "FROM BOUQUET" in ref:
+			grupe += 1
+			grupa_dupa_marcaj = grupa_dupa_marcaj or bool(marcaje)
+		elif ref.startswith("1:64:"):
+			despartite = despartite or grupa_dupa_marcaj
+			marcaje += 1
+			numite = numite or bool(":".join(ref.split(":")[11:]).strip())
+		else:
+			canale += 1
+	if not grupe and not canale:
+		try:
+			orfane = any(n.startswith(I.PREFIX_GRUPA) for n in os.listdir(os.path.dirname(cale) or "."))
+		except OSError:
+			orfane = False
+		return "fara grupe" if orfane else ""
+	if marcaje >= 2 and grupe and not canale and not despartite and numite:
+		return "marcajele surselor mutate sus"
+	return ""
+
+
 def pazaListei():
 	"""Pe firul enigma2, din ceasul de un minut. -> "refacere", "legare" sau "" (nimic de facut ori de asteptat)."""
 	global _de_incarcat
@@ -619,9 +659,16 @@ def pazaListei():
 	except (IOError, OSError):
 		legata, liniste = False, True
 	exista = os.path.isfile(radacina)
+	stricata = ""
 	if exista and legata:
-		_paza.clear()
-		return ""
+		stricata = radacinaStricata(radacina)
+		if not stricata:
+			_paza.clear()
+			return ""
+		try:
+			liniste = liniste and time.time() - os.stat(radacina).st_mtime >= LINISTE_S
+		except OSError:
+			pass
 	if not liniste or _listaInLucru() or not I.citesteSurse():
 		return ""
 	n = _paza.get("incercari", 0)
@@ -631,6 +678,10 @@ def pazaListei():
 			_jurnal("IPTV tot lipseste din lista dupa %d incercari: nu mai incerc pana la repornire" % n)
 		return ""
 	_paza["incercari"] = n + 1
+	if stricata:
+		_jurnal("radacina IPTV rescrisa de un editor de pe PC (%s): buchetele refacute din disc" % stricata)
+		cere(_REFACERE)
+		return "refacere"
 	if exista:
 		_jurnal("radacina IPTV nu mai era in bouquets.tv (lista de canale schimbata de alt program): legata la loc")
 		with _lacat:

@@ -228,31 +228,6 @@ def argumente(request):
 	return rez
 
 
-def stergeLimba(arg, request, mediu=None):
-	import hashlib
-	import json
-	from . import extensii_web as E
-	m = mediu or E.Mediu()
-	nume = arg.get("pachet", "")
-	tinta_vazuta = arg.get("tinta_limba", "")
-	if arg.get("pas") == "renunta":
-		return E._doiPasi(request, arg, "limba-sterge", tinta_vazuta, "", "", None, None)
-	refuz = E._inceput(request, m)
-	if refuz:
-		return refuz
-	from Screens.HdsLimbiFeedSetup import planStergereLimba
-	catalog = E._catalog(m)
-	plan, eroare = planStergereLimba(catalog, catalog.pachete.get(nume))
-	if plan is None:
-		return E._refuz(eroare[0])
-	amprenta = {k: plan.get(k) for k in ("context_limba", "semn_catalog_limba", "argumente", "pachete", "tinte", "titlu", "nota", "randuri")}
-	tinta = nume + ":" + hashlib.sha256(json.dumps(amprenta, sort_keys=True).encode("utf-8")).hexdigest()
-	if arg.get("pas") != "intreaba" and tinta_vazuta != tinta:
-		E._comun().uita("limba-sterge", tinta_vazuta)
-		return E._refuz(_t("Alegerea limbii sau lista instalată s-a schimbat. Verifică lista și confirmă din nou."))
-	return E._pornestePlan(request, arg, m, catalog, "limba-sterge", tinta, plan)
-
-
 def rute(baza, resource, Lg=None, cfg=None, nume=None):
 	"""Resursele: ({nume: resursa de sub /api}, resursa paginii). `baza` e HdsJsonResource din plugin.py."""
 
@@ -270,10 +245,6 @@ def rute(baza, resource, Lg=None, cfg=None, nume=None):
 
 		def render_POST(self, request):
 			try:
-				if b"pachet" in request.args:
-					from .meniu_comun_web import argumente as argumenteExtensii
-					arg = argumenteExtensii(request, ("pachet", "pas", "cod", "tinta_limba"))
-					return self._raspunde(request, stergeLimba(arg, request))
 				return self._raspunde(request, seteaza(argumente(request), Lg, cfg, nume))
 			except Exception as eroare:
 				return self._eroare(request, _t("Eroare pe receptor: %s") % eroare, 500)
@@ -378,10 +349,7 @@ PAGINA = """<!DOCTYPE html>
     <div class="rand"><label for="hds_limbi_feed">Descarcă automat limba aleasă</label><select id="hds_limbi_feed"><option value="1">Da</option><option value="0">Nu</option></select></div>
     <div class="rand"><label for="hds_limbi_completari">Descarcă ajutorul și modelul OCR al limbii</label><select id="hds_limbi_completari"><option value="1">Da</option><option value="0">Nu</option></select></div>
     <button type="button" id="salveaza-optiuni">Salvează setările limbilor</button>
-    <button type="button" id="limbi-instalate" aria-expanded="false">Limbi instalate</button>
-    <div id="lista-limbi-instalate" class="ascuns"></div>
-    <section id="confirmare-limba" class="card ascuns" role="dialog" aria-modal="true" aria-label="Confirmare"></section>
-    <p class="mesaj" id="progres-limbi" role="status" aria-live="polite"></p>
+    <p><a href="/extensions">Extensii: instalarea și ștergerea limbilor</a></p>
     <p class="nota">Limba se schimbă pe loc, fără repornire. Ce se deschide pe televizor de acum apare în limba nouă; ecranele deschise deja se schimbă la următoarea deschidere. Paginile interfeței web se schimbă la următoarea încărcare.</p>
   </section>
   <p class="mesaj" id="mesaj"></p>
@@ -462,77 +430,6 @@ $("salveaza").addEventListener("click", function(){
   }).catch(function(){ mesaj("Receptorul nu răspunde.", true); });
 });
 var OPTIUNI_SCHIMBATE = false;
-var LIMBI_DESCHISE = false, LIMBI_CEAS = null, CONFIRMA_LIMBA = false;
-function citesteLimbi(){
-  if(LIMBI_CEAS){ clearTimeout(LIMBI_CEAS); LIMBI_CEAS = null; }
-  if(!LIMBI_DESCHISE){ return; }
-  cerere("/api/extensions?fila=limbi").then(function(d){
-    if(!LIMBI_DESCHISE){ return; }
-    if(d.se_incarca){ LIMBI_CEAS = setTimeout(citesteLimbi, 800); return; }
-    if(!d.result){ mesaj(d.message, true); return; }
-    var lista = $("lista-limbi-instalate");
-    if(!CONFIRMA_LIMBA){
-      var focus = document.activeElement && document.activeElement.dataset.pachet;
-      lista.textContent = "";
-      (d.randuri || []).forEach(function(r){
-        if(r.fel !== "pachet" || !r.icoana){ return; }
-        var div = document.createElement("div"); div.className = "card";
-        var titlu = document.createElement("p"); titlu.textContent = r.titlu; div.appendChild(titlu);
-        var nota = document.createElement("p"); nota.className = "nota";
-        nota.textContent = [r.subtitlu, r.insigna].filter(Boolean).join(" · "); div.appendChild(nota);
-        (r.actiuni || []).forEach(function(a){
-          if(a.f !== "sterge"){ return; }
-          var b = document.createElement("button"); b.type = "button"; b.textContent = "Șterge";
-          b.dataset.pachet = a.pachet; b.disabled = !!d.lucreaza;
-          b.addEventListener("click", function(){ confirmaStergereaLimbii(a.pachet); });
-          div.appendChild(b);
-        });
-        lista.appendChild(div);
-      });
-      if(!lista.children.length){ lista.textContent = d.gol || "Nu sunt limbi instalate."; }
-      if(focus){ Array.from(lista.querySelectorAll("button")).some(function(b){ if(b.dataset.pachet === focus){ b.focus(); return true; } return false; }); }
-    }
-    var lucrare = d.lucrare;
-    $("progres-limbi").textContent = lucrare ? [lucrare.titlu, lucrare.pas, (lucrare.rezultat || {}).stare].filter(Boolean).join(" ") : "";
-    LIMBI_CEAS = setTimeout(citesteLimbi, lucrare && lucrare.faza === "lucru" ? 1000 : 5000);
-  }).catch(function(){ mesaj("Receptorul nu răspunde.", true); });
-}
-function confirmaStergereaLimbii(pachet){
-  if(CONFIRMA_LIMBA){ return; }
-  CONFIRMA_LIMBA = true;
-  var q = new URLSearchParams(); q.set("pachet", pachet); q.set("pas", "intreaba");
-  cerere("/api/language-interface-set", "POST", q).then(function(d){
-    if(!d.result || !d.confirmare){ CONFIRMA_LIMBA = false; mesaj(d.message, !d.result); return; }
-    var c = d.confirmare, cutie = $("confirmare-limba"); cutie.textContent = "";
-    var intrebare = document.createElement("p"); intrebare.textContent = c.intrebare; cutie.appendChild(intrebare);
-    (c.detalii || []).forEach(function(text){ var p = document.createElement("p"); p.className = "nota"; p.textContent = text; cutie.appendChild(p); });
-    var da = document.createElement("button"), nu = document.createElement("button");
-    da.type = nu.type = "button"; da.textContent = "Da"; nu.textContent = "Nu";
-    function raspunde(accepta){
-      da.disabled = nu.disabled = true;
-      var q = new URLSearchParams(); q.set("pachet", pachet);
-      q.set("tinta_limba", c.tinta);
-      if(accepta){ q.set("cod", c.cod); } else { q.set("pas", "renunta"); }
-      cerere("/api/language-interface-set", "POST", q).then(function(r){
-        CONFIRMA_LIMBA = false; cutie.classList.add("ascuns"); mesaj(r.message, !r.result);
-        $("limbi-instalate").focus(); citesteLimbi(); citeste(false);
-      }).catch(function(){ da.disabled = nu.disabled = false; mesaj("Receptorul nu răspunde.", true); });
-    }
-    da.addEventListener("click", function(){ raspunde(true); });
-    nu.addEventListener("click", function(){ raspunde(false); });
-    cutie.onkeydown = function(e){
-      if(e.key === "Escape" && !nu.disabled){ e.preventDefault(); raspunde(false); }
-      if(e.key === "Tab"){ e.preventDefault(); (document.activeElement === nu ? da : nu).focus(); }
-    };
-    cutie.appendChild(da); cutie.appendChild(nu); cutie.classList.remove("ascuns"); nu.focus();
-  }).catch(function(){ CONFIRMA_LIMBA = false; mesaj("Receptorul nu răspunde.", true); });
-}
-$("limbi-instalate").addEventListener("click", function(){
-  if(CONFIRMA_LIMBA){ var nu = $("confirmare-limba").querySelector("button:last-child"); if(nu){ nu.focus(); } return; }
-  LIMBI_DESCHISE = !LIMBI_DESCHISE;
-  $("limbi-instalate").setAttribute("aria-expanded", String(LIMBI_DESCHISE));
-  $("lista-limbi-instalate").classList.toggle("ascuns", !LIMBI_DESCHISE); citesteLimbi();
-});
 ["hds_limbi_feed", "hds_limbi_completari"].forEach(function(c){
   $(c).addEventListener("change", function(){ OPTIUNI_SCHIMBATE = true; });
 });
@@ -564,7 +461,7 @@ TEXTE_PAGINA = {
 		N_("Descarcă automat limba aleasă"),
 		N_("Descarcă ajutorul și modelul OCR al limbii"),
 		N_("Salvează setările limbilor"),
-		N_("Limbi instalate"), N_("Confirmare"),
+		N_("Extensii: instalarea și ștergerea limbilor"),
 		N_("Da"), N_("Nu"),
 		N_("Partea a doua pe stick"),
 		N_("Limba meniurilor"),
@@ -584,7 +481,6 @@ TEXTE_PAGINA = {
 		N_("Receptorul nu răspunde. Verifică dacă e pornit și în aceeași rețea."),
 		N_("Se trimite..."),
 		N_("Receptorul nu răspunde."),
-		N_("Șterge"), N_("Da"), N_("Nu"), N_("Nu sunt limbi instalate."),
 	),
 }
 

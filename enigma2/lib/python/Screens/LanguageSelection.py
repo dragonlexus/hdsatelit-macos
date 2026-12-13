@@ -15,7 +15,7 @@ def _cached(x):
 		# limba salvata e ascunsa (Components/Language.py, LIMBI_COMPLETE): textele limbii in care sunt meniurile
 		cod = language.getLanguage()
 	text = LANG_TEXT.get(cod, {}).get(x, "")
-	return text + "\n<  >  ^  v    OK\n" + _("Albastru: Limbi instalate") if x == "T1" else text
+	return text + "\n<  >  ^  v    OK" if x == "T1" else text
 
 from Screens.Rc import Rc
 
@@ -35,9 +35,6 @@ class LanguageSelection(Screen):
 		Screen.__init__(self, session)
 
 		self.oldActiveLanguage = language.getActiveLanguage()
-		self._viataLimbi = {"inchis": False, "deschis": False}
-		viata = self._viataLimbi
-		self.onClose.append(lambda: viata.update(inchis=True))
 		self._inchis = False
 		# Screen.doClose goleste __dict__; callbackurile pastreaza separat acest semn.
 		self._viata = {"inchis": False}
@@ -58,35 +55,11 @@ class LanguageSelection(Screen):
 		self.onLayoutFinish.append(self._aseazaGrila)
 		self.onLayoutFinish.append(self.selectActiveLanguage)
 
-		self["actions"] = ActionMap(["OkCancelActions", "ColorActions"],
+		self["actions"] = ActionMap(["OkCancelActions"], 
 		{
 			"ok": self.save,
 			"cancel": self.cancel,
-			"blue": self.limbiInstalate,
 		}, -1)
-
-	def limbiInstalate(self):
-		viata = self._viataLimbi
-		if viata["inchis"] or viata["deschis"] or getattr(self, "_confirmare", False):
-			return
-		from Screens.HdsLimbiFeedSetup import deschideLimbi
-		viata["deschis"] = True
-		curent = self["languages"].getCurrent()
-		cod = curent[0] if curent else None
-		def inapoi(*args):
-			if viata["inchis"]:
-				return
-			viata["deschis"] = False
-			self.updateList()
-			for i, rand in enumerate(self.list):
-				if rand[0] == cod:
-					self["languages"].index = i
-					break
-		try:
-			deschideLimbi(self.session, inapoi)
-		except Exception:
-			viata["deschis"] = False
-			raise
 
 	def _aseazaGrila(self):
 		for converter in self["languages"].downstream_elements:
