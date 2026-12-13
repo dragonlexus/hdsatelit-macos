@@ -12,6 +12,9 @@ export prefix=/usr sysconfdir=/etc localstatedir=/var
 export PYTHONPATH="$OUT/root/usr/lib/enigma2/python:$OUT/site" PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX="$DATA/pyc"
 export HDS_PORNIRE_BMP=/usr/share/enigma2/pornire.bmp
 export ENIGMA_DEBUG_LVL=4
+B_=${HDS_PREFIX:-$(brew --prefix 2>/dev/null)}; export DYLD_FALLBACK_LIBRARY_PATH="$B_/lib:/usr/local/lib:/usr/lib"
+PF=$OUT/root/usr/share/enigma2; [ -f "$PF/pornire.bmp" ] || cp "$OUT/build/win/instalator/poze/pornire-windows.png" "$PF/pornire-proba.png" 2>/dev/null
+mkdir -p "$DATA/root/etc/enigma2"; printf 'config.misc.firstrun=false\nconfig.misc.languageselected=true\nconfig.misc.videowizardenabled=false\n' >> "$DATA/root/etc/enigma2/settings"
 [ -n "${HDS_SETARI:-}" ] && cp "$HDS_SETARI" "$DATA/root/etc/enigma2/settings"
 cd "$OUT"
 ./enigma2 > "$OUT/enigma2-consola.log" 2>&1 &

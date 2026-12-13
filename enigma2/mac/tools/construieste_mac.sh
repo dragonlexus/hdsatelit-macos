@@ -36,6 +36,9 @@ mv lib/python/python.h lib/python/hdspython.h
 grep -rlE "lib/python/python\.h|\"python\.h\"|<python\.h>" --include=*.cpp --include=*.h --include=*.i --include=*.am --include=*.in --include=Makefile* . 2>/dev/null | xargs sed -i '' -E 's#lib/python/python\.h#lib/python/hdspython.h#g; s#"python\.h"#"hdspython.h"#g'
 mv lib/gdi/sdl.h lib/gdi/hdssdl.h
 grep -rlE "lib/gdi/sdl\.h|\"sdl\.h\"" --include=*.cpp --include=*.h --include=*.am --include=*.in --include=Makefile* . 2>/dev/null | xargs sed -i '' -E 's#lib/gdi/sdl\.h#lib/gdi/hdssdl.h#g; s#"sdl\.h"#"hdssdl.h"#g'
+# uneltele numai pentru Linux (libopen = LD_PRELOAD pentru receptor, stick-ul de pornire cu mount, cautarea oarba cu
+# sigtimedwait) nu se construiesc pe Mac; altfel `make install` se opreste la ele si radacina ramane fara date
+sed -i '' -e 's#^lib_LTLIBRARIES += tools/libopen.la#lib_LTLIBRARIES +=#' -e 's#^bin_PROGRAMS += tools/hds-blindscan tools/hds-pornire-stick#bin_PROGRAMS +=#' tools/Makefile.am
 # ld-ul Apple n-are --whole-archive: -force_load pe fiecare arhiva
 sed -i '' 's#-Wl,--export-dynamic#-Wl,-export_dynamic#' main/Makefile.am
 sed -i '' -E 's#-Wl,--whole-archive \$\(main_enigma2_LDADD_WHOLE\) -Wl,--no-whole-archive#$(foreach a,$(main_enigma2_LDADD_WHOLE),-Wl,-force_load,$(a))#' main/Makefile.am
@@ -85,7 +88,8 @@ cp main/enigma2 "$OUT/enigma2"
 
 # 6. radacina programului: make install + tema HD Satelit (skin/usr din strat) + traducerile
 echo "== $(date +%T) radacina"
-rm -rf "$ROOT"; make -k install DESTDIR="$ROOT" > "$OUT/install.log" 2>&1; echo "install: $(grep -c 'Error' "$OUT/install.log") erori"
+rm -rf "$ROOT"; make -k install DESTDIR="$ROOT" > "$OUT/install.log" 2>&1; echo "install: $(grep -c 'Error [0-9]' "$OUT/install.log") erori"
+for f in usr/share/enigma2/pal.png usr/lib/enigma2/python/mytest.py usr/share/fonts; do [ -e "$ROOT/$f" ] && echo "radacina: $f da" || echo "radacina: $f LIPSESTE"; done
 cp -R "$SKIN/." "$ROOT/usr/"
 cp mytest.py "$ROOT/usr/lib/enigma2/python/" 2>/dev/null
 for po in po/*.po; do c=$(basename "$po" .po); mkdir -p "$ROOT/usr/share/enigma2/po/$c/LC_MESSAGES"; msgfmt -o "$ROOT/usr/share/enigma2/po/$c/LC_MESSAGES/enigma2.mo" "$po" 2>/dev/null; done

@@ -50,6 +50,8 @@ export PYTHONHOME="$R/python" PYTHONPATH="$R/radacina/usr/lib/enigma2/python:$R/
 export GST_PLUGIN_SYSTEM_PATH="$R/lib/gstreamer-1.0" GST_PLUGIN_PATH="" GST_REGISTRY="$DATA/gst-registry-$(uname -m).bin" GST_REGISTRY_FORK=no
 export GIO_MODULE_DIR="$R/lib/gio/modules" SSL_CERT_FILE="$R/python/site/certifi/cacert.pem"
 export HDS_PORNIRE_BMP=/usr/share/enigma2/pornire.bmp
+# sdl2-compat (SDL2 din Homebrew) incarca SDL3 dupa nume (dlopen "libSDL3.0.dylib"): il cauta si in Frameworks
+export DYLD_FALLBACK_LIBRARY_PATH="$C/Frameworks:/usr/local/lib:/usr/lib"
 L="$DATA/root/home/root/logs/enigma2-consola.log"; [ -f "$L" ] && [ $(stat -f %z "$L") -gt 20000000 ] && mv -f "$L" "$L.1"
 exec "$C/MacOS/enigma2" >> "$L" 2>&1
 EOF
@@ -58,7 +60,8 @@ chmod +x "$C/MacOS/HDSatelit"
 echo "== $(date +%T) biblioteci"
 # Homebrew: sdl2 e sdl2-compat (API-ul SDL2 peste SDL3), care incarca SDL3 la pornire (dlopen) din dosarul lui: SDL3 langa el
 for s3 in "$BREW"/lib/libSDL3.0.dylib "$BREW"/opt/sdl3/lib/libSDL3.0.dylib; do [ -f "$s3" ] && { cp "$s3" "$C/Frameworks/"; break; }; done
-python3 "$B/mac/tools/aduna_biblioteci.py" "$C" "$BREW" "$C/MacOS/enigma2" $(ls "$C"/Frameworks/libSDL3*.dylib 2>/dev/null) "$C/Frameworks/libhdspath.dylib" "$R/python" "$R/lib" 2>&1 | tee "$OUT/biblioteci.log" | tail -15
+S3=(); for f in "$C"/Frameworks/libSDL3*.dylib; do [ -f "$f" ] && S3+=("$f"); done
+python3 "$B/mac/tools/aduna_biblioteci.py" "$C" "$BREW" "$C/MacOS/enigma2" "${S3[@]}" "$C/Frameworks/libhdspath.dylib" "$R/python" "$R/lib" 2>&1 | tee "$OUT/biblioteci.log" | tail -15
 # Info.plist si iconita
 mkdir -p "$OUT/icon.iconset"
 sips -s format png "$B/win/launcher/hdsatelit.ico" --out "$OUT/icon.png" >/dev/null 2>&1 || cp "$B/win/instalator/poze/pornire-windows.png" "$OUT/icon.png"
