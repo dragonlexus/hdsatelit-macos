@@ -55,10 +55,8 @@ exec "$C/MacOS/enigma2" >> "$L" 2>&1
 EOF
 chmod +x "$C/MacOS/HDSatelit"
 # bibliotecile: enigma2, modulele Python compilate si pluginurile GStreamer -> Contents/Frameworks
-echo "== $(date +%T) biblioteci (dylibbundler)"
-X=(-x "$C/MacOS/enigma2")
-while IFS= read -r f; do X+=(-x "$f"); done < <(find "$R/python" "$R/lib" "$R/radacina" -type f \( -name '*.so' -o -name '*.dylib' \))
-dylibbundler -of -b -cd -ns "${X[@]}" -d "$C/Frameworks" -p @executable_path/../Frameworks/ > "$OUT/dylibbundler.log" 2>&1 || { tail -20 "$OUT/dylibbundler.log"; }
+echo "== $(date +%T) biblioteci"
+python3 "$B/mac/tools/aduna_biblioteci.py" "$C" "$BREW" "$C/MacOS/enigma2" "$C/Frameworks/libhdspath.dylib" "$R/python" "$R/lib" 2>&1 | tee "$OUT/biblioteci.log" | tail -15
 # Info.plist si iconita
 mkdir -p "$OUT/icon.iconset"
 sips -s format png "$B/win/launcher/hdsatelit.ico" --out "$OUT/icon.png" >/dev/null 2>&1 || cp "$B/win/instalator/poze/pornire-windows.png" "$OUT/icon.png"
@@ -83,7 +81,7 @@ cat > "$C/Info.plist" <<EOF
 EOF
 # semnare ad-hoc: intai bibliotecile, apoi aplicatia
 echo "== $(date +%T) semnare ad-hoc"
-find "$C" -type f \( -name '*.dylib' -o -name '*.so' \) -exec codesign --force -s - {} \; 2>>"$OUT/codesign.log"
+find "$C" -type f \( -name '*.dylib' -o -name '*.so' -o -path '*/Frameworks/*' \) -print0 | xargs -0 -n 50 codesign --force -s - 2>>"$OUT/codesign.log"
 codesign --force -s - "$C/MacOS/enigma2" 2>>"$OUT/codesign.log"
 codesign --force -s - "$APP" 2>>"$OUT/codesign.log"
 codesign --verify --verbose=2 "$APP" >> "$OUT/codesign.log" 2>&1; tail -3 "$OUT/codesign.log"

@@ -896,7 +896,6 @@
 	
 	</screen>
 	<screen name="HdsDishMotorEcran" position="72,40" size="1776,1000" backgroundColor="hdsPanelDialog" flags="wfNoBorder">
-	<!-- MOT0612A: ajutorul pe doua randuri (tastele 0 si 2); randurile de jos urcate putin, ca sa stea deasupra liniei de la 924 -->
 		<panel name="HdsCadru1776" />
 
 				<widget source="canvas" render="Canvas" position="243,96" size="1290,375" zPosition="1" />
@@ -907,12 +906,12 @@
 				<widget source="detaliu" render="Label" position="243,617" size="1290,39" font="HdsCond;26" foregroundColor="hdsLabel" backgroundColor="hdsPanelDialog" transparent="1" halign="center" valign="center" noWrap="1" zPosition="1" />
 				<widget source="viteza" render="Label" position="243,656" size="1290,39" font="HdsRegular;26" foregroundColor="hdsText2" backgroundColor="hdsPanelDialog" transparent="1" halign="center" valign="center" noWrap="1" zPosition="1" />
 				<eLabel position="243,697" size="1290,2" backgroundColor="hdsTrack" zPosition="1" />
-				<widget source="comenzi_stare" render="Label" position="243,701" size="630,42" font="HdsRegular;30" foregroundColor="hdsText" backgroundColor="hdsPanelDialog" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
-				<widget source="limite" render="Label" position="888,701" size="645,42" font="HdsRegular;30" foregroundColor="hdsText" backgroundColor="hdsPanelDialog" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1" />
-				<widget source="limite_oprite" render="Label" position="243,701" size="1290,42" font="HdsRegular;30" foregroundColor="hdsBad" backgroundColor="hdsPanelDialog" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1" />
-				<widget source="mesaj" render="Label" position="243,745" size="1290,72" font="HdsRegular;30" foregroundColor="hdsWarn" backgroundColor="hdsPanelDialog" transparent="1" halign="left" valign="top" zPosition="1" />
-				<widget source="semnal" render="Label" position="243,818" size="1290,40" font="HdsRegular;30" foregroundColor="hdsGood" backgroundColor="hdsPanelDialog" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
-				<widget source="ajutor" render="Label" position="243,858" size="1290,64" font="HdsCond;24" foregroundColor="hdsLabel" backgroundColor="hdsPanelDialog" transparent="1" halign="left" valign="top" noWrap="1" zPosition="1" />
+				<widget source="comenzi_stare" render="Label" position="243,703" size="630,42" font="HdsRegular;30" foregroundColor="hdsText" backgroundColor="hdsPanelDialog" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+				<widget source="limite" render="Label" position="888,703" size="645,42" font="HdsRegular;30" foregroundColor="hdsText" backgroundColor="hdsPanelDialog" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1" />
+				<widget source="limite_oprite" render="Label" position="243,703" size="1290,42" font="HdsRegular;30" foregroundColor="hdsBad" backgroundColor="hdsPanelDialog" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1" />
+				<widget source="mesaj" render="Label" position="243,748" size="1290,78" font="HdsRegular;30" foregroundColor="hdsWarn" backgroundColor="hdsPanelDialog" transparent="1" halign="left" valign="top" zPosition="1" />
+				<widget source="semnal" render="Label" position="243,829" size="1290,42" font="HdsRegular;30" foregroundColor="hdsGood" backgroundColor="hdsPanelDialog" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+				<widget source="ajutor" render="Label" position="243,874" size="1290,90" font="HdsCond;26" foregroundColor="hdsLabel" backgroundColor="hdsPanelDialog" transparent="1" halign="left" valign="top" noWrap="1" zPosition="1" />
 	
 	</screen>
 	<screen name="HdsEcranPornire" position="72,40" size="1776,1000" backgroundColor="hdsPanelDialog" flags="wfNoBorder">

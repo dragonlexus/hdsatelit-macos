@@ -21,18 +21,22 @@ jobs:
       - name: biblioteci Homebrew
         run: |
           brew update >/dev/null || true
-          brew install autoconf automake libtool pkg-config gettext swig sdl2 gstreamer freetype fribidi libpng jpeg-turbo giflib libxml2 libsigc++ openssl@3 webp python@3.13 ffmpeg create-dmg dylibbundler 2>&1 | tail -5
+          brew install autoconf automake libtool pkg-config gettext swig sdl2 gstreamer freetype fribidi libpng jpeg-turbo giflib libxml2 libsigc++ openssl@3 webp python@3.13 ffmpeg 2>&1 | tail -5
           brew list --versions > brew-versiuni.txt
       - name: construieste
+        timeout-minutes: 45
         run: bash enigma2/mac/tools/construieste_mac.sh enigma2 skin/usr iesire tuner/dvbfals
       - name: proba pornire
         if: always()
+        timeout-minutes: 5
         run: bash enigma2/mac/tools/proba_pornire.sh iesire 60 || true
       - name: pachet .app si .dmg
         if: always()
+        timeout-minutes: 25
         run: bash enigma2/mac/tools/impacheteaza_mac.sh iesire || true
       - name: proba aplicatie (din .dmg, cu un canal IPTV local)
         if: always()
+        timeout-minutes: 8
         run: HDS_IPTV=1 bash enigma2/mac/tools/proba_app.sh iesire 70 || true
       - uses: actions/upload-artifact@v4
         if: always()
@@ -44,5 +48,6 @@ jobs:
             iesire/capturi/
             iesire/config.log
             iesire/*.dmg
+            iesire/date-proba/root/home/root/logs/
             brew-versiuni.txt
           if-no-files-found: ignore
