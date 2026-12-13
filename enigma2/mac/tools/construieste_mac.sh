@@ -89,7 +89,7 @@ cp main/enigma2 "$OUT/enigma2"
 # 6. radacina programului: make install + tema HD Satelit (skin/usr din strat) + traducerile
 echo "== $(date +%T) radacina"
 rm -rf "$ROOT"; make -k install DESTDIR="$ROOT" > "$OUT/install.log" 2>&1; echo "install: $(grep -c 'Error [0-9]' "$OUT/install.log") erori"
-for f in usr/share/enigma2/pal.png usr/lib/enigma2/python/mytest.py usr/share/fonts; do [ -e "$ROOT/$f" ] && echo "radacina: $f da" || echo "radacina: $f LIPSESTE"; done
+for f in usr/share/enigma2/skin_default/pal.png usr/lib/enigma2/python/mytest.py usr/share/fonts; do [ -e "$ROOT/$f" ] && echo "radacina: $f da" || echo "radacina: $f LIPSESTE"; done
 cp -R "$SKIN/." "$ROOT/usr/"
 cp mytest.py "$ROOT/usr/lib/enigma2/python/" 2>/dev/null
 for po in po/*.po; do c=$(basename "$po" .po); mkdir -p "$ROOT/usr/share/enigma2/po/$c/LC_MESSAGES"; msgfmt -o "$ROOT/usr/share/enigma2/po/$c/LC_MESSAGES/enigma2.mo" "$po" 2>/dev/null; done

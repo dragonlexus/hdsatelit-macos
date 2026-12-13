@@ -34,7 +34,7 @@ mkdir -p "$R/python/lib/python$PYV"
 [ -d "$OUT/site" ] || $PY -m pip install -q --break-system-packages --target "$OUT/site" twisted pillow requests six pyopenssl cryptography service_identity
 cp -RL "$OUT/site" "$R/python/site"
 # GStreamer: pluginurile si GIO (TLS pentru HTTPS)
-cp -RL "$BREW/lib/gstreamer-1.0" "$R/lib/"   # -L: in Homebrew pluginurile sunt legaturi spre Cellar; rm -rf "$R/lib/gstreamer-1.0/include" "$R/lib/gstreamer-1.0/pkgconfig"
+cp -RL "$BREW/lib/gstreamer-1.0" "$R/lib/" 2>"$OUT/gst-copiere.log"   # -L: in Homebrew pluginurile sunt legaturi spre Cellar (cele rupte se sar); rm -rf "$R/lib/gstreamer-1.0/include" "$R/lib/gstreamer-1.0/pkgconfig"
 mkdir -p "$R/lib/gio/modules"; cp "$BREW"/lib/gio/modules/libgio*.so "$R/lib/gio/modules/" 2>/dev/null
 # lansatorul: variabilele ca pe Windows (hdsatelit.c), datele omului in ~/Library/Application Support/HD Satelit
 cat > "$C/MacOS/HDSatelit" <<'EOF'
@@ -52,6 +52,9 @@ export GIO_MODULE_DIR="$R/lib/gio/modules" SSL_CERT_FILE="$R/python/site/certifi
 export HDS_PORNIRE_BMP=/usr/share/enigma2/pornire.bmp
 # sdl2-compat (SDL2 din Homebrew) incarca SDL3 dupa nume (dlopen "libSDL3.0.dylib"): il cauta si in Frameworks
 export DYLD_FALLBACK_LIBRARY_PATH="$C/Frameworks:/usr/local/lib:/usr/lib"
+# libhdspath (caile /etc/enigma2, /usr/share/enigma2 -> pachet si datele omului) e si legata de enigma2; inserata, dyld ii
+# aplica sigur tabelul de interpunere (merge pentru ca enigma2 e semnat ad-hoc, fara „hardened runtime”)
+export DYLD_INSERT_LIBRARIES="$C/Frameworks/libhdspath.dylib"
 L="$DATA/root/home/root/logs/enigma2-consola.log"; [ -f "$L" ] && [ $(stat -f %z "$L") -gt 20000000 ] && mv -f "$L" "$L.1"
 exec "$C/MacOS/enigma2" >> "$L" 2>&1
 EOF
@@ -92,7 +95,7 @@ codesign --force -s - "$APP" 2>>"$OUT/codesign.log"
 codesign --verify --verbose=2 "$APP" >> "$OUT/codesign.log" 2>&1; tail -3 "$OUT/codesign.log"
 # dependentele ramase spre Homebrew (trebuie 0)
 # legaturile ramase spre afara pachetului, in TOATE fisierele Mach-O (trebuie 0) si versiunea minima de macOS ceruta
-find "$C" -type f | while read -r f; do file -b "$f" | grep -q Mach-O || continue; otool -L "$f" | tail -n +2 | awk '{print $1}' | grep -vE '^(/usr/lib/|/System/|@executable_path/|@loader_path/|@rpath/)' | sed "s#^#$(basename "$f"): #"; done > "$OUT/legaturi-afara.txt"
+find "$C" -type f | while read -r f; do file -b "$f" | grep -q Mach-O || continue; id=$(otool -D "$f" | tail -n +2); otool -L "$f" | tail -n +2 | sed -E 's/^[[:space:]]+//; s/ \(compatibility.*$//' | grep -vxF "$id" | grep -vE '^(/usr/lib/|/System/|@executable_path/|@loader_path/|@rpath/)' | sed "s#^#$(basename "$f"): #"; done > "$OUT/legaturi-afara.txt"
 echo "legaturi spre afara pachetului: $(wc -l < "$OUT/legaturi-afara.txt")"; head -10 "$OUT/legaturi-afara.txt"
 find "$C" -type f \( -name '*.dylib' -o -name '*.so' -o -path '*/MacOS/enigma2' -o -path '*/Frameworks/*' \) -exec sh -c 'otool -l "$1" | awk "/minos/{print \$2; exit}"' _ {} \; | sort -V | uniq -c > "$OUT/minos.txt"
 echo "versiunea minima de macOS ceruta de biblioteci:"; cat "$OUT/minos.txt"
@@ -100,6 +103,7 @@ echo "versiunea minima de macOS ceruta de biblioteci:"; cat "$OUT/minos.txt"
 echo "== $(date +%T) .dmg"
 D="$OUT/HDSatelit-$VER-macOS-$ARH.dmg"; rm -f "$D"
 mkdir -p "$OUT/dmg"; rm -rf "$OUT/dmg/"*; cp -R "$APP" "$OUT/dmg/"; ln -s /Applications "$OUT/dmg/Aplicatii"
-hdiutil create -volname "HD Satelit" -srcfolder "$OUT/dmg" -ov -format UDZO "$D" > "$OUT/hdiutil.log" 2>&1 || tail -5 "$OUT/hdiutil.log"
+# hdiutil da uneori „Resource busy” imediat dupa copiere (indexarea Spotlight): se reincearca
+for i in 1 2 3 4 5; do hdiutil create -volname "HD Satelit" -srcfolder "$OUT/dmg" -ov -format UDZO "$D" > "$OUT/hdiutil.log" 2>&1 && break; tail -1 "$OUT/hdiutil.log"; sleep 10; done
 ls -l "$D"; shasum -a 256 "$D" | tee "$OUT/dmg-sha256.txt"
 du -sh "$APP"

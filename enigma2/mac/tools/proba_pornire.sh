@@ -17,6 +17,14 @@ PF=$OUT/root/usr/share/enigma2; [ -f "$PF/pornire.bmp" ] || cp "$OUT/build/win/i
 mkdir -p "$DATA/root/etc/enigma2"; printf 'config.misc.firstrun=false\nconfig.misc.languageselected=true\nconfig.misc.videowizardenabled=false\n' >> "$DATA/root/etc/enigma2/settings"
 [ -n "${HDS_SETARI:-}" ] && cp "$HDS_SETARI" "$DATA/root/etc/enigma2/settings"
 cd "$OUT"
+# proba caii fara enigma2: interpunerea dyld muta caile? (libhdspath.dylib)
+cc -o "$OUT/proba_hdspath" "$OUT/build/mac/tools/proba_hdspath.c" -L"$OUT" -lhdspath -Wl,-rpath,"$OUT" 2>&1 | tail -3
+DYLD_PRINT_INTERPOSING=1 "$OUT/proba_hdspath" /usr/share/enigma2/skin_default/pal.png /usr/share/enigma2/HDSatelit/skin.xml /etc/enigma2 /usr/lib/enigma2/python/mytest.py 2> "$OUT/interpunere.log"
+echo "proba_hdspath (biblioteca legata): cod $?"; grep -ci "interpos" "$OUT/interpunere.log" | xargs echo "randuri DYLD_PRINT_INTERPOSING:"; head -5 "$OUT/interpunere.log"
+DYLD_INSERT_LIBRARIES="$OUT/libhdspath.dylib" "$OUT/proba_hdspath" /usr/share/enigma2/skin_default/pal.png /etc/enigma2
+echo "proba_hdspath (cu DYLD_INSERT_LIBRARIES): cod $?"
+# interpunerea sigura (biblioteca „inserata”), si pentru enigma2; pachetul .app face la fel in lansator
+export DYLD_INSERT_LIBRARIES="$OUT/libhdspath.dylib"
 ./enigma2 > "$OUT/enigma2-consola.log" 2>&1 &
 P=$!
 echo "pornit pid $P"

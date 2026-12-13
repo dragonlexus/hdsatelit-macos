@@ -14,7 +14,7 @@ Merge pe Apple Silicon (arm64), cu bibliotecile din Homebrew, si pe Intel (x86_6
 - `mac/ci/macos.yml`: lucrarea GitHub Actions (depozitul public de constructie, trimis cu `unelte/mac/ci_mac.py` din hdsatelit-unelte).
 
 ## Cum se instaleaza (omul)
-1. Deschizi `HDSatelit-<versiune>-macOS-arm64.dmg` (Mac cu Apple M1/M2/M3/M4...) sau `-x86_64.dmg` (Mac cu Intel).
+1. Deschizi `HDSatelit-<versiune>-macOS-arm64.dmg` (Mac cu Apple M1/M2/M3/M4..., macOS 15 Sequoia sau mai nou: bibliotecile Homebrew de pe masina de constructie cer 15.0) sau `-x86_64.dmg` (Mac cu Intel).
 2. Tragi „HD Satelit” peste „Aplicatii”.
 3. Prima deschidere: aplicatia nu e semnata de Apple, deci macOS o opreste o data.
    - Pe macOS 15 si mai noi: dai dublu clic, apoi „Gata”. Apoi Setari de sistem > Intimitate si securitate, jos, „Deschide oricum”, si scrii parola Mac-ului.
