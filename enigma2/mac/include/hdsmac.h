@@ -26,10 +26,13 @@
 #define ftruncate64 ftruncate
 #define pread64 pread
 #define pwrite64 pwrite
+#ifndef __x86_64__
+/* pe Intel SDK-ul are inca struct stat64/statfs64 (vechi, cu inode pe 32 de biti): acolo nu le redenumim (rularea 12, Intel) */
 #define stat64 stat
 #define fstat64 fstat
 #define lstat64 lstat
 #define statfs64 statfs
+#endif
 #define dirent64 dirent
 #define readdir64 readdir
 
