@@ -13,6 +13,8 @@ echo "montat: $M"; ls -la "$M"
 rm -rf "/Applications/HD Satelit.app"; cp -R "$M/HD Satelit.app" /Applications/; hdiutil detach "$M" -quiet
 DATA="$HOME/Library/Application Support/HD Satelit"; rm -rf "$DATA"
 mkdir -p "$DATA/root/etc/enigma2"
+# datele de inceput ale pachetului (lansatorul le copiaza numai cand lipsesc setarile; aici le punem inainte de setarile probei)
+cp -R "/Applications/HD Satelit.app/Contents/Resources/radacina/usr/share/hdsatelit/seed/etc/." "$DATA/root/etc/" 2>/dev/null
 # fara expertul primei porniri
 printf 'config.misc.firstrun=false\nconfig.misc.languageselected=true\nconfig.misc.videowizardenabled=false\n' >> "$DATA/root/etc/enigma2/settings"
 if [ "${HDS_IPTV:-0}" = 1 ]; then

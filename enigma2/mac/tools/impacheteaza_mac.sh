@@ -6,7 +6,7 @@
 # .dmg cu un singur ecran: aplicatia si scurtatura spre Aplicatii (omul trage iconita).
 # Folosire: mac/tools/impacheteaza_mac.sh <dosar iesire> [versiune]
 set -uo pipefail
-OUT=$(cd "${1:?iesire}" && pwd); VER=${2:-0.8.1}
+OUT=$(cd "${1:?iesire}" && pwd); VER=${2:-0.8.1}; SEED=${3:-}; [ -n "$SEED" ] && SEED=$(cd "$SEED" && pwd)
 PY=${HDS_PYTHON:-python3.14}; PYV=$($PY -c 'import sys; print("%d.%d" % sys.version_info[:2])')
 BREW=${HDS_PREFIX:-$(brew --prefix 2>/dev/null || echo /opt/local)}; ARH=$(uname -m)
 B=$OUT/build
@@ -16,6 +16,14 @@ echo "== $(date +%T) .app"
 cp "$OUT/enigma2" "$C/MacOS/enigma2"; cp "$OUT/libhdspath.dylib" "$C/Frameworks/"
 # radacina imaginii
 cp -R "$OUT/root" "$R/radacina"
+# datele de inceput (copiate in datele omului la prima pornire, ca pe Linux): canale de proba, setari, tuxbox; enigma.info; sigla PC
+if [ -n "$SEED" ]; then
+  mkdir -p "$R/radacina/usr/share/hdsatelit/seed/etc/enigma2" "$R/radacina/usr/share/hdsatelit/seed/etc/tuxbox"
+  cp -R "$SEED/etc-enigma2/." "$R/radacina/usr/share/hdsatelit/seed/etc/enigma2/"; cp -R "$SEED/tuxbox/." "$R/radacina/usr/share/hdsatelit/seed/etc/tuxbox/"
+  sed -i '' 's#primary_skin=.*#primary_skin=HDSatelit/skin.xml#' "$R/radacina/usr/share/hdsatelit/seed/etc/enigma2/settings"
+  cp "$SEED/enigma.info" "$R/radacina/usr/lib/enigma.info" 2>/dev/null
+  cp "$SEED"/poze/pornire-pc*.png "$R/radacina/usr/share/enigma2/" 2>/dev/null
+fi
 # poza de pornire (sigla HD Satelit pe grila receptoarelor) ca BMP 1280x720; fundalul fundal-pc.bmp vine din skin/usr
 $PY -m pip install -q --break-system-packages --target "$OUT/pil" pillow >/dev/null 2>&1
 PYTHONPATH="$OUT/pil" $PY - "$B/win/instalator/poze/pornire-windows.png" "$R/radacina/usr/share/enigma2/pornire.bmp" <<'EOF'
@@ -35,13 +43,15 @@ mkdir -p "$R/python/lib/python$PYV"
 cp -RL "$OUT/site" "$R/python/site"
 # GStreamer: pluginurile si GIO (TLS pentru HTTPS)
 cp -RL "$BREW/lib/gstreamer-1.0" "$R/lib/" 2>"$OUT/gst-copiere.log"   # -L: in Homebrew pluginurile sunt legaturi spre Cellar (cele rupte se sar); rm -rf "$R/lib/gstreamer-1.0/include" "$R/lib/gstreamer-1.0/pkgconfig"
+rm -f "$R"/lib/gstreamer-1.0/libgstpython*   # gst-python cere alt Python (al Homebrew), nu cel al programului
 mkdir -p "$R/lib/gio/modules"; cp "$BREW"/lib/gio/modules/libgio*.so "$R/lib/gio/modules/" 2>/dev/null
 # lansatorul: variabilele ca pe Windows (hdsatelit.c), datele omului in ~/Library/Application Support/HD Satelit
 cat > "$C/MacOS/HDSatelit" <<'EOF'
 #!/bin/bash
 C="$(cd "$(dirname "$0")/.." && pwd)"; R="$C/Resources"
 DATA="$HOME/Library/Application Support/HD Satelit"
-mkdir -p "$DATA/root/etc/enigma2" "$DATA/root/home/root/logs" "$DATA/root/media/hdd/movie" "$DATA/root/var/lib/opkg/info"
+mkdir -p "$DATA/root/etc/enigma2" "$DATA/root/home/root/logs" "$DATA/root/media/hdd/movie" "$DATA/root/var/lib/opkg/info" "$DATA/root/sys/class/net" "$DATA/root/proc/bus" "$DATA/root/tmp"
+[ -f "$DATA/root/etc/enigma2/settings" ] || cp -R -n "$R/radacina/usr/share/hdsatelit/seed/etc/." "$DATA/root/etc/" 2>/dev/null
 export HDS_APP="$R/radacina" HDS_DATA="$DATA" HDS_PC=1 HDS_PROGRAM=macos HDS_RADACINA="$DATA/root"
 export ENIGMA_SDL_TITLE="${ENIGMA_SDL_TITLE:-HD Satelit macOS}" LANG="${LANG:-en_US.UTF-8}"
 export prefix=/usr sysconfdir=/etc localstatedir=/var

@@ -50,6 +50,7 @@ def de_adus(cale):
 
 
 vazute, coada, schimbari = {}, [], []
+sursa_nume = {}   # nume in Frameworks -> fisierul real (doua biblioteci cu acelasi nume, de ex. Python 3.14 si 3.15, nu se calca)
 for a in sys.argv[3:]:
     if os.path.isdir(a):
         for r, _, fs in os.walk(a):
@@ -77,6 +78,10 @@ while coada:
             continue
         real = os.path.realpath(real)
         nume = os.path.basename(dep) if dep.startswith('@rpath/') else os.path.basename(real)
+        if sursa_nume.get(nume, real) != real:
+            m = re.search(r'/Versions/([^/]+)/', real)
+            nume = '%s-%s' % (m.group(1) if m else str(len(sursa_nume)), nume)
+        sursa_nume.setdefault(nume, real)
         tinta = os.path.join(FW, nume)
         if not os.path.exists(tinta):
             shutil.copy2(real, tinta)
