@@ -33,7 +33,8 @@ fi
 if [ "$(sed -n 's/^#define GIFLIB_MAJOR[[:space:]]*\([0-9]*\).*/\1/p' "$BREW/include/gif_lib.h" 2>/dev/null | head -1)" != 5 ] && [ ! -f "$DEPS/lib/libgif.a" ]; then
   echo "== $(date +%T) giflib 5 (prefixul are giflib $(grep -m1 GIFLIB_MAJOR "$BREW/include/gif_lib.h" 2>/dev/null | awk '{print $3}'))"
   rm -rf "$OUT/giflib"; mkdir -p "$OUT/giflib" "$DEPS/lib" "$DEPS/include"
-  curl -fsSL -o "$OUT/giflib.tgz" https://downloads.sourceforge.net/project/giflib/giflib-5.2.2.tar.gz && tar -xzf "$OUT/giflib.tgz" -C "$OUT/giflib" --strip-components 1 \
+  { curl -fsSL -o "$OUT/giflib.tgz" https://deb.debian.org/debian/pool/main/g/giflib/giflib_5.2.2.orig.tar.gz \
+     || curl -fsSL -o "$OUT/giflib.tgz" "https://sourceforge.net/projects/giflib/files/giflib-5.2.2.tar.gz/download"; } && tar -xzf "$OUT/giflib.tgz" -C "$OUT/giflib" --strip-components 1 \
   && (cd "$OUT/giflib" && for f in dgif_lib egif_lib gifalloc gif_err gif_font gif_hash openbsd-reallocarray quantize; do cc -O2 -fPIC -c $f.c -o $f.o || exit 1; done \
       && ar rcs "$DEPS/lib/libgif.a" *.o && cp "$DEPS/lib/libgif.a" "$DEPS/lib/libungif.a" && cp gif_lib.h "$DEPS/include/") \
   && echo "giflib 5.2.2: construit" || echo "giflib 5.2.2: CAZUT (picload.cpp nu se va compila)"
