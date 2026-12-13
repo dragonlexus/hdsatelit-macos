@@ -71,7 +71,16 @@ static const char *map_mode(const char *p, char *buf, int scrie)
 	}
 	return p;
 }
-static const char *map(const char *p, char *buf) { return map_mode(p, buf, 0); }
+static const char *map_simplu(const char *p, char *buf) { return map_mode(p, buf, 0); }
+/* HDS_PATH_JURNAL=1: primele 300 de cai mutate, pe stderr (depanare) */
+static const char *map(const char *p, char *buf)
+{
+	const char *r = map_simplu(p, buf);
+	static int n = -1;
+	if (n < 0) n = getenv("HDS_PATH_JURNAL") ? 0 : 1000000;
+	if (n < 300 && p && p[0] == '/') { n++; fprintf(stderr, "[hdspath] %s -> %s%s\n", p, r, exista(r) ? "" : " (nu exista)"); }
+	return r;
+}
 
 /* Tunerul receptorului prin retea (dvbfals din strat, compilat in aceeasi biblioteca cu -DHDS_CU_TUNER): /dev/dvb/...,
  * /proc/bus/nim_sockets si /sys/class/dvb sunt ale lui, iar close/ioctl trec prin el (fd-urile lui sunt socket-uri
@@ -107,7 +116,7 @@ static int h_open(const char *p, int f, ...)
 	if (tuner_activ() && cale_tuner(p))
 		return hds_df_open(p, f, m);
 #endif
-	p = map_mode(p, _b, (f & (O_WRONLY | O_RDWR | O_CREAT)) != 0);
+	p = (f & (O_WRONLY | O_RDWR | O_CREAT)) ? map_mode(p, _b, 1) : map(p, _b);
 	return open(p, f, m);
 }
 static int h_openat(int d, const char *p, int f, ...)
@@ -117,7 +126,7 @@ static int h_openat(int d, const char *p, int f, ...)
 	if (f & O_CREAT) { va_list a; va_start(a, f); m = (mode_t)va_arg(a, int); va_end(a); }
 	return openat(d, p, f, m);
 }
-static FILE *h_fopen(const char *p, const char *m) { char _b[PATH_MAX]; p = map_mode(p, _b, strpbrk(m, "wa+") != NULL); return fopen(p, m); }
+static FILE *h_fopen(const char *p, const char *m) { char _b[PATH_MAX]; p = strpbrk(m, "wa+") ? map_mode(p, _b, 1) : map(p, _b); return fopen(p, m); }
 static FILE *h_freopen(const char *p, const char *m, FILE *s) { char _b[PATH_MAX]; if (p) p = map_mode(p, _b, strpbrk(m, "wa+") != NULL); return freopen(p, m, s); }
 static int h_stat(const char *p, struct stat *s) { M(p); return stat(p, s); }
 static int h_lstat(const char *p, struct stat *s) { M(p); return lstat(p, s); }

@@ -23,8 +23,9 @@ DYLD_PRINT_INTERPOSING=1 "$OUT/proba_hdspath" /usr/share/enigma2/skin_default/pa
 echo "proba_hdspath (biblioteca legata): cod $?"; grep -ci "interpos" "$OUT/interpunere.log" | xargs echo "randuri DYLD_PRINT_INTERPOSING:"; head -5 "$OUT/interpunere.log"
 DYLD_INSERT_LIBRARIES="$OUT/libhdspath.dylib" "$OUT/proba_hdspath" /usr/share/enigma2/skin_default/pal.png /etc/enigma2
 echo "proba_hdspath (cu DYLD_INSERT_LIBRARIES): cod $?"
-# interpunerea sigura (biblioteca „inserata”), si pentru enigma2; pachetul .app face la fel in lansator
-export DYLD_INSERT_LIBRARIES="$OUT/libhdspath.dylib"
+# NU DYLD_INSERT_LIBRARIES (rularea 10: sleep/screencapture, arm64e, cad la o biblioteca arm64 inserata)
+nm -u "$OUT/enigma2" | grep -E "^_(fopen|open|stat|lstat|opendir|access)" | tr '\n' ' '; echo
+export HDS_PATH_JURNAL=1
 ./enigma2 > "$OUT/enigma2-consola.log" 2>&1 &
 P=$!
 echo "pornit pid $P"

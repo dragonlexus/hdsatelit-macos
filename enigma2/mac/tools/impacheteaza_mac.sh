@@ -52,9 +52,8 @@ export GIO_MODULE_DIR="$R/lib/gio/modules" SSL_CERT_FILE="$R/python/site/certifi
 export HDS_PORNIRE_BMP=/usr/share/enigma2/pornire.bmp
 # sdl2-compat (SDL2 din Homebrew) incarca SDL3 dupa nume (dlopen "libSDL3.0.dylib"): il cauta si in Frameworks
 export DYLD_FALLBACK_LIBRARY_PATH="$C/Frameworks:/usr/local/lib:/usr/lib"
-# libhdspath (caile /etc/enigma2, /usr/share/enigma2 -> pachet si datele omului) e si legata de enigma2; inserata, dyld ii
-# aplica sigur tabelul de interpunere (merge pentru ca enigma2 e semnat ad-hoc, fara „hardened runtime”)
-export DYLD_INSERT_LIBRARIES="$C/Frameworks/libhdspath.dylib"
+# libhdspath e legata de enigma2 si interpunerea ei merge asa (proba_hdspath, DYLD_PRINT_INTERPOSING). NU se insereaza cu
+# DYLD_INSERT_LIBRARIES: programele sistemului (arm64e) pornite de enigma2 ar cadea la incarcarea unei biblioteci arm64.
 L="$DATA/root/home/root/logs/enigma2-consola.log"; [ -f "$L" ] && [ $(stat -f %z "$L") -gt 20000000 ] && mv -f "$L" "$L.1"
 exec "$C/MacOS/enigma2" >> "$L" 2>&1
 EOF
@@ -62,7 +61,8 @@ chmod +x "$C/MacOS/HDSatelit"
 # bibliotecile: enigma2, modulele Python compilate si pluginurile GStreamer -> Contents/Frameworks
 echo "== $(date +%T) biblioteci"
 # Homebrew: sdl2 e sdl2-compat (API-ul SDL2 peste SDL3), care incarca SDL3 la pornire (dlopen) din dosarul lui: SDL3 langa el
-for s3 in "$BREW"/lib/libSDL3.0.dylib "$BREW"/opt/sdl3/lib/libSDL3.0.dylib; do [ -f "$s3" ] && { cp "$s3" "$C/Frameworks/"; break; }; done
+# sdl2-compat cauta intai „@loader_path/libSDL3.dylib” (libsdl-org/sdl2-compat, src/sdl2_compat.c): exact acest nume
+for s3 in "$BREW"/lib/libSDL3.dylib "$BREW"/opt/sdl3/lib/libSDL3.dylib; do [ -f "$s3" ] && { cp -L "$s3" "$C/Frameworks/libSDL3.dylib"; break; }; done
 S3=(); for f in "$C"/Frameworks/libSDL3*.dylib; do [ -f "$f" ] && S3+=("$f"); done
 python3 "$B/mac/tools/aduna_biblioteci.py" "$C" "$BREW" "$C/MacOS/enigma2" "${S3[@]}" "$C/Frameworks/libhdspath.dylib" "$R/python" "$R/lib" 2>&1 | tee "$OUT/biblioteci.log" | tail -15
 # Info.plist si iconita
