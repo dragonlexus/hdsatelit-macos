@@ -58,11 +58,15 @@ for a in sys.argv[3:]:
     elif macho(a):
         coada.append(a)
 lipsa = []
+import time
+_t0 = time.time()
 while coada:
     p = coada.pop()
     if p in vazute:
         continue
     vazute[p] = 1
+    if len(vazute) % 200 == 0:   # mersul (MacPorts pe Intel: arborele mare, pasul a depasit 25 min in rularea 23)
+        print('  ... %d fisiere vazute, %d in coada, %d in Frameworks, %.0f s' % (len(vazute), len(coada), len(os.listdir(FW)), time.time() - _t0), flush=True)
     sch = []
     for dep in legaturi(p):
         if dep.startswith(('/usr/lib/', '/System/', DEST)):
